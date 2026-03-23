@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Team | SYNERGY NEXUS – Global Business Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+/* ── RESET ── */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Montserrat',sans-serif;background:#fff;color:#1a1a2e;overflow-x:hidden;line-height:1.6}
+img{display:block;max-width:100%}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+
+/* ── DESIGN TOKENS — identical to home page ── */
+:root{
+  --navy:#1a1a4e;
+  --navy2:#12123a;
+  --navy3:#0d0d2b;
+  --orange:#F19720;
+  --orange2:#d4820f;
+  --orange3:#fff3e0;
+  --blue:#26B8E6;
+  --blue2:#1a9dc4;
+  --blue3:#e3f6fd;
+  --white:#fff;
+  --g1:#f7f8fc;
+  --g2:#eef0f7;
+  --g3:#dde0ef;
+  --t1:#1a1a2e;
+  --t2:#3a3a58;
+  --t3:#7a7a9a;
+  --s1:0 2px 20px rgba(26,26,78,.07);
+  --s2:0 10px 44px rgba(26,26,78,.13);
+  --s3:0 24px 64px rgba(26,26,78,.18);
+  --nav-h:74px;
+  --top-h:38px;
+  --r:10px;
+  --r2:14px;
+}
+
+/* ══ TOPBAR ══ */
+.topbar{height:var(--top-h);background:var(--navy3);display:flex;align-items:center;padding:0 5%;justify-content:space-between}
+.tb-l{display:flex;gap:28px}
+.tb-l a{font-size:11.5px;font-weight:500;color:rgba(255,255,255,.52);letter-spacing:.04em;display:flex;align-items:center;gap:7px;transition:color .2s}
+.tb-l a:hover{color:var(--orange)}
+.tb-soc{display:flex;gap:7px}
+.tb-soc a{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.09);display:flex;align-items:center;justify-content:center;transition:all .2s}
+.tb-soc a:hover{background:var(--orange)}
+.tb-soc a svg{transition:transform .2s}
+.tb-soc a:hover svg{transform:scale(1.15)}
+
+/* ══ NAVBAR ══ */
+.navbar{position:sticky;top:0;z-index:999;background:#fff;border-bottom:1px solid var(--g3);height:var(--nav-h);transition:box-shadow .3s}
+.navbar.scrolled{box-shadow:0 4px 32px rgba(26,26,78,.12);border-bottom-color:transparent}
+.nav-wrap{height:100%;max-width:1380px;margin:0 auto;padding:0 5%;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.nav-logo img{height:52px;object-fit:contain;background:none;border-radius:0;padding:0}
+.nav-menu{display:flex;align-items:stretch;height:100%}
+.ni{position:relative;height:100%;display:flex;align-items:center}
+.nl{display:flex;align-items:center;gap:4px;padding:0 13px;height:100%;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--t1);cursor:pointer;white-space:nowrap;border-bottom:3px solid transparent;transition:all .22s;user-select:none}
+.nl:hover,.ni:hover>.nl,.nl.active{color:var(--orange);border-bottom-color:var(--orange)}
+.arr{display:inline-block;width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .22s;margin-left:1px}
+.ni:hover>.nl .arr{transform:rotate(-135deg) translateY(-2px)}
+.nav-cta{flex-shrink:0;padding:11px 26px;background:var(--orange);color:#fff;font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;border-radius:4px;transition:all .22s;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.nav-cta:hover{background:var(--orange2);box-shadow:0 4px 20px rgba(241,151,32,.38);transform:translateY(-1px)}
+
+/* ══ DROPDOWN ENGINE ══ */
+.dd1{position:absolute;top:100%;left:0;min-width:228px;background:#fff;border-top:3px solid var(--orange);box-shadow:var(--s3);border-radius:0 0 var(--r) var(--r);opacity:0;visibility:hidden;transform:translateY(8px);transition:all .22s ease;z-index:800}
+.ni:hover>.dd1{opacity:1;visibility:visible;transform:translateY(0)}
+.dd2{position:absolute;top:0;left:100%;min-width:210px;background:#fff;border-top:3px solid var(--navy);box-shadow:var(--s3);border-radius:0 var(--r) var(--r) var(--r);opacity:0;visibility:hidden;transform:translateX(8px);transition:all .22s;z-index:900}
+.di:hover>.dd2{opacity:1;visibility:visible;transform:translateX(0)}
+.di{position:relative}
+.dl{display:flex;align-items:center;justify-content:space-between;padding:11px 18px;font-size:12px;font-weight:600;letter-spacing:.03em;color:var(--t2);border-bottom:1px solid var(--g2);transition:all .18s;cursor:pointer}
+.di:last-child>.dl{border-bottom:none}
+.dl:hover,.di:hover>.dl{background:var(--orange3);color:var(--orange2);padding-left:23px}
+.rarr{width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);flex-shrink:0}
+
+/* ══ HAMBURGER ══ */
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px;background:none;border:none;z-index:1001}
+.hamburger span{display:block;width:24px;height:2.5px;background:var(--t1);border-radius:2px;transition:all .3s}
+.hamburger.open span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+
+/* ══ MOBILE MENU ══ */
+.mobile-menu{display:none;position:fixed;top:calc(var(--nav-h) + var(--top-h));left:0;right:0;bottom:0;background:#fff;z-index:998;overflow-y:auto;padding:16px 5% 40px;border-top:1px solid var(--g2)}
+.mobile-menu.open{display:block}
+.mm-item{border-bottom:1px solid var(--g2)}
+.mm-link{display:flex;align-items:center;justify-content:space-between;padding:14px 0;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--t1);cursor:pointer;background:none;border:none;width:100%;text-align:left;font-family:inherit}
+.mm-link:hover{color:var(--orange)}
+.mm-sub{display:none;padding:4px 0 12px 14px}
+.mm-item.open .mm-sub{display:block}
+.mm-sub a{display:block;padding:9px 0;font-size:12px;font-weight:600;color:var(--t2);transition:color .18s}
+.mm-sub a:hover{color:var(--orange)}
+.mm-cta{margin-top:22px}
+.mm-cta a{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px;background:var(--orange);color:#fff;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;border-radius:4px;transition:background .22s}
+.mm-cta a:hover{background:var(--orange2)}
+
+/* ══ PAGE HERO ══ */
+.page-hero{position:relative;overflow:hidden;min-height:420px;display:flex;align-items:center}
+.ph-bg{position:absolute;inset:0;z-index:0;background:var(--navy3)}
+.ph-ov{position:absolute;inset:0;z-index:1;background:linear-gradient(105deg,rgba(8,8,30,.97) 0%,rgba(12,12,42,.93) 45%,rgba(18,18,55,.82) 75%,rgba(8,8,28,.55) 100%)}
+.ph-dots{position:absolute;inset:0;z-index:2;background-image:radial-gradient(circle,rgba(255,255,255,.038) 1px,transparent 1px);background-size:36px 36px;pointer-events:none}
+.ph-inner{position:relative;z-index:3;max-width:1380px;margin:0 auto;padding:90px 5%;width:100%}
+.ph-breadcrumb{display:flex;align-items:center;gap:8px;margin-bottom:24px;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.32)}
+.ph-breadcrumb a{color:rgba(255,255,255,.42);transition:color .2s}
+.ph-breadcrumb a:hover{color:var(--orange)}
+.ph-breadcrumb .sep{color:rgba(255,255,255,.2)}
+.ph-breadcrumb .cur{color:var(--orange)}
+.ph-pill{display:inline-flex;align-items:center;gap:9px;background:rgba(241,151,32,.16);border:1px solid rgba(241,151,32,.4);color:var(--orange);font-size:10.5px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;padding:7px 18px;border-radius:100px;margin-bottom:26px;backdrop-filter:blur(4px)}
+.ph-pill-dot{width:7px;height:7px;border-radius:50%;background:var(--orange);animation:blink 2s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.7)}}
+.ph-h1{font-size:clamp(2.6rem,4.8vw,4rem);font-weight:900;line-height:1.05;letter-spacing:-.04em;color:#fff;margin-bottom:22px;max-width:780px}
+.ph-h1 .ol{color:var(--orange)}
+.ph-h1 .bl{color:var(--blue)}
+.ph-sub{font-size:1.02rem;font-weight:400;color:rgba(255,255,255,.62);line-height:1.85;max-width:580px}
+.ph-sub strong{color:rgba(255,255,255,.9);font-weight:600}
+
+/* ══ COMMON SECTION ══ */
+.sec{padding:90px 5%}
+.sec-inner{max-width:1380px;margin:0 auto}
+.eyebrow{font-size:10px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--orange);display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.eyebrow::before{content:'';width:24px;height:2.5px;background:var(--orange);border-radius:2px}
+.eyebrow.blue{color:var(--blue2)}
+.eyebrow.blue::before{background:var(--blue2)}
+.sec-h{font-size:clamp(1.9rem,3vw,2.7rem);font-weight:900;letter-spacing:-.025em;line-height:1.12;color:var(--navy);margin-bottom:14px}
+.sec-h .ac{color:var(--orange)}
+.sec-h .acb{color:var(--blue2)}
+.sec-p{font-size:.94rem;font-weight:400;color:var(--t3);line-height:1.88;max-width:700px;margin-bottom:34px}
+.sec-p strong{color:var(--t2);font-weight:600}
+
+/* ══ ORG SECTION HEADER — divider strip ══ */
+.org-sec{padding:80px 5% 72px}
+.org-sec.alt{background:var(--g1)}
+.org-header{display:flex;align-items:center;gap:20px;margin-bottom:36px;padding-bottom:32px;border-bottom:1.5px solid var(--g2)}
+.org-pill{display:inline-flex;align-items:center;gap:8px;padding:6px 18px;border-radius:100px;font-size:10px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;flex-shrink:0}
+.org-pill.orange{background:var(--orange3);color:var(--orange2)}
+.org-pill.blue{background:var(--blue3);color:var(--blue2)}
+.org-pill-dot{width:6px;height:6px;border-radius:50%}
+.org-pill.orange .org-pill-dot{background:var(--orange)}
+.org-pill.blue .org-pill-dot{background:var(--blue2)}
+.org-rule{flex:1;height:1px;background:var(--g2)}
+.org-name{font-size:1rem;font-weight:800;color:var(--navy);white-space:nowrap;letter-spacing:-.01em}
+.org-desc{font-size:.92rem;color:var(--t3);line-height:1.85;max-width:860px;margin-bottom:48px}
+.org-inner{max-width:1380px;margin:0 auto}
+
+/* ══ FEATURED MEMBER — wide card ══ */
+.featured-card{background:#fff;border:1.5px solid var(--g3);border-radius:var(--r2);overflow:hidden;display:grid;grid-template-columns:300px 1fr;box-shadow:var(--s1);transition:all .3s;margin-bottom:48px;position:relative}
+.featured-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--orange),#f9c960)}
+.featured-card.bt::before{background:linear-gradient(90deg,var(--blue2),var(--blue))}
+.featured-card:hover{box-shadow:var(--s3);transform:translateY(-3px)}
+.fc-photo{position:relative;overflow:hidden;background:var(--g2)}
+.fc-photo img{width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform .5s}
+.featured-card:hover .fc-photo img{transform:scale(1.04)}
+.fc-photo-placeholder{width:100%;height:100%;min-height:300px;background:linear-gradient(140deg,var(--navy3),var(--navy));display:flex;align-items:center;justify-content:center}
+.fc-initials{font-size:4.5rem;font-weight:900;color:rgba(241,151,32,.25);letter-spacing:.05em}
+.fc-body{padding:42px 48px;display:flex;flex-direction:column;justify-content:center}
+.fc-org-tag{display:inline-block;padding:4px 14px;border-radius:100px;font-size:9.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;background:var(--orange3);color:var(--orange2);margin-bottom:14px}
+.fc-org-tag.bt{background:var(--blue3);color:var(--blue2)}
+.fc-name{font-size:2rem;font-weight:900;color:var(--navy);margin-bottom:5px;letter-spacing:-.03em;line-height:1.12}
+.fc-role{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--orange);margin-bottom:20px;line-height:1.5}
+.fc-role.bt{color:var(--blue2)}
+.fc-bio{font-size:13px;color:var(--t3);line-height:1.82;margin-bottom:28px}
+.fc-li{display:inline-flex;align-items:center;gap:9px;padding:10px 22px;background:var(--navy);color:#fff;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;border-radius:4px;transition:all .22s}
+.fc-li:hover{background:var(--orange);transform:translateY(-1px)}
+.fc-li svg{flex-shrink:0}
+
+/* ══ TEAM GRID ══ */
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+
+/* ══ TEAM MEMBER CARD ══ */
+.tm-card{background:#fff;border:1.5px solid var(--g3);border-radius:var(--r2);overflow:hidden;transition:all .3s;position:relative;cursor:default}
+.tm-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--orange),#f9c960);opacity:0;transition:opacity .28s;z-index:2}
+.tm-card.bt::before{background:linear-gradient(90deg,var(--blue2),var(--blue))}
+.tm-card:hover{box-shadow:var(--s2);border-color:transparent;transform:translateY(-5px)}
+.tm-card:hover::before{opacity:1}
+.tm-photo{position:relative;overflow:hidden;background:var(--g2);aspect-ratio:1/1}
+.tm-photo img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block;transition:transform .5s}
+.tm-card:hover .tm-photo img{transform:scale(1.06)}
+.tm-placeholder{position:absolute;inset:0;background:linear-gradient(140deg,var(--navy3),var(--navy));display:flex;align-items:center;justify-content:center}
+.tm-placeholder-txt{font-size:2.4rem;font-weight:900;color:rgba(241,151,32,.28);letter-spacing:.05em}
+/* LinkedIn button — appears on hover */
+.tm-li-btn{position:absolute;bottom:12px;right:12px;z-index:3;width:36px;height:36px;background:var(--orange);border-radius:4px;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(8px);transition:all .28s}
+.tm-card.bt .tm-li-btn{background:var(--blue2)}
+.tm-card:hover .tm-li-btn{opacity:1;transform:translateY(0)}
+.tm-body{padding:18px 20px 22px;border-top:1px solid var(--g2)}
+.tm-name{font-size:14px;font-weight:800;color:var(--navy);margin-bottom:4px;line-height:1.28;letter-spacing:-.01em}
+.tm-role{font-size:10.5px;font-weight:600;letter-spacing:.04em;color:var(--t3);line-height:1.5;margin-bottom:8px}
+.tm-org-tag{display:inline-block;font-size:9px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:2px 9px;border-radius:100px;background:var(--orange3);color:var(--orange2)}
+.tm-card.bt .tm-org-tag{background:var(--blue3);color:var(--blue2)}
+
+/* ══ CTA BAND ══ */
+.cta-band{background:linear-gradient(112deg,var(--orange) 0%,#dd8010 100%);padding:72px 5%;text-align:center;position:relative;overflow:hidden}
+.cta-band::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.07) 1px,transparent 1px);background-size:28px 28px;pointer-events:none}
+.cta-inner{position:relative;z-index:2;max-width:720px;margin:0 auto}
+.cta-h{font-size:clamp(1.9rem,3vw,2.5rem);font-weight:900;color:#fff;letter-spacing:-.025em;margin-bottom:13px;line-height:1.15}
+.cta-p{font-size:1rem;color:rgba(255,255,255,.85);margin-bottom:34px;line-height:1.8}
+.cta-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn-white{padding:15px 34px;background:#fff;color:var(--orange);font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;border-radius:4px;transition:all .25s;display:inline-flex;align-items:center;gap:8px}
+.btn-white:hover{background:var(--navy);color:#fff;transform:translateY(-2px);box-shadow:0 6px 22px rgba(0,0,0,.18)}
+.btn-ghost-w{padding:14px 28px;background:transparent;color:#fff;border:2px solid rgba(255,255,255,.55);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border-radius:4px;transition:all .25s;display:inline-flex;align-items:center;gap:8px}
+.btn-ghost-w:hover{border-color:#fff;background:rgba(255,255,255,.1)}
+
+/* ══ FOOTER ══ */
+footer{background:var(--navy3);color:#fff;padding:70px 5% 0}
+.foot-grid{max-width:1380px;margin:0 auto;display:grid;grid-template-columns:2.2fr 1fr 1fr 1fr;gap:56px;padding-bottom:52px;border-bottom:1px solid rgba(255,255,255,.07)}
+.fb-logo{margin-bottom:20px;display:flex;align-items:center;justify-content:flex-start}
+.fb-logo img{height:208px;width:auto;object-fit:contain;background:none;padding:0;border-radius:0}
+.fb-p{font-size:12.5px;color:rgba(255,255,255,.42);line-height:1.85;max-width:290px;margin-bottom:18px}
+.fb-pow{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.28);margin-bottom:6px}
+.fb-pnames{font-size:12px;color:rgba(255,255,255,.44);margin-bottom:18px}
+.fb-social{display:flex;gap:8px}
+.fb-social a{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;transition:all .2s}
+.fb-social a:hover{background:var(--orange)}
+.fc-title{font-size:10.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:18px}
+.fc-links{display:flex;flex-direction:column;gap:10px}
+.fc-links a{font-size:12.5px;color:rgba(255,255,255,.52);display:flex;align-items:center;gap:8px;transition:color .18s}
+.fc-links a:hover{color:var(--orange)}
+.foot-bottom{max-width:1380px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:22px 0;font-size:11.5px;color:rgba(255,255,255,.28)}
+.fbl{display:flex;gap:22px}
+.fbl a{color:rgba(255,255,255,.28);transition:color .18s}
+.fbl a:hover{color:var(--orange)}
+
+/* ══ SCROLL REVEAL ══ */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .65s ease,transform .65s ease}
+.reveal.visible{opacity:1;transform:none}
+
+/* ══ RESPONSIVE ══ */
+@media(max-width:1100px){
+  .team-grid{grid-template-columns:repeat(3,1fr)}
+  .featured-card{grid-template-columns:240px 1fr}
+  .foot-grid{grid-template-columns:1fr 1fr;gap:36px}
+}
+@media(max-width:768px){
+  .nav-menu,.nav-cta{display:none}
+  .hamburger{display:flex}
+  .team-grid{grid-template-columns:repeat(2,1fr)}
+  .featured-card{grid-template-columns:1fr;min-height:auto}
+  .fc-photo{min-height:280px}
+  .fc-body{padding:28px 28px 36px}
+  .fc-name{font-size:1.6rem}
+  .foot-grid{grid-template-columns:1fr;gap:28px}
+  .foot-bottom{flex-direction:column;gap:14px;text-align:center}
+}
+@media(max-width:500px){
+  .team-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:380px){
+  .team-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ TOPBAR ══ -->
+<div class="topbar">
+  <div class="tb-l">
+    <a href="#">
+      <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><rect x=".5" y="2.5" width="12" height="9" rx="1.5" stroke="rgba(255,255,255,.5)" stroke-width="1.1"/><path d="M.5 4.5l6 4 6-4" stroke="rgba(255,255,255,.5)" stroke-width="1.1"/></svg>
+      <span class="__cf_email__" data-cfemail="8ae3e4ece5cafee2eff9f3e4eff8edf3e4eff2fff9a4e9e5e7">[email&#160;protected]</span>
+    </a>
+    <a href="#">
+      <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><circle cx="6.5" cy="6.5" r="5.5" stroke="rgba(255,255,255,.5)" stroke-width="1.1"/><path d="M6.5 3.5v3l2 1.5" stroke="rgba(255,255,255,.5)" stroke-width="1.1" stroke-linecap="round"/></svg>
+      Global Operations
+    </a>
+  </div>
+  <div class="tb-soc">
+    <a href="#" title="LinkedIn"><svg width="13" height="13" viewBox="0 0 14 14" fill="none"><rect x="1" y="1" width="12" height="12" rx="2" stroke="rgba(255,255,255,.5)" stroke-width="1.2"/><path d="M4.5 6v4M4.5 4v.4M6.5 10V7.5C6.5 6.5 7 6 8 6s1.5.5 1.5 1.5V10M6.5 6v4" stroke="rgba(255,255,255,.5)" stroke-width="1.2" stroke-linecap="round"/></svg></a>
+    <a href="#" title="X / Twitter"><svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M2 2l10 10M12 2L2 12" stroke="rgba(255,255,255,.5)" stroke-width="1.5" stroke-linecap="round"/></svg></a>
+    <a href="#" title="Instagram"><svg width="13" height="13" viewBox="0 0 14 14" fill="none"><rect x="2" y="2" width="10" height="10" rx="3" stroke="rgba(255,255,255,.5)" stroke-width="1.2"/><circle cx="7" cy="7" r="2.5" stroke="rgba(255,255,255,.5)" stroke-width="1.2"/><circle cx="10.5" cy="3.5" r=".8" fill="rgba(255,255,255,.5)"/></svg></a>
+    <a href="#" title="Facebook"><svg width="13" height="13" viewBox="0 0 14 14" fill="none"><rect x="2" y="2" width="10" height="10" rx="2.5" stroke="rgba(255,255,255,.5)" stroke-width="1.2"/><path d="M8.5 12V8H10l.5-2H8.5V4.5c0-.5.3-1 1-1H11" stroke="rgba(255,255,255,.5)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div>
+</div>
+
+<!-- ══ NAVBAR ══ -->
+<nav class="navbar" id="navbar">
+  <div class="nav-wrap">
+    <a href="synergy_nexus_final4.html" class="nav-logo">
+      <img src="https://thesynergynexus.com/SYNERGY NEXUS.png" alt="SYNERGY NEXUS">
+    </a>
+    <ul class="nav-menu">
+      <li class="ni">
+        <span class="nl active">About <span class="arr"></span></span>
+        <ul class="dd1">
+          <li class="di"><a class="dl" href="about.html">About Us</a></li>
+          <li class="di"><a class="dl" href="team.html">The Team</a></li>
+        </ul>
+      </li>
+      <li class="ni">
+        <span class="nl">Events <span class="arr"></span></span>
+        <ul class="dd1">
+          <li class="di">
+            <span class="dl">Upcoming Events <span class="rarr"></span></span>
+            <ul class="dd2">
+              <li class="di"><a class="dl" href="#">🇪🇺 Europe Summit</a></li>
+              <li class="di"><a class="dl" href="#">🇯🇵 Japan JIBEX 2026</a></li>
+              <li class="di"><a class="dl" href="#">🇦🇪 UAE Dubai 2026</a></li>
+            </ul>
+          </li>
+          <li class="di"><a class="dl" href="#">Past Events</a></li>
+          <li class="di"><a class="dl" href="#">🇪🇸 Spain 2025 (Past)</a></li>
+        </ul>
+      </li>
+      <li class="ni"><a class="nl" href="#">EU Grant</a></li>
+      <li class="ni"><a class="nl" href="#">Community</a></li>
+      <li class="ni"><a class="nl" href="#">Contact</a></li>
+    </ul>
+    <a href="#" class="nav-cta">
+      Join Platform
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M7 3l4 4-4 4" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <button class="hamburger" id="hamburger" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ══ MOBILE MENU ══ -->
+<div class="mobile-menu" id="mobile-menu">
+  <div class="mm-item open">
+    <button class="mm-link" onclick="toggleMM(this)">About <span class="rarr"></span></button>
+    <div class="mm-sub">
+      <a href="about.html">About Us</a>
+      <a href="team.html">The Team</a>
+    </div>
+  </div>
+  <div class="mm-item">
+    <button class="mm-link" onclick="toggleMM(this)">Events <span class="rarr"></span></button>
+    <div class="mm-sub">
+      <a href="#">Europe Summit</a>
+      <a href="#">Japan JIBEX 2026</a>
+      <a href="#">UAE Dubai 2026</a>
+      <a href="#">Spain 2025 (Past)</a>
+    </div>
+  </div>
+  <div class="mm-item"><a class="mm-link" href="#">EU Grant</a></div>
+  <div class="mm-item"><a class="mm-link" href="#">Community</a></div>
+  <div class="mm-item"><a class="mm-link" href="#">Contact</a></div>
+  <div class="mm-cta">
+    <a href="#">
+      Join Platform
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M7 3l4 4-4 4" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+</div>
+
+<!-- ══ PAGE HERO ══ -->
+<section class="page-hero">
+  <div class="ph-bg"></div>
+  <div class="ph-ov"></div>
+  <div class="ph-dots"></div>
+  <div class="ph-inner">
+    <div class="ph-breadcrumb">
+      <a href="synergy_nexus_final4.html">Home</a>
+      <span class="sep">›</span>
+      <a href="about.html">About</a>
+      <span class="sep">›</span>
+      <span class="cur">The Team</span>
+    </div>
+    <div class="ph-pill">
+      <span class="ph-pill-dot"></span>
+      The People Behind the Platform
+    </div>
+    <h1 class="ph-h1">
+      Meet the <span class="ol">Leaders</span> &amp;<br><span class="bl">Builders</span> of SYNERGY NEXUS
+    </h1>
+    <p class="ph-sub">A multidisciplinary team with decades of experience in <strong>entrepreneurship, investment, internationalization, and technology</strong> — united by one mission: architect purposeful global business connections that generate measurable outcomes.</p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     IOBIX SERVICES SECTION
+══════════════════════════════════════ -->
+<div class="org-sec">
+  <div class="org-inner">
+
+    <!-- Org header strip -->
+    <div class="org-header">
+      <div class="org-pill orange">
+        <span class="org-pill-dot"></span>
+        IOBIX Services
+      </div>
+      <div class="org-rule"></div>
+      <div class="org-name">Driving Force Behind SYNERGY NEXUS</div>
+    </div>
+
+    <!-- Org description -->
+    <p class="org-desc">IOBIX is the strategic force behind SYNERGY NEXUS — a global business and technology collaboration platform designed to connect enterprises with high-potential tech companies for real, execution-driven partnerships. Through SYNERGY NEXUS, IOBIX enables cross-border market access, curated partner ecosystems, and outcome-focused collaboration programs that transform innovation into measurable business growth.</p>
+
+    <!-- Featured: Snehal Acharya -->
+    <div class="featured-card reveal">
+      <div class="fc-photo">
+        <img
+          src="snehal_exhibition.jpg"
+          alt="Snehal Acharya"
+          onerror="this.style.display='none';this.closest('.fc-photo').querySelector('.fc-photo-placeholder').style.display='flex'">
+        <div class="fc-photo-placeholder" style="display:none"><div class="fc-initials">SA</div></div>
+      </div>
+      <div class="fc-body">
+        <div class="fc-org-tag">IOBIX Services</div>
+        <div class="fc-name">Snehal Acharya</div>
+        <div class="fc-role">Director</div>
+        <p class="fc-bio">Snehal Acharya is a key pillar of the IOBIX leadership team and a driving force within SYNERGY NEXUS. With deep expertise in business strategy and cross-border collaboration, Snehal plays a critical role in shaping the platform's direction and ensuring that every engagement delivers real, commercially viable outcomes. His hands-on approach to building partnerships and enabling market access makes him instrumental in SYNERGY NEXUS's global expansion mission.</p>
+        <a href="https://www.linkedin.com/in/snehalacharya/" target="_blank" rel="noopener" class="fc-li">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="1" y="1" width="12" height="12" rx="2" stroke="#fff" stroke-width="1.2"/><path d="M4.5 6v4M4.5 4v.4M6.5 10V7.5C6.5 6.5 7 6 8 6s1.5.5 1.5 1.5V10M6.5 6v4" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg>
+          Connect on LinkedIn
+        </a>
+      </div>
+    </div>
+
+    <!-- IOBIX Team grid: Nikunj (CEO), Manav, Mihir -->
+    <div class="team-grid">
+
+      <!-- Nikunj Bera -->
+      <div class="tm-card reveal">
+        <div class="tm-photo">
+          <img src="https://thesynergynexus.com/images/Nikunj Bera.jpg" alt="Nikunj Bera"
+            onerror="this.style.display='none';this.closest('.tm-photo').querySelector('.tm-placeholder').style.display='flex'">
+          <div class="tm-placeholder" style="display:none"><div class="tm-placeholder-txt">NB</div></div>
+          <a href="https://www.linkedin.com/in/nikunj-bera-0b963425/" target="_blank" rel="noopener" class="tm-li-btn" title="LinkedIn">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="1" y="1" width="12" height="12" rx="2" stroke="#fff" stroke-width="1.2"/><path d="M4.5 6v4M4.5 4v.4M6.5 10V7.5C6.5 6.5 7 6 8 6s1.5.5 1.5 1.5V10M6.5 6v4" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg>
+          </a>
+        </div>
+        <div class="tm-body">
+          <div class="tm-name">Nikunj Bera</div>
+          <div class="tm-role">Chief Executive Officer (C.E.O.)</div>
+          <span class="tm-org-tag">IOBIX Services</span>
+        </div>
+      </div>
+
+      <!-- Manav Trivedi -->
+      <div class="tm-card reveal">
+        <div class="tm-photo">
+          <img src="https://thesynergynexus.com/images/Manav.jpg" alt="Manav Trivedi"
+            onerror="this.style.display='none';this.closest('.tm-photo').querySelector('.tm-placeholder').style.display='flex'">
+          <div class="tm-placeholder" style="display:none"><div class="tm-placeholder-txt">MT</div></div>
+          <a href="https://www.linkedin.com/in/the-enabler-m/" target="_blank" rel="noopener" class="tm-li-btn" title="LinkedIn">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="1" y="1" width="12" height="12" rx="2" stroke="#fff" stroke-width="1.2"/><path d="M4.5 6v4M4.5 4v.4M6.5 10V7.5C6.5 6.5 7 6 8 6s1.5.5 1.5 1.5V10M6.5 6v4" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg>
+          </a>
+        </div>
+        <div class="tm-body">
+          <div class="tm-name">Manav Trivedi</div>
+          <div class="tm-role">Manager, Business Development</div>
+          <span class="tm-org-tag">IOBIX Services</span>
+        </div>
+      </div>
+
+      <!-- Mihir Prajapti -->
+      <div class="tm-card reveal">
+        <div class="tm-photo">
+          <img src="https://thesynergynexus.com/images/MihirPrajapti.png" alt="Mihir Prajapti"
+            onerror="this.style.display='none';this.closest('.tm-photo').querySelector('.tm-placeholder').style.display='flex'">
+          <div class="tm-placeholder" style="display:none"><div class="tm-placeholder-txt">MP</div></div>
+          <a href="https://www.linkedin.com/in/mihir-p-685298327/" target="_blank" rel="noopener" class="tm-li-btn" title="LinkedIn">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="1" y="1" width="12" height="12" rx="2" stroke="#fff" stroke-width="1.2"/><path d="M4.5 6v4M4.5 4v.4M6.5 10V7.5C6.5 6.5 7 6 8 6s1.5.5 1.5 1.5V10M6.5 6v4" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg>
+          </a>
+        </div>
+        <div class="tm-body">
+          <div class="tm-name">Mihir Prajapti</div>
+          <div class="tm-role">Manager, Business Development</div>
+          <span class="tm-org-tag">IOBIX Services</span>
+        </div>
+      </div>
+
+    </div><!-- /team-grid IOBIX -->
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     STARTUPS.ST SECTION
+══════════════════════════════════════ -->
+<div class="org-sec alt">
+  <div class="org-inner">
+
+    <!-- Org header strip -->
+    <div class="org-header">
+      <div class="org-pill blue">
+        <span class="org-pill-dot"></span>
+        Startups.st
+      </div>
+      <div class="org-rule"></div>
+      <div class="org-name">Global Co-Organizer &amp; Strategic Partner</div>
+    </div>
+
+    <!-- Org description -->
+    <p class="org-desc">Behind SYNERGY NEXUS, Startups.st is a multidisciplinary team with decades of experience in entrepreneurship, investment, internationalization, and softlanding. Passionate about identifying potential and turning challenges into opportunities, they bring deep regional expertise across Europe and Latin America — making them the ideal strategic co-partner for SYNERGY NEXUS's global expansion.</p>
+
+    <!-- Featured: Juan Carlos Bugallo -->
+    <div class="featured-card bt reveal">
+      <div class="fc-photo">
+        <img
+          src="https://thesynergynexus.com/images/fotos/Juan C Bugallo.png"
+          alt="Juan Carlos Bugallo"
+          onerror="this.style.display='none';this.closest('.fc-photo').querySelector('.fc-photo-placeholder').style.display='flex'">
+        <div class="fc-photo-placeholder" style="display:none"><div class="fc-initials">JB</div></div>
+      </div>
+      <div class="fc-body">
+        <div class="fc-org-tag bt">Startups.st</div>
+        <div class="fc-name">Juan Carlos Bugallo</div>
+        <div class="fc-role bt">CEO &amp; Co-Founder · Director of Business Development</div>
+        <p class="fc-bio">Juan Carlos Bugallo is a seasoned entrepreneur and business development leader who co-founded Startups.st to bridge the gap between high-growth startups and global market opportunities. His deep network across Europe and Latin America makes him a central force in SYNERGY NEXUS's international expansion strategy. He leads with clarity, intent, and a relentless focus on execution — connecting the right stakeholders to drive sustainable cross-border growth.</p>
+        <a href="https://www.linkedin.com/in/juancarlosbugallo/" target="_blank" rel="noopener" class="fc-li">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="1" y="1" width="12" height="12" rx="2" stroke="#fff" stroke-width="1.2"/><path d="M4.5 6v4M4.5 4v.4M6.5 10V7.5C6.5 6.5 7 6 8 6s1.5.5 1.5 1.5V10M6.5 6v4" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg>
+          Connect on LinkedIn
+        </a>
+      </div>
+    </div>
+
+    <!-- Startups.st Team grid — 4 per row, 3 rows -->
+    <div class="team-grid">
+
+      <!-- Raul Touza -->
+      <div class="tm-card bt reveal">
+        <div class="tm-photo">
+          <img src="https://thesynergynexus.com/images/fotos/Raul Touza.png" alt="Raul Touza"
+            onerror="this.style.display='none';this.closest('.tm-photo').querySelector('.tm-placeholder').style.display='flex'">
+          <div class="tm-placeholder" style="display:none"><div class="tm-placeholder-txt">RT</div></div>
+          <a href="https://www.linkedin.com/in/raultouzadavid/" target="_blank" rel="noopener" class="tm-li-btn" title="LinkedIn">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="1" y="1" width="12" height="12" rx="2" stroke="#fff" stroke-width="1.2"/><path d="M4.5 6v4M4.5 4v.4M6.5 10V7.5C6.5 6.5 7 6 8 6s1.5.5 1.5 1.5V10M6.5 6v4" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg>
+          </a>
+        </div>
+        <div class="tm-body">
+          <div class="tm-name">Raul Touza</div>
+          <div class="tm-role">Co-Founder &amp; Director of the International Area</div>
+          <span class="tm-org-tag">Startups.st</span>
+        </div>
+      </div>
+
+      <!-- Roberto Touza -->
+      <div class="tm-card bt reveal">
+        <div class="tm-photo">
+          <img src="https://thesynergynexus.com/images/fotos/Roberto Touza.webp" alt="Roberto Touza"
+            onerror="this.style.display='none';this.closest('.tm-photo').querySelector('.tm-placeholder').style.display='flex'">
+          <div class="tm-placeholder" style="display:none"><div class="tm-placeholder-txt">RT</div></div>
+          <a href="https://www.linkedin.com/in/rtouzadavid/" target="_blank" rel="noopener" class="tm-li-btn" title="LinkedIn">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="1" y="1" width="12" height="12" rx="2" stroke="#fff" stroke-width="1.2"/><path d="M4.5 6v4M4.5 4v.4M6.5 10V7.5C6.5 6.5 7 6 8 6s1.5.5 1.5 1.5V10M6.5 6v4" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg>
+          </a>
+        </div>
+        <div class="tm-body">
+          <div class="tm-name">Roberto Touza</div>
+          <div class="tm-role">CEO &amp; Co-Founder</div>
+          <span class="tm-org-tag">Startups.st</span>
+        </div>
+      </div>
+
+      <!-- Ana Caballero -->
+      <div class="tm-card bt reveal">
+        <div class="tm-photo">
+          <img src="https://thesynergynexus.com/images/fotos/Ana Caballero.jpg" alt="Ana Caballero"
+            onerror="this.style.display='none';this.closest('.tm-photo').querySelector('.tm-placeholder').style.display='flex'">
+          <div class="tm-placeholder" style="display:none"><div class="tm-placeholder-txt">AC</div></div>
+          <a href="https://www.linkedin.com/in/anacaballerom/" target="_blank" rel="noopener" class="tm-li-btn" title="LinkedIn">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="1" y="1" width="12" height="12" rx="2" stroke="#fff" stroke-width="1.2"/><path d="M4.5 6v4M4.5 4v.4M6.5 10V7.5C6.5 6.5 7 6 8 6s1.5.5 1.5 1.5V10M6.5 6v4" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg>
+          </a>
+        </div>
+        <div class="tm-body">
+          <div class="tm-name">Ana Caballero</div>
+          <div class="tm-role">Director, Health &amp; Biotechnology Area</div>
+          <span class="tm-org-tag">Startups.st</span>
+        </div>
+      </div>
+
+      <!-- Carol Vanessa -->
+      <div class="tm-card bt reveal">
+        <div class="tm-photo">
+          <img src="https://thesynergynexus.com/images/fotos/Carol Vanessa.png" alt="Carol Vanessa"
+            onerror="this.style.display='none';this.closest('.tm-photo').querySelector('.tm-placeholder').style.display='flex'">
+          <div class="tm-placeholder" style="display:none"><div class="tm-placeholder-txt">CV</div></div>
+          <a href="https://www.linkedin.com/in/carol-vanessa-rodriguez-b0591a65/" target="_blank" rel="noopener" class="tm-li-btn" title="LinkedIn">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="1" y="1" width="12" height="12" rx="2" stroke="#fff" stroke-width="1.2"/><path d="M4.5 6v4M4.5 4v.4M6.5 10V7.5C6.5 6.5 7 6 8 6s1.5.5 1.5 1.5V10M6.5 6v4" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg>
+          </a>
+        </div>
+        <div class="tm-body">
+          <div class="tm-name">Carol Vanessa</div>
+          <div class="tm-role">Director, Operations &amp; Control</div>
+          <span class="tm-org-tag">Startups.st</span>
+        </div>
+      </div>
+
+      <!-- Oscar Dominguez -->
+      <div class="tm-card bt reveal">
+        <div class="tm-photo">
+          <img src="https://thesynergynexus.com/images/fotos/Oscar Dominguez.png" alt="Oscar Dominguez"
+            onerror="this.style.display='none';this.closest('.tm-photo').querySelector('.tm-placeholder').style.display='flex'">
+          <div class="tm-placeholder" style="display:none"><div class="tm-placeholder-txt">OD</div></div>
+          <a href="https://www.linkedin.com/in/oscar-dom%C3%ADnguez-gonz%C3%A1lez-6b0333158/" target="_blank" rel="noopener" class="tm-li-btn" title="LinkedIn">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="1" y="1" width="12" height="12" rx="2" stroke="#fff" stroke-width="1.2"/><path d="M4.5 6v4M4.5 4v.4M6.5 10V7.5C6.5 6.5 7 6 8 6s1.5.5 1.5 1.5V10M6.5 6v4" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg>
+          </a>
+        </div>
+        <div class="tm-body">
+          <div class="tm-name">Oscar Dominguez</div>
+          <div class="tm-role">Head of Corporate Events</div>
+          <span class="tm-org-tag">Startups.st</span>
+        </div>
+      </div>
+
+      <!-- Elena Garcia -->
+      <div class="tm-card bt reveal">
+        <div class="tm-photo">
+          <img src="https://thesynergynexus.com/images/fotos/Elena Garcia.webp" alt="Elena Garcia"
+            onerror="this.style.display='none';this.closest('.tm-photo').querySelector('.tm-placeholder').style.display='flex'">
+          <div class="tm-placeholder" style="display:none"><div class="tm-placeholder-txt">EG</div></div>
+          <a href="https://www.linkedin.com/in/elenagarciarey/" target="_blank" rel="noopener" class="tm-li-btn" title="LinkedIn">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="1" y="1" width="12" height="12" rx="2" stroke="#fff" stroke-width="1.2"/><path d="M4.5 6v4M4.5 4v.4M6.5 10V7.5C6.5 6.5 7 6 8 6s1.5.5 1.5 1.5V10M6.5 6v4" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg>
+          </a>
+        </div>
+        <div class="tm-body">
+          <div class="tm-name">Elena Garcia</div>
+          <div class="tm-role">Operations &amp; Administration</div>
+          <span class="tm-org-tag">Startups.st</span>
+        </div>
+      </div>
+
+      <!-- Tatiana Monsalve -->
+      <div class="tm-card bt reveal">
+        <div class="tm-photo">
+          <img src="https://thesynergynexus.com/images/fotos/Tatiana Monsalve.webp" alt="Tatiana Monsalve"
+            onerror="this.style.display='none';this.closest('.tm-photo').querySelector('.tm-placeholder').style.display='flex'">
+          <div class="tm-placeholder" style="display:none"><div class="tm-placeholder-txt">TM</div></div>
+          <a href="https://www.linkedin.com/in/tatianamondua/" target="_blank" rel="noopener" class="tm-li-btn" title="LinkedIn">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="1" y="1" width="12" height="12" rx="2" stroke="#fff" stroke-width="1.2"/><path d="M4.5 6v4M4.5 4v.4M6.5 10V7.5C6.5 6.5 7 6 8 6s1.5.5 1.5 1.5V10M6.5 6v4" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg>
+          </a>
+        </div>
+        <div class="tm-body">
+          <div class="tm-name">Tatiana Monsalve</div>
+          <div class="tm-role">Director, Aerospace &amp; Defense Area</div>
+          <span class="tm-org-tag">Startups.st</span>
+        </div>
+      </div>
+
+      <!-- Daniel Veiga -->
+      <div class="tm-card bt reveal">
+        <div class="tm-photo">
+          <img src="https://thesynergynexus.com/images/fotos/Daniel Veiga.webp" alt="Daniel Veiga"
+            onerror="this.style.display='none';this.closest('.tm-photo').querySelector('.tm-placeholder').style.display='flex'">
+          <div class="tm-placeholder" style="display:none"><div class="tm-placeholder-txt">DV</div></div>
+          <a href="https://www.linkedin.com/in/danvei/" target="_blank" rel="noopener" class="tm-li-btn" title="LinkedIn">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="1" y="1" width="12" height="12" rx="2" stroke="#fff" stroke-width="1.2"/><path d="M4.5 6v4M4.5 4v.4M6.5 10V7.5C6.5 6.5 7 6 8 6s1.5.5 1.5 1.5V10M6.5 6v4" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg>
+          </a>
+        </div>
+        <div class="tm-body">
+          <div class="tm-name">Daniel Veiga</div>
+          <div class="tm-role">Operations &amp; Administration</div>
+          <span class="tm-org-tag">Startups.st</span>
+        </div>
+      </div>
+
+      <!-- Andrea Brandariz -->
+      <div class="tm-card bt reveal">
+        <div class="tm-photo">
+          <img src="https://thesynergynexus.com/images/fotos/Andrea Brandariz.webp" alt="Andrea Brandariz"
+            onerror="this.style.display='none';this.closest('.tm-photo').querySelector('.tm-placeholder').style.display='flex'">
+          <div class="tm-placeholder" style="display:none"><div class="tm-placeholder-txt">AB</div></div>
+          <a href="https://www.linkedin.com/in/andreabrandarizalbor%C3%A9s/" target="_blank" rel="noopener" class="tm-li-btn" title="LinkedIn">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="1" y="1" width="12" height="12" rx="2" stroke="#fff" stroke-width="1.2"/><path d="M4.5 6v4M4.5 4v.4M6.5 10V7.5C6.5 6.5 7 6 8 6s1.5.5 1.5 1.5V10M6.5 6v4" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg>
+          </a>
+        </div>
+        <div class="tm-body">
+          <div class="tm-name">Andrea Brandariz</div>
+          <div class="tm-role">Public Tenders &amp; Procurement Management</div>
+          <span class="tm-org-tag">Startups.st</span>
+        </div>
+      </div>
+
+      <!-- Samuel Martin Ruiz -->
+      <div class="tm-card bt reveal">
+        <div class="tm-photo">
+          <img src="https://thesynergynexus.com/images/fotos/11.PNG" alt="Samuel Martin Ruiz"
+            onerror="this.style.display='none';this.closest('.tm-photo').querySelector('.tm-placeholder').style.display='flex'">
+          <div class="tm-placeholder" style="display:none"><div class="tm-placeholder-txt">SM</div></div>
+          <a href="https://www.linkedin.com/in/samuel-martin-ruiz-1923b023a/" target="_blank" rel="noopener" class="tm-li-btn" title="LinkedIn">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="1" y="1" width="12" height="12" rx="2" stroke="#fff" stroke-width="1.2"/><path d="M4.5 6v4M4.5 4v.4M6.5 10V7.5C6.5 6.5 7 6 8 6s1.5.5 1.5 1.5V10M6.5 6v4" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg>
+          </a>
+        </div>
+        <div class="tm-body">
+          <div class="tm-name">Samuel Martin Ruiz</div>
+          <div class="tm-role">Head of Marketing</div>
+          <span class="tm-org-tag">Startups.st</span>
+        </div>
+      </div>
+
+    </div><!-- /team-grid Startups.st -->
+  </div>
+</div>
+
+<!-- ══ CTA BAND ══ -->
+<div class="cta-band reveal">
+  <div class="cta-inner">
+    <h2 class="cta-h">Join the SYNERGY NEXUS Ecosystem</h2>
+    <p class="cta-p">Our team is passionate about creating purposeful global connections that deliver measurable business outcomes. If you share that vision, let's build something together.</p>
+    <div class="cta-btns">
+      <a href="about.html" class="btn-white">
+        Learn About Us
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a href="#" class="btn-ghost-w">
+        Apply to Join Platform
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M7 3l4 4-4 4" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="foot-grid">
+    <div>
+      <div class="fb-logo">
+        <img src="https://thesynergynexus.com/SYNERGY NEXUS.png" alt="SYNERGY NEXUS">
+      </div>
+      <p class="fb-p">Architecting the Framework for Global Scaling and Cross-Border Innovation. A high-trust global business platform where leaders meet to collaborate, invest, and scale without borders.</p>
+      <div class="fb-pow">Powered &amp; Developed By</div>
+      <div class="fb-pnames">IOBIX Services &nbsp;·&nbsp; Startups.st</div>
+      <div class="fb-social">
+        <a href="#" title="LinkedIn"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="1" y="1" width="12" height="12" rx="2" stroke="rgba(255,255,255,.5)" stroke-width="1.2"/><path d="M4.5 6v4M4.5 4v.4M6.5 10V7.5C6.5 6.5 7 6 8 6s1.5.5 1.5 1.5V10M6.5 6v4" stroke="rgba(255,255,255,.5)" stroke-width="1.2" stroke-linecap="round"/></svg></a>
+        <a href="#" title="X"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 2l10 10M12 2L2 12" stroke="rgba(255,255,255,.5)" stroke-width="1.5" stroke-linecap="round"/></svg></a>
+        <a href="#" title="Instagram"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="2" y="2" width="10" height="10" rx="3" stroke="rgba(255,255,255,.5)" stroke-width="1.2"/><circle cx="7" cy="7" r="2.5" stroke="rgba(255,255,255,.5)" stroke-width="1.2"/><circle cx="10.5" cy="3.5" r=".8" fill="rgba(255,255,255,.5)"/></svg></a>
+        <a href="#" title="Facebook"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="2" y="2" width="10" height="10" rx="2.5" stroke="rgba(255,255,255,.5)" stroke-width="1.2"/><path d="M8.5 12V8H10l.5-2H8.5V4.5c0-.5.3-1 1-1H11" stroke="rgba(255,255,255,.5)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </div>
+    <div>
+      <h5 class="fc-title">Events</h5>
+      <ul class="fc-links">
+        <li><a href="#"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5h6M5 2l3 3-3 3" stroke="rgba(255,255,255,.3)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Europe Summit</a></li>
+        <li><a href="#"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5h6M5 2l3 3-3 3" stroke="rgba(255,255,255,.3)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Japan JIBEX 2026</a></li>
+        <li><a href="#"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5h6M5 2l3 3-3 3" stroke="rgba(255,255,255,.3)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg> UAE Summit</a></li>
+        <li><a href="#"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5h6M5 2l3 3-3 3" stroke="rgba(255,255,255,.3)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Spain (Past)</a></li>
+        <li><a href="#"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5h6M5 2l3 3-3 3" stroke="rgba(255,255,255,.3)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg> All Events</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5 class="fc-title">Platform</h5>
+      <ul class="fc-links">
+        <li><a href="about.html"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5h6M5 2l3 3-3 3" stroke="rgba(255,255,255,.3)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg> About Us</a></li>
+        <li><a href="team.html"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5h6M5 2l3 3-3 3" stroke="rgba(255,255,255,.3)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg> The Team</a></li>
+        <li><a href="#"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5h6M5 2l3 3-3 3" stroke="rgba(255,255,255,.3)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Community</a></li>
+        <li><a href="#"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5h6M5 2l3 3-3 3" stroke="rgba(255,255,255,.3)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Case Studies</a></li>
+        <li><a href="#"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5h6M5 2l3 3-3 3" stroke="rgba(255,255,255,.3)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Opportunities</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5 class="fc-title">Register</h5>
+      <ul class="fc-links">
+        <li><a href="#"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5h6M5 2l3 3-3 3" stroke="rgba(255,255,255,.3)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Community Members</a></li>
+        <li><a href="#"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5h6M5 2l3 3-3 3" stroke="rgba(255,255,255,.3)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Exhibitors</a></li>
+        <li><a href="#"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5h6M5 2l3 3-3 3" stroke="rgba(255,255,255,.3)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Attendees</a></li>
+        <li><a href="#"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5h6M5 2l3 3-3 3" stroke="rgba(255,255,255,.3)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Institutional Partner</a></li>
+        <li><a href="#"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5h6M5 2l3 3-3 3" stroke="rgba(255,255,255,.3)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Funds / Investor</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <p>© 2024 SYNERGY NEXUS. All rights reserved.</p>
+    <div class="fbl">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Use</a>
+      <a href="#">Cookie Policy</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ══ SCRIPTS — identical to home page ══ -->
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  // Navbar scroll shadow
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', function() {
+    navbar.classList.toggle('scrolled', window.scrollY > 10);
+  });
+
+  // Mobile Menu
+  const hbg = document.getElementById('hamburger');
+  const mmenu = document.getElementById('mobile-menu');
+  function closeMobileMenu() {
+    hbg.classList.remove('open');
+    mmenu.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  hbg.addEventListener('click', function() {
+    const isOpen = mmenu.classList.toggle('open');
+    hbg.classList.toggle('open', isOpen);
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  });
+  document.addEventListener('click', function(e) {
+    if (!hbg.contains(e.target) && !mmenu.contains(e.target)) { closeMobileMenu(); }
+  });
+  function toggleMM(el) {
+    const item = el.closest('.mm-item');
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('#mobile-menu > .mm-item.open').forEach(function(s) {
+      if (s !== item) s.classList.remove('open');
+    });
+    item.classList.toggle('open', !wasOpen);
+  }
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const revealObserver = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) {
+      if (e.isIntersecting) { e.target.classList.add('visible'); revealObserver.unobserve(e.target); }
+    });
+  }, { threshold: 0.05, rootMargin: '0px 0px -40px 0px' });
+  revealEls.forEach(function(el) { revealObserver.observe(el); });
+</script>
+
+</body>
+</html>

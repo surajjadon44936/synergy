@@ -1,0 +1,1611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SYNERGY NEXUS | Europe Summit 2025 – Upcoming Events</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Montserrat',sans-serif;background:#fff;color:#1a1a2e;overflow-x:hidden;line-height:1.6}
+img{display:block;max-width:100%}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+
+:root{
+  --navy:#1a1a4e;--navy2:#12123a;--navy3:#0d0d2b;
+  --orange:#F19720;--orange2:#d4820f;--orange3:#fff3e0;
+  --blue:#26B8E6;--blue2:#1a9dc4;--blue3:#e3f6fd;
+  --white:#fff;--g1:#f7f8fc;--g2:#eef0f7;--g3:#dde0ef;
+  --t1:#1a1a2e;--t2:#3a3a58;--t3:#7a7a9a;
+  --s1:0 2px 20px rgba(26,26,78,.07);
+  --s2:0 10px 44px rgba(26,26,78,.13);
+  --s3:0 24px 64px rgba(26,26,78,.18);
+  --nav-h:74px;--top-h:38px;
+  --r:10px;--r2:14px;
+}
+
+/* ══ TOPBAR ══ */
+.topbar{height:var(--top-h);background:var(--navy3);display:flex;align-items:center;padding:0 5%;justify-content:space-between}
+.tb-l{display:flex;gap:28px}
+.tb-l a{font-size:11.5px;font-weight:500;color:rgba(255,255,255,.52);letter-spacing:.04em;display:flex;align-items:center;gap:7px;transition:color .2s}
+.tb-l a:hover{color:var(--orange)}
+.tb-soc{display:flex;gap:7px}
+.tb-soc a{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.09);display:flex;align-items:center;justify-content:center;transition:all .2s}
+.tb-soc a:hover{background:var(--orange)}
+
+/* ══ NAVBAR ══ */
+.navbar{position:sticky;top:0;z-index:999;background:#fff;border-bottom:1px solid var(--g3);height:var(--nav-h);transition:box-shadow .3s}
+.navbar.scrolled{box-shadow:0 4px 32px rgba(26,26,78,.12);border-bottom-color:transparent}
+.nav-wrap{height:100%;max-width:1380px;margin:0 auto;padding:0 5%;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.nav-logo img{height:52px;object-fit:contain;background:none;border-radius:0;padding:0}
+.nav-menu{display:flex;align-items:stretch;height:100%}
+.ni{position:relative;height:100%;display:flex;align-items:center}
+.nl{display:flex;align-items:center;gap:4px;padding:0 13px;height:100%;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--t1);cursor:pointer;white-space:nowrap;border-bottom:3px solid transparent;transition:all .22s;user-select:none}
+.nl:hover,.ni:hover>.nl{color:var(--orange);border-bottom-color:var(--orange)}
+.nl.active{color:var(--orange);border-bottom-color:var(--orange)}
+.arr{display:inline-block;width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .22s;margin-left:1px}
+.ni:hover>.nl .arr{transform:rotate(-135deg) translateY(-2px)}
+.nav-cta{flex-shrink:0;padding:11px 26px;background:var(--orange);color:#fff;font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;border-radius:4px;transition:all .22s;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.nav-cta:hover{background:var(--orange2);box-shadow:0 4px 20px rgba(241,151,32,.38);transform:translateY(-1px)}
+
+/* ══ DROPDOWN ENGINE ══ */
+.dd1{position:absolute;top:100%;left:0;min-width:228px;background:#fff;border-top:3px solid var(--orange);box-shadow:var(--s3);border-radius:0 0 var(--r) var(--r);opacity:0;visibility:hidden;transform:translateY(8px);transition:all .22s ease;z-index:800}
+.ni:hover>.dd1{opacity:1;visibility:visible;transform:translateY(0)}
+.dd2{position:absolute;top:0;left:100%;min-width:210px;background:#fff;border-top:3px solid var(--navy);box-shadow:var(--s3);border-radius:0 var(--r) var(--r) var(--r);opacity:0;visibility:hidden;transform:translateX(8px);transition:all .22s;z-index:900}
+.di:hover>.dd2{opacity:1;visibility:visible;transform:translateX(0)}
+.dd3{position:absolute;top:0;left:100%;min-width:190px;background:#fff;border-top:3px solid var(--orange);box-shadow:var(--s3);border-radius:0 var(--r) var(--r) var(--r);opacity:0;visibility:hidden;transform:translateX(8px);transition:all .22s;z-index:1000}
+.di:hover>.dd3{opacity:1;visibility:visible;transform:translateX(0)}
+.di{position:relative}
+.dl{display:flex;align-items:center;justify-content:space-between;padding:11px 18px;font-size:12px;font-weight:600;letter-spacing:.03em;color:var(--t2);border-bottom:1px solid var(--g2);transition:all .18s;cursor:pointer}
+.di:last-child>.dl{border-bottom:none}
+.dl:hover,.di:hover>.dl{background:var(--orange3);color:var(--orange2);padding-left:23px}
+.dd2 .dl:hover,.dd2 .di:hover>.dl{background:#eef1fc;color:var(--navy);padding-left:23px}
+.rarr{width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);flex-shrink:0}
+
+/* ══ HAMBURGER ══ */
+.hamburger{display:none;flex-direction:column;justify-content:center;align-items:center;width:44px;height:44px;cursor:pointer;border-radius:8px;background:var(--g1);border:1.5px solid var(--g3);transition:all .22s;flex-shrink:0;gap:5px}
+.hamburger:hover{background:var(--orange3);border-color:var(--orange)}
+.hamburger span{display:block;width:22px;height:2px;background:var(--navy);border-radius:2px;transition:all .3s}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0;transform:scaleX(0)}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* ══ MOBILE MENU ══ */
+.mobile-menu{display:none;position:fixed;top:calc(var(--top-h) + var(--nav-h));left:0;right:0;bottom:0;background:#fff;z-index:998;overflow-y:auto;padding:16px 0 40px;box-shadow:var(--s3);transform:translateY(-12px);opacity:0;transition:opacity .25s ease,transform .25s ease;pointer-events:none}
+.mobile-menu.open{opacity:1;transform:translateY(0);pointer-events:all}
+.mm-item{border-bottom:1px solid var(--g2)}
+.mm-link{display:flex;align-items:center;justify-content:space-between;padding:15px 24px;font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--navy);cursor:pointer;transition:all .18s}
+.mm-link:hover{color:var(--orange);background:var(--orange3);padding-left:28px}
+.mm-arr{width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .22s;flex-shrink:0}
+.mm-item.open>.mm-link .mm-arr{transform:rotate(-135deg)}
+.mm-sub{display:none;padding:0;background:var(--g1)}
+.mm-item.open>.mm-sub{display:block}
+.mm-sub-link{display:flex;align-items:center;justify-content:space-between;padding:12px 24px 12px 38px;font-size:12px;font-weight:600;color:var(--t2);cursor:pointer;border-bottom:1px solid var(--g2);transition:all .18s}
+.mm-sub-link:hover{color:var(--orange);background:var(--orange3);padding-left:42px}
+.mm-sub2{display:none;background:#fff}
+.mm-sub-item.open>.mm-sub2{display:block}
+.mm-sub-item.open>.mm-sub-link .mm-arr{transform:rotate(-135deg)}
+.mm-sub2-link{padding:10px 24px 10px 52px;font-size:11.5px;font-weight:600;color:var(--t3);cursor:pointer;border-bottom:1px solid var(--g2);transition:all .18s;display:flex;align-items:center;justify-content:space-between}
+.mm-sub2-link:hover{color:var(--orange);background:var(--orange3);padding-left:56px}
+.mm-sub3{display:none;background:var(--g1)}
+.mm-sub2-item.open>.mm-sub3{display:block}
+.mm-sub2-item.open>.mm-sub2-link{color:var(--orange)}
+.mm-sub3-link{padding:9px 24px 9px 66px;font-size:11px;font-weight:600;color:var(--t3);cursor:pointer;border-bottom:1px solid var(--g2);transition:all .18s;display:block}
+.mm-sub3-link:hover{color:var(--orange);background:var(--orange3)}
+.mm-cta{margin:20px 24px 0;display:block;padding:14px;background:var(--orange);color:#fff;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;border-radius:6px;text-align:center;transition:all .22s}
+.mm-cta:hover{background:var(--orange2)}
+
+/* ══ EVENT REGION SWITCHER ══ */
+.region-bar{background:var(--navy);padding:0 5%}
+.region-inner{max-width:1380px;margin:0 auto;display:flex;align-items:center;gap:0;border-bottom:1px solid rgba(255,255,255,.08)}
+.region-btn{padding:14px 26px;font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.42);cursor:pointer;border-bottom:3px solid transparent;transition:all .22s;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.region-btn:hover{color:rgba(255,255,255,.78);background:rgba(255,255,255,.04)}
+.region-btn.active{color:#fff;border-bottom-color:var(--orange)}
+.region-label{font-size:10px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.28);padding:14px 0 14px 20px;margin-right:8px;border-right:1px solid rgba(255,255,255,.08);padding-right:20px}
+
+/* ══ HERO BANNER ══ */
+.event-hero{position:relative;overflow:hidden;min-height:620px;display:flex;align-items:center}
+.event-hero-bg{position:absolute;inset:0;z-index:0}
+.event-hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center top}
+.event-hero-ov{position:absolute;inset:0;z-index:1;background:linear-gradient(105deg,rgba(8,8,30,.94) 0%,rgba(12,12,40,.85) 40%,rgba(10,10,35,.5) 72%,rgba(8,8,25,.18) 100%)}
+.event-hero-inner{position:relative;z-index:2;max-width:1380px;margin:0 auto;padding:80px 5%;width:100%}
+.hero-breadcrumb{display:flex;align-items:center;gap:8px;margin-bottom:20px;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.38)}
+.hero-breadcrumb span{color:var(--orange)}
+.hero-breadcrumb svg{opacity:.4}
+.event-pill{display:inline-flex;align-items:center;gap:9px;background:rgba(241,151,32,.16);border:1px solid rgba(241,151,32,.4);color:var(--orange);font-size:10.5px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;padding:7px 18px;border-radius:100px;margin-bottom:24px;backdrop-filter:blur(4px)}
+.event-pill-dot{width:7px;height:7px;border-radius:50%;background:var(--orange);animation:blink 2s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.7)}}
+.event-hero-h1{font-size:clamp(2.4rem,4.8vw,4.2rem);font-weight:900;line-height:1.06;letter-spacing:-.04em;color:#fff;margin-bottom:18px;max-width:780px}
+.event-hero-h1 .ol{color:var(--orange)}
+.event-hero-h1 .bl{color:var(--blue)}
+.event-hero-tagline{font-size:1rem;font-weight:400;color:rgba(255,255,255,.62);line-height:1.85;max-width:560px;margin-bottom:32px}
+.event-hero-tagline strong{color:rgba(255,255,255,.9);font-weight:600}
+.event-meta-strip{display:flex;flex-wrap:wrap;gap:24px;margin-bottom:36px}
+.em-item{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:600;color:rgba(255,255,255,.68)}
+.em-icon{width:34px;height:34px;border-radius:8px;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;flex-shrink:0;border:1px solid rgba(255,255,255,.14)}
+.em-val{color:#fff;font-weight:700}
+.event-hero-btns{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.btn-o{display:inline-flex;align-items:center;gap:10px;padding:15px 32px;background:var(--orange);color:#fff;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;border-radius:4px;transition:all .25s}
+.btn-o:hover{background:var(--orange2);transform:translateY(-2px);box-shadow:0 8px 28px rgba(241,151,32,.42)}
+.btn-ghost{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;background:rgba(255,255,255,.08);color:rgba(255,255,255,.88);border:1.5px solid rgba(255,255,255,.32);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border-radius:4px;transition:all .25s;backdrop-filter:blur(4px)}
+.btn-ghost:hover{border-color:rgba(255,255,255,.72);background:rgba(255,255,255,.14)}
+.event-hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:absolute;bottom:0;right:0;left:0;z-index:3;background:rgba(10,10,35,.72);backdrop-filter:blur(14px);border-top:1px solid rgba(255,255,255,.08)}
+.ehs-item{padding:22px 28px;text-align:center;border-right:1px solid rgba(255,255,255,.06)}
+.ehs-item:last-child{border-right:none}
+.ehs-num{font-size:2rem;font-weight:900;color:#fff;line-height:1;letter-spacing:-.02em}
+.ehs-num sup{font-size:.85rem;color:var(--orange);vertical-align:super;font-weight:700}
+.ehs-label{font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-top:4px}
+
+/* ══ SECTION COMMON ══ */
+.sec{padding:88px 5%}
+.sec-inner{max-width:1380px;margin:0 auto}
+.eyebrow{font-size:10px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--orange);display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.eyebrow::before{content:'';width:24px;height:2.5px;background:var(--orange);border-radius:2px}
+.sec-h{font-size:clamp(1.9rem,3vw,2.7rem);font-weight:900;letter-spacing:-.025em;line-height:1.12;color:var(--navy);margin-bottom:14px}
+.sec-h .ac{color:var(--orange)}
+.sec-h .acb{color:var(--blue2)}
+.sec-p{font-size:.94rem;font-weight:400;color:var(--t3);line-height:1.88;max-width:610px;margin-bottom:48px}
+.divider{border:none;border-top:1px solid var(--g2)}
+
+/* ══ AGENDA ══ */
+.agenda-sec{background:var(--g1)}
+.agenda-tabs{display:flex;gap:0;border-bottom:2px solid var(--g3);margin-bottom:40px;overflow-x:auto}
+.agenda-tab{padding:14px 22px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--t3);cursor:pointer;border-bottom:3px solid transparent;transition:all .2s;white-space:nowrap;margin-bottom:-2px}
+.agenda-tab:hover{color:var(--navy)}
+.agenda-tab.active{color:var(--orange);border-bottom-color:var(--orange)}
+.agenda-day{display:none}
+.agenda-day.active{display:block}
+.agenda-timeline{display:flex;flex-direction:column;gap:0}
+.at-item{display:grid;grid-template-columns:120px 1fr;gap:0;border-bottom:1px solid var(--g2);transition:background .2s}
+.at-item:last-child{border-bottom:none}
+.at-item:hover{background:var(--orange3)}
+.at-time{padding:22px 20px 22px 0;font-size:12px;font-weight:700;color:var(--orange);letter-spacing:.06em;white-space:nowrap}
+.at-content{padding:22px 0;border-left:2px solid var(--g3);padding-left:24px}
+.at-item:hover .at-content{border-left-color:var(--orange)}
+.at-tag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:3px 10px;border-radius:100px;margin-bottom:8px}
+.at-tag.keynote{background:rgba(241,151,32,.14);color:var(--orange2)}
+.at-tag.panel{background:var(--blue3);color:var(--blue2)}
+.at-tag.networking{background:#e8f8e8;color:#2a7a2a}
+.at-tag.workshop{background:#f3e8ff;color:#7a2a9a}
+.at-tag.break{background:var(--g2);color:var(--t3)}
+.at-title{font-size:14.5px;font-weight:700;color:var(--navy);margin-bottom:6px;line-height:1.35}
+.at-desc{font-size:12.5px;color:var(--t3);line-height:1.7;max-width:700px}
+.at-speakers{display:flex;align-items:center;gap:8px;margin-top:10px}
+.at-speaker-avatar{width:28px;height:28px;border-radius:50%;object-fit:cover;border:2px solid #fff;box-shadow:var(--s1)}
+.at-speaker-name{font-size:11.5px;font-weight:600;color:var(--t2)}
+
+/* ══ SECTORS ══ */
+.sectors-sec{background:#fff}
+.sectors-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.sector-card{position:relative;border-radius:14px;overflow:hidden;height:220px;cursor:pointer;transition:all .35s;box-shadow:var(--s1)}
+.sector-card:hover{transform:translateY(-6px);box-shadow:var(--s3)}
+.sector-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.sector-card:hover .sector-img{transform:scale(1.07)}
+.sector-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,35,.88) 0%,rgba(10,10,35,.4) 55%,rgba(10,10,35,.12) 100%);transition:all .35s}
+.sector-card:hover .sector-overlay{background:linear-gradient(to top,rgba(241,151,32,.82) 0%,rgba(241,151,32,.18) 55%,transparent 100%)}
+.sector-icon{position:absolute;top:16px;right:16px;width:40px;height:40px;background:rgba(255,255,255,.12);backdrop-filter:blur(8px);border-radius:10px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.2)}
+.sector-content{position:absolute;bottom:0;left:0;right:0;padding:18px 18px 16px}
+.sector-title{font-size:13px;font-weight:800;color:#fff;line-height:1.3;margin-bottom:3px}
+.sector-sub{font-size:10.5px;color:rgba(255,255,255,.65);font-weight:500}
+
+/* ══ SPEAKERS ══ */
+.speakers-sec{background:var(--g1)}
+.speakers-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.speaker-card{background:#fff;border-radius:var(--r2);overflow:hidden;border:1.5px solid var(--g3);transition:all .3s;box-shadow:var(--s1)}
+.speaker-card:hover{transform:translateY(-5px);box-shadow:var(--s3);border-color:transparent}
+.speaker-photo{width:100%;aspect-ratio:1;object-fit:cover;object-position:top}
+.speaker-photo-wrap{position:relative;overflow:hidden}
+.speaker-photo-wrap::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,35,.6) 0%,transparent 50%)}
+.speaker-flag{position:absolute;top:12px;right:12px;font-size:18px;z-index:2}
+.speaker-body{padding:18px 18px 20px}
+.speaker-name{font-size:14.5px;font-weight:800;color:var(--navy);margin-bottom:4px;letter-spacing:-.01em}
+.speaker-role{font-size:11.5px;font-weight:600;color:var(--orange);margin-bottom:3px;line-height:1.4}
+.speaker-company{font-size:11px;color:var(--t3);font-weight:500}
+.speaker-topic{margin-top:12px;padding-top:12px;border-top:1px solid var(--g2);font-size:11.5px;color:var(--t2);line-height:1.55;font-style:italic}
+.speakers-cta-row{text-align:center;margin-top:40px}
+
+/* ══ EXHIBITORS ══ */
+.exhibitors-sec{background:#fff}
+.exhibitors-intro{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;margin-bottom:56px}
+.exhibitors-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;align-items:center}
+.exhibitor-item{background:var(--g1);border:1.5px solid var(--g3);border-radius:var(--r);padding:22px 18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:100px;transition:all .25s;cursor:pointer}
+.exhibitor-item:hover{border-color:var(--orange3);box-shadow:var(--s1);transform:translateY(-2px)}
+.exhibitor-logo{width:80px;height:36px;display:flex;align-items:center;justify-content:center}
+.exhibitor-logo-text{font-size:13px;font-weight:800;color:var(--navy);letter-spacing:-.01em;text-align:center}
+.exhibitor-sector{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--t3)}
+.ex-cta-box{margin-top:40px;background:linear-gradient(135deg,var(--navy3) 0%,var(--navy) 100%);border-radius:var(--r2);padding:36px 40px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.ex-cta-text h4{font-size:1.2rem;font-weight:900;color:#fff;margin-bottom:6px}
+.ex-cta-text p{font-size:13px;color:rgba(255,255,255,.5)}
+
+/* ══ ATTENDEES ══ */
+.attendees-sec{background:var(--g1)}
+.attendees-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.att-card{background:#fff;border-radius:var(--r2);padding:28px 24px;border:1.5px solid var(--g3);transition:all .28s;text-align:center}
+.att-card:hover{box-shadow:var(--s2);border-color:transparent;transform:translateY(-4px)}
+.att-icon-wrap{width:60px;height:60px;border-radius:16px;background:var(--orange3);display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+.att-num{font-size:2.2rem;font-weight:900;color:var(--orange);letter-spacing:-.02em;line-height:1;margin-bottom:4px}
+.att-label{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);margin-bottom:10px}
+.att-desc{font-size:12px;color:var(--t2);line-height:1.65}
+.attendees-map-wrap{margin-top:48px;background:linear-gradient(140deg,var(--navy3) 0%,var(--navy) 100%);border-radius:var(--r2);padding:40px;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.amw-title{font-size:1.3rem;font-weight:900;color:#fff;margin-bottom:10px}
+.amw-sub{font-size:13px;color:rgba(255,255,255,.48);line-height:1.75;margin-bottom:24px}
+.country-flags{display:flex;flex-wrap:wrap;gap:10px}
+.cf-item{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08);border-radius:6px;padding:6px 12px;font-size:11.5px;font-weight:600;color:rgba(255,255,255,.7)}
+.amw-visual{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.amw-stat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:18px 16px}
+.amw-stat-n{font-size:1.7rem;font-weight:900;color:#fff;line-height:1;margin-bottom:4px}
+.amw-stat-l{font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.35)}
+
+/* ══ STARTUPS ══ */
+.startups-sec{background:#fff}
+.startups-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.startup-card{background:var(--g1);border-radius:var(--r2);padding:28px 26px;border:1.5px solid var(--g3);transition:all .3s;position:relative;overflow:hidden}
+.startup-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--orange),#f9c960);opacity:0;transition:opacity .28s}
+.startup-card:hover{box-shadow:var(--s2);border-color:transparent;transform:translateY(-4px)}
+.startup-card:hover::before{opacity:1}
+.startup-badge{display:inline-flex;align-items:center;gap:6px;background:var(--orange3);border-radius:100px;padding:4px 12px;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--orange2);margin-bottom:14px}
+.startup-name{font-size:16px;font-weight:900;color:var(--navy);margin-bottom:6px}
+.startup-sector{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--orange);margin-bottom:10px}
+.startup-desc{font-size:12.5px;color:var(--t3);line-height:1.72;margin-bottom:16px}
+.startup-meta{display:flex;gap:16px}
+.sm-item{font-size:11px;font-weight:700;color:var(--t2);display:flex;align-items:center;gap:5px}
+.sm-item span{color:var(--orange);font-weight:900}
+.startup-cta-strip{background:var(--g1);border-radius:var(--r2);margin-top:40px;padding:32px 40px;display:flex;align-items:center;justify-content:space-between;gap:20px;border:1.5px solid var(--g3)}
+.scs-text h4{font-size:1.1rem;font-weight:900;color:var(--navy);margin-bottom:5px}
+.scs-text p{font-size:13px;color:var(--t3)}
+
+/* ══ PARTNERS ══ */
+.partners-sec{background:linear-gradient(148deg,var(--navy3) 0%,var(--navy) 58%,#182270 100%);position:relative;overflow:hidden}
+.partners-sec::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.038) 1px,transparent 1px);background-size:38px 38px;pointer-events:none}
+.partners-inner{position:relative;z-index:2;max-width:1380px;margin:0 auto;padding:88px 5%}
+.partners-header{text-align:center;margin-bottom:52px}
+.partners-header .eyebrow{justify-content:center}
+.partners-header .eyebrow::before{display:none}
+.partners-header .eyebrow::after{content:'';width:24px;height:2.5px;background:var(--orange);border-radius:2px}
+.partners-header .sec-h{text-align:center;color:#fff;margin-bottom:12px}
+.partners-header .sec-p{text-align:center;color:rgba(255,255,255,.48);margin:0 auto}
+.partners-tiers{display:flex;flex-direction:column;gap:36px}
+.pt-row{display:flex;flex-direction:column;gap:14px}
+.pt-tier-label{font-size:10.5px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.32);padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.06)}
+.pt-logos{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.pt-logo{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:16px 28px;display:flex;align-items:center;justify-content:center;min-width:140px;transition:all .25s;cursor:pointer}
+.pt-logo:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.22)}
+.pt-logo-text{font-size:13px;font-weight:800;color:rgba(255,255,255,.78);letter-spacing:-.01em}
+.pt-logo.featured{border-color:rgba(241,151,32,.4);background:rgba(241,151,32,.08)}
+.pt-logo.featured .pt-logo-text{color:var(--orange)}
+
+/* ══ SPONSORS ══ */
+.sponsors-sec{background:var(--g1)}
+.sponsors-packages{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:48px}
+.sp-pkg{background:#fff;border-radius:var(--r2);padding:32px 28px;border:1.5px solid var(--g3);position:relative;overflow:hidden;transition:all .3s}
+.sp-pkg:hover{box-shadow:var(--s2);transform:translateY(-4px)}
+.sp-pkg.featured{border-color:var(--orange);background:linear-gradient(160deg,#fff 0%,var(--orange3) 100%)}
+.sp-pkg.featured::before{content:'MOST POPULAR';position:absolute;top:18px;right:-28px;background:var(--orange);color:#fff;font-size:9px;font-weight:800;letter-spacing:.18em;padding:4px 44px;transform:rotate(45deg)}
+.sp-pkg-tier{font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--orange);margin-bottom:8px}
+.sp-pkg-name{font-size:1.3rem;font-weight:900;color:var(--navy);margin-bottom:6px}
+.sp-pkg-price{font-size:1.8rem;font-weight:900;color:var(--navy);letter-spacing:-.02em;margin-bottom:20px}
+.sp-pkg-price span{font-size:.95rem;color:var(--t3);font-weight:500}
+.sp-pkg-features{display:flex;flex-direction:column;gap:9px;margin-bottom:24px}
+.spf-item{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:500;color:var(--t2)}
+.spf-check{width:18px;height:18px;border-radius:50%;background:var(--orange);flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.sp-pkg-btn{display:block;text-align:center;padding:13px;background:var(--orange);color:#fff;font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;border-radius:6px;transition:all .22s}
+.sp-pkg-btn:hover{background:var(--orange2)}
+.sp-pkg:not(.featured) .sp-pkg-btn{background:var(--g2);color:var(--navy)}
+.sp-pkg:not(.featured) .sp-pkg-btn:hover{background:var(--g3)}
+.sponsors-current{margin-top:8px}
+.sponsors-logos-grid{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:24px}
+.sponsor-logo-item{background:#fff;border:1.5px solid var(--g3);border-radius:var(--r);padding:16px 24px;display:flex;align-items:center;justify-content:center;min-width:130px;transition:all .22s}
+.sponsor-logo-item:hover{border-color:var(--orange3);box-shadow:var(--s1)}
+.sponsor-logo-text{font-size:13px;font-weight:800;color:var(--t2)}
+
+/* ══ REGISTRATION ══ */
+.event-registration-sec{background:linear-gradient(148deg,var(--navy3) 0%,var(--navy) 58%,#182270 100%);position:relative;overflow:hidden}
+.event-registration-sec::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.038) 1px,transparent 1px);background-size:38px 38px;pointer-events:none}
+.reg-inner-wrap{position:relative;z-index:2;max-width:1380px;margin:0 auto;padding:88px 5%}
+.reg-header-block{text-align:center;margin-bottom:52px}
+.reg-header-block .eyebrow{justify-content:center;color:var(--blue)}
+.reg-header-block .eyebrow::before{background:var(--blue)}
+.reg-header-block .sec-h{color:#fff;text-align:center}
+.reg-header-block .sec-p{color:rgba(255,255,255,.48);text-align:center;margin:0 auto}
+.reg-cards-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.reg-card{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.1);border-radius:var(--r2);padding:28px 22px;backdrop-filter:blur(8px);transition:all .28s;cursor:pointer}
+.reg-card:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.22);transform:translateY(-4px)}
+.reg-card.cta-card{border-color:rgba(241,151,32,.3);background:rgba(241,151,32,.08)}
+.reg-icon-wrap{width:50px;height:50px;border-radius:12px;background:rgba(241,151,32,.16);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.reg-title{font-size:14px;font-weight:800;color:#fff;margin-bottom:8px}
+.reg-text{font-size:12px;color:rgba(255,255,255,.45);line-height:1.68;margin-bottom:16px}
+.reg-lnk{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--orange);display:flex;align-items:center;gap:5px;transition:gap .2s}
+.reg-card:hover .reg-lnk{gap:10px}
+.reg-countdown{margin-top:48px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:var(--r2);padding:32px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.rcd-label{font-size:13px;font-weight:700;color:rgba(255,255,255,.6)}
+.rcd-units{display:flex;gap:16px}
+.rcd-unit{text-align:center;background:rgba(255,255,255,.07);border-radius:8px;padding:14px 18px;min-width:72px}
+.rcd-num{font-size:2rem;font-weight:900;color:#fff;line-height:1;letter-spacing:-.02em}
+.rcd-unit-label{font-size:9px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-top:4px}
+
+/* ══ FOOTER ══ */
+footer{background:var(--navy3)}
+.foot-main{max-width:1380px;margin:0 auto;padding:64px 5% 48px;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:48px}
+.fb-logo img{height:48px;background:#ffffff;border-radius:6px;padding:6px 14px;margin-bottom:20px}
+.fb p{font-size:12.5px;color:rgba(255,255,255,.35);line-height:1.88;max-width:290px}
+.fb-social{display:flex;gap:9px;margin-top:22px}
+.fb-social a{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;transition:all .22s;border:1px solid rgba(255,255,255,.06)}
+.fb-social a:hover{background:var(--orange);border-color:var(--orange)}
+.fc-title{font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.72);margin-bottom:18px}
+.fc-links{display:flex;flex-direction:column;gap:10px}
+.fc-links a{font-size:12.5px;color:rgba(255,255,255,.35);transition:color .2s;display:flex;align-items:center;gap:7px}
+.fc-links a:hover{color:var(--orange)}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.06);padding:22px 5%;max-width:1380px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;font-size:11.5px;color:rgba(255,255,255,.22);flex-wrap:wrap;gap:12px}
+.fbl{display:flex;gap:24px}
+.fbl a{color:rgba(255,255,255,.22);transition:color .2s;font-size:11.5px}
+.fbl a:hover{color:var(--orange)}
+
+/* ══ SCROLL REVEAL ══ */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .68s cubic-bezier(.4,0,.2,1),transform .68s cubic-bezier(.4,0,.2,1)}
+.rv.vs{opacity:1;transform:none}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}.rv.d4{transition-delay:.32s}
+
+/* ══ EVENT SECTION DIVIDER ══ */
+.event-section-label{background:var(--g2);padding:0 5%}
+.esl-inner{max-width:1380px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:10px 0}
+.esl-tag{font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--t3)}
+.esl-line{flex:1;height:1px;background:var(--g3)}
+
+/* ══ RESPONSIVE ══ */
+@media(max-width:1200px){
+  .exhibitors-intro{grid-template-columns:1fr;gap:40px}
+  .attendees-map-wrap{grid-template-columns:1fr;gap:36px}
+  .sponsors-packages{grid-template-columns:1fr 1fr}
+  .reg-cards-grid{grid-template-columns:repeat(2,1fr)}
+  .foot-main{grid-template-columns:1fr 1fr}
+}
+@media(max-width:960px){
+  .nav-menu{display:none}
+  .hamburger{display:flex}
+  .mobile-menu{display:block}
+  .event-hero-stats{position:relative;grid-template-columns:repeat(2,1fr)}
+  .speakers-grid{grid-template-columns:repeat(2,1fr)}
+  .sectors-grid{grid-template-columns:repeat(2,1fr)}
+  .exhibitors-grid{grid-template-columns:repeat(3,1fr)}
+  .attendees-grid{grid-template-columns:repeat(2,1fr)}
+  .startups-grid{grid-template-columns:1fr 1fr}
+  .sponsors-packages{grid-template-columns:1fr}
+  .reg-cards-grid{grid-template-columns:repeat(2,1fr)}
+  .region-bar{overflow-x:auto}
+  .startup-cta-strip,.ex-cta-box{flex-direction:column;text-align:center}
+}
+@media(max-width:540px){
+  .sectors-grid,.speakers-grid,.attendees-grid,.startups-grid,.reg-cards-grid{grid-template-columns:1fr}
+  .exhibitors-grid{grid-template-columns:1fr 1fr}
+  .event-hero-stats{grid-template-columns:1fr 1fr}
+  .agenda-tabs{flex-wrap:nowrap}
+  .foot-main{grid-template-columns:1fr}
+  .rcd-units{flex-wrap:wrap;gap:10px}
+  .event-meta-strip{gap:14px}
+  .amw-visual{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ TOPBAR ══ -->
+<div class="topbar">
+  <div class="tb-l">
+    <a href="#">
+      <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><rect x="1" y="2.5" width="11" height="8" rx="1.5" stroke="rgba(255,255,255,.5)" stroke-width="1.2"/><path d="M1 4l5.5 3.5L12 4" stroke="rgba(255,255,255,.5)" stroke-width="1.2" stroke-linecap="round"/></svg>
+      info@synergynexus.com
+    </a>
+    <a href="#">
+      <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><circle cx="6.5" cy="5.5" r="2.5" stroke="rgba(255,255,255,.5)" stroke-width="1.2"/><path d="M6.5 11s4.5-3.5 4.5-5.5a4.5 4.5 0 00-9 0c0 2 4.5 5.5 4.5 5.5z" stroke="rgba(255,255,255,.5)" stroke-width="1.2"/></svg>
+      Dubai, UAE &nbsp;·&nbsp; Mumbai, India &nbsp;·&nbsp; Europe
+    </a>
+  </div>
+  <div class="tb-soc">
+    <a href="#" title="LinkedIn"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><rect x="1" y="1" width="11" height="11" rx="2" stroke="rgba(255,255,255,.55)" stroke-width="1.2"/><path d="M4 5.5v4M4 3.5v.5M6 9.5v-2c0-1 .5-2 2-2s2 1 2 2v2M6 5.5v4" stroke="rgba(255,255,255,.55)" stroke-width="1.2" stroke-linecap="round"/></svg></a>
+    <a href="#" title="X"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 2l9 9M11 2l-9 9" stroke="rgba(255,255,255,.55)" stroke-width="1.5" stroke-linecap="round"/></svg></a>
+    <a href="#" title="Instagram"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><rect x="1.5" y="1.5" width="10" height="10" rx="3" stroke="rgba(255,255,255,.55)" stroke-width="1.2"/><circle cx="6.5" cy="6.5" r="2.5" stroke="rgba(255,255,255,.55)" stroke-width="1.2"/><circle cx="10" cy="3" r=".7" fill="rgba(255,255,255,.55)"/></svg></a>
+    <a href="#" title="Facebook"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><rect x="1.5" y="1.5" width="10" height="10" rx="2.5" stroke="rgba(255,255,255,.55)" stroke-width="1.2"/><path d="M7.5 11.5V7H9l.5-2H7.5V3.5c0-.5.3-1 1-1H10" stroke="rgba(255,255,255,.55)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div>
+</div>
+
+<!-- ══ NAVBAR ══ -->
+<nav class="navbar" id="navbar">
+  <div class="nav-wrap">
+    <a href="#" class="nav-logo">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Blank_Square.svg/240px-Blank_Square.svg.png" alt="SYNERGY NEXUS" style="height:52px;background:var(--navy);border-radius:4px;padding:8px 14px;display:flex;align-items:center;justify-content:center" onerror="this.style.display='none';this.parentNode.innerHTML='<span style=&quot;font-size:16px;font-weight:900;color:var(--navy);letter-spacing:-.02em&quot;>SYNERGY<span style=&quot;color:var(--orange)&quot;> NEXUS</span></span>'">
+    </a>
+    <ul class="nav-menu">
+      <li class="ni">
+        <span class="nl">About <span class="arr"></span></span>
+        <ul class="dd1">
+          <li class="di"><a class="dl" href="#">About Us</a></li>
+          <li class="di"><a class="dl" href="#">The Team</a></li>
+        </ul>
+      </li>
+      <li class="ni">
+        <span class="nl active">Events <span class="arr"></span></span>
+        <ul class="dd1">
+          <li class="di">
+            <span class="dl">Upcoming Events <span class="rarr"></span></span>
+            <ul class="dd2">
+              <li class="di">
+                <span class="dl">🇪🇺 Europe <span class="rarr"></span></span>
+                <ul class="dd3">
+                  <li class="di"><a class="dl" href="#agenda">Agenda</a></li>
+                  <li class="di"><a class="dl" href="#sectors">Sectors</a></li>
+                  <li class="di"><a class="dl" href="#speakers">Speakers</a></li>
+                  <li class="di"><a class="dl" href="#exhibitors">Exhibitors</a></li>
+                  <li class="di"><a class="dl" href="#attendees">Attendees</a></li>
+                  <li class="di"><a class="dl" href="#startups">Startups</a></li>
+                  <li class="di"><a class="dl" href="#partners">Partners</a></li>
+                  <li class="di"><a class="dl" href="#sponsors">Sponsors</a></li>
+                  <li class="di"><a class="dl" href="#registration">Register</a></li>
+                </ul>
+              </li>
+              <li class="di">
+                <span class="dl">🇮🇳 India <span class="rarr"></span></span>
+                <ul class="dd3">
+                  <li class="di"><a class="dl" href="#agenda">Agenda</a></li>
+                  <li class="di"><a class="dl" href="#sectors">Sectors</a></li>
+                  <li class="di"><a class="dl" href="#speakers">Speakers</a></li>
+                  <li class="di"><a class="dl" href="#exhibitors">Exhibitors</a></li>
+                  <li class="di"><a class="dl" href="#attendees">Attendees</a></li>
+                  <li class="di"><a class="dl" href="#startups">Startups</a></li>
+                  <li class="di"><a class="dl" href="#partners">Partners</a></li>
+                  <li class="di"><a class="dl" href="#sponsors">Sponsors</a></li>
+                  <li class="di"><a class="dl" href="#registration">Register</a></li>
+                </ul>
+              </li>
+              <li class="di">
+                <span class="dl">🇦🇪 UAE <span class="rarr"></span></span>
+                <ul class="dd3">
+                  <li class="di"><a class="dl" href="#agenda">Agenda</a></li>
+                  <li class="di"><a class="dl" href="#sectors">Sectors</a></li>
+                  <li class="di"><a class="dl" href="#speakers">Speakers</a></li>
+                  <li class="di"><a class="dl" href="#exhibitors">Exhibitors</a></li>
+                  <li class="di"><a class="dl" href="#attendees">Attendees</a></li>
+                  <li class="di"><a class="dl" href="#startups">Startups</a></li>
+                  <li class="di"><a class="dl" href="#partners">Partners</a></li>
+                  <li class="di"><a class="dl" href="#sponsors">Sponsors</a></li>
+                  <li class="di"><a class="dl" href="#registration">Register</a></li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+          <li class="di">
+            <span class="dl">Past Events <span class="rarr"></span></span>
+            <ul class="dd2">
+              <li class="di">
+                <span class="dl">🇪🇸 Spain <span class="rarr"></span></span>
+                <ul class="dd3">
+                  <li class="di"><a class="dl" href="#">Agenda</a></li>
+                  <li class="di"><a class="dl" href="#">Speakers</a></li>
+                  <li class="di"><a class="dl" href="#">Gallery</a></li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+      <li class="ni">
+        <span class="nl">Register <span class="arr"></span></span>
+        <ul class="dd1">
+          <li class="di"><a class="dl" href="#">Community Members</a></li>
+          <li class="di"><a class="dl" href="#">Exhibitors</a></li>
+          <li class="di"><a class="dl" href="#">Attendees</a></li>
+          <li class="di"><a class="dl" href="#">Delegation</a></li>
+          <li class="di"><a class="dl" href="#">Institutional Partner</a></li>
+          <li class="di"><a class="dl" href="#">Associate Partner</a></li>
+          <li class="di"><a class="dl" href="#">Funds / Investor</a></li>
+        </ul>
+      </li>
+      <li class="ni"><a class="nl" href="#">Community</a></li>
+      <li class="ni"><a class="nl" href="#">Case Studies</a></li>
+      <li class="ni"><a class="nl" href="#">Opportunities</a></li>
+      <li class="ni"><a class="nl" href="#">Contact Us</a></li>
+    </ul>
+    <a href="#registration" class="nav-cta">
+      Register Now
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7h9M7 2.5l4.5 4.5L7 11.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobile-menu">
+  <div class="mm-item">
+    <div class="mm-link" onclick="toggleMM(this)">About <span class="mm-arr"></span></div>
+    <div class="mm-sub">
+      <a class="mm-sub-link" href="#">About Us</a>
+      <a class="mm-sub-link" href="#">The Team</a>
+    </div>
+  </div>
+  <div class="mm-item">
+    <div class="mm-link" onclick="toggleMM(this)">Events <span class="mm-arr"></span></div>
+    <div class="mm-sub">
+      <div class="mm-sub-item">
+        <div class="mm-sub-link" onclick="toggleMM2(this)">Upcoming Events <span class="mm-arr"></span></div>
+        <div class="mm-sub2">
+          <div class="mm-sub2-item">
+            <div class="mm-sub2-link" onclick="toggleMM3(this)">🇪🇺 Europe <span class="mm-arr" style="display:inline-block;margin-left:6px"></span></div>
+            <div class="mm-sub3">
+              <a class="mm-sub3-link" href="#agenda">Agenda</a><a class="mm-sub3-link" href="#sectors">Sectors</a><a class="mm-sub3-link" href="#speakers">Speakers</a><a class="mm-sub3-link" href="#exhibitors">Exhibitors</a><a class="mm-sub3-link" href="#attendees">Attendees</a><a class="mm-sub3-link" href="#startups">Startups</a><a class="mm-sub3-link" href="#partners">Partners</a><a class="mm-sub3-link" href="#sponsors">Sponsors</a><a class="mm-sub3-link" href="#registration">Register</a>
+            </div>
+          </div>
+          <div class="mm-sub2-item">
+            <div class="mm-sub2-link" onclick="toggleMM3(this)">🇮🇳 India <span class="mm-arr" style="display:inline-block;margin-left:6px"></span></div>
+            <div class="mm-sub3">
+              <a class="mm-sub3-link" href="#agenda">Agenda</a><a class="mm-sub3-link" href="#sectors">Sectors</a><a class="mm-sub3-link" href="#speakers">Speakers</a><a class="mm-sub3-link" href="#exhibitors">Exhibitors</a><a class="mm-sub3-link" href="#attendees">Attendees</a><a class="mm-sub3-link" href="#startups">Startups</a><a class="mm-sub3-link" href="#partners">Partners</a><a class="mm-sub3-link" href="#sponsors">Sponsors</a><a class="mm-sub3-link" href="#registration">Register</a>
+            </div>
+          </div>
+          <div class="mm-sub2-item">
+            <div class="mm-sub2-link" onclick="toggleMM3(this)">🇦🇪 UAE <span class="mm-arr" style="display:inline-block;margin-left:6px"></span></div>
+            <div class="mm-sub3">
+              <a class="mm-sub3-link" href="#agenda">Agenda</a><a class="mm-sub3-link" href="#sectors">Sectors</a><a class="mm-sub3-link" href="#speakers">Speakers</a><a class="mm-sub3-link" href="#exhibitors">Exhibitors</a><a class="mm-sub3-link" href="#attendees">Attendees</a><a class="mm-sub3-link" href="#startups">Startups</a><a class="mm-sub3-link" href="#partners">Partners</a><a class="mm-sub3-link" href="#sponsors">Sponsors</a><a class="mm-sub3-link" href="#registration">Register</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="mm-item">
+    <div class="mm-link" onclick="toggleMM(this)">Register <span class="mm-arr"></span></div>
+    <div class="mm-sub">
+      <a class="mm-sub-link" href="#">Community Members</a>
+      <a class="mm-sub-link" href="#">Exhibitors</a>
+      <a class="mm-sub-link" href="#">Attendees</a>
+      <a class="mm-sub-link" href="#">Institutional Partner</a>
+      <a class="mm-sub-link" href="#">Funds / Investor</a>
+    </div>
+  </div>
+  <div class="mm-item"><a class="mm-link" href="#" onclick="closeMobileMenu()">Community</a></div>
+  <div class="mm-item"><a class="mm-link" href="#" onclick="closeMobileMenu()">Case Studies</a></div>
+  <div class="mm-item"><a class="mm-link" href="#" onclick="closeMobileMenu()">Opportunities</a></div>
+  <div class="mm-item"><a class="mm-link" href="#" onclick="closeMobileMenu()">Contact Us</a></div>
+  <a href="#registration" class="mm-cta" onclick="closeMobileMenu()">Register Now →</a>
+</div>
+
+<!-- ══ REGION SWITCHER ══ -->
+<div class="region-bar">
+  <div class="region-inner">
+    <span class="region-label">Upcoming Events</span>
+    <button class="region-btn active" onclick="switchRegion('europe',this)">🇪🇺 Europe Summit</button>
+    <button class="region-btn" onclick="switchRegion('india',this)">🇮🇳 India Summit</button>
+    <button class="region-btn" onclick="switchRegion('uae',this)">🇦🇪 UAE Summit</button>
+  </div>
+</div>
+
+<!-- ══ HERO BANNER ══ -->
+<section class="event-hero" id="hero">
+  <div class="event-hero-bg">
+    <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1600&q=80&auto=format&fit=crop" alt="Europe Summit">
+  </div>
+  <div class="event-hero-ov"></div>
+  <div class="event-hero-inner">
+    <div class="hero-breadcrumb">
+      <span>Upcoming Events</span>
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M3 6h6M6 3l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span id="region-breadcrumb">🇪🇺 Europe Summit</span>
+    </div>
+    <div class="event-pill">
+      <div class="event-pill-dot"></div>
+      <span id="pill-text">Registration Open — Europe 2025</span>
+    </div>
+    <h1 class="event-hero-h1" id="hero-headline">
+      SYNERGY NEXUS<br><span class="ol">Europe Summit</span> <span class="bl">2025</span>
+    </h1>
+    <p class="event-hero-tagline" id="hero-tagline">
+      The premier cross-border business platform where <strong>Europe's most ambitious leaders</strong> meet to collaborate, invest, and scale globally. Connecting founders, CXOs, investors, and policymakers across 12+ nations.
+    </p>
+    <div class="event-meta-strip">
+      <div class="em-item">
+        <div class="em-icon">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="2" y="3" width="12" height="11" rx="1.5" stroke="rgba(255,255,255,.7)" stroke-width="1.3"/><path d="M2 7h12M5 1v4M11 1v4" stroke="rgba(255,255,255,.7)" stroke-width="1.3" stroke-linecap="round"/></svg>
+        </div>
+        <div><div class="em-val" id="event-date">October 15–16, 2025</div><div style="font-size:10px;color:rgba(255,255,255,.4);letter-spacing:.08em;text-transform:uppercase">Date</div></div>
+      </div>
+      <div class="em-item">
+        <div class="em-icon">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2C5.2 2 3 4.2 3 7c0 3.7 5 9 5 9s5-5.3 5-9c0-2.8-2.2-5-5-5z" stroke="rgba(255,255,255,.7)" stroke-width="1.3"/><circle cx="8" cy="7" r="2" stroke="rgba(255,255,255,.7)" stroke-width="1.2"/></svg>
+        </div>
+        <div><div class="em-val" id="event-venue">Amsterdam, Netherlands</div><div style="font-size:10px;color:rgba(255,255,255,.4);letter-spacing:.08em;text-transform:uppercase">Venue</div></div>
+      </div>
+      <div class="em-item">
+        <div class="em-icon">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="6" cy="5" r="2.5" stroke="rgba(255,255,255,.7)" stroke-width="1.3"/><path d="M1 13c0-2.8 2.2-5 5-5s5 2.2 5 5" stroke="rgba(255,255,255,.7)" stroke-width="1.3" stroke-linecap="round"/><circle cx="12" cy="5" r="2" stroke="rgba(255,255,255,.7)" stroke-width="1.2"/><path d="M11 13c0-1.7.8-3.2 2-4.2" stroke="rgba(255,255,255,.7)" stroke-width="1.2" stroke-linecap="round"/></svg>
+        </div>
+        <div><div class="em-val">2,000+ Attendees</div><div style="font-size:10px;color:rgba(255,255,255,.4);letter-spacing:.08em;text-transform:uppercase">Expected</div></div>
+      </div>
+      <div class="em-item">
+        <div class="em-icon">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="rgba(255,255,255,.7)" stroke-width="1.3"/><ellipse cx="8" cy="8" rx="3" ry="6" stroke="rgba(255,255,255,.7)" stroke-width="1.1"/><path d="M2 8h12" stroke="rgba(255,255,255,.7)" stroke-width="1.1"/></svg>
+        </div>
+        <div><div class="em-val">12+ Countries</div><div style="font-size:10px;color:rgba(255,255,255,.4);letter-spacing:.08em;text-transform:uppercase">Represented</div></div>
+      </div>
+    </div>
+    <div class="event-hero-btns">
+      <a href="#registration" class="btn-o">
+        Register Now
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7h9M7 2.5l4.5 4.5L7 11.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a href="#agenda" class="btn-ghost">View Agenda</a>
+      <a href="#sponsors" class="btn-ghost">Become a Sponsor</a>
+    </div>
+  </div>
+  <div class="event-hero-stats">
+    <div class="ehs-item">
+      <div class="ehs-num">2<sup>K+</sup></div>
+      <div class="ehs-label">Global Attendees</div>
+    </div>
+    <div class="ehs-item">
+      <div class="ehs-num">80<sup>+</sup></div>
+      <div class="ehs-label">World-Class Speakers</div>
+    </div>
+    <div class="ehs-item">
+      <div class="ehs-num">150<sup>+</sup></div>
+      <div class="ehs-label">Exhibiting Companies</div>
+    </div>
+    <div class="ehs-item">
+      <div class="ehs-num">$2<sup>B+</sup></div>
+      <div class="ehs-label">Deal Flow Potential</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ AGENDA ══ -->
+<section class="sec agenda-sec rv" id="agenda">
+  <div class="sec-inner">
+    <p class="eyebrow">Full Programme</p>
+    <h2 class="sec-h">Event <span class="ac">Agenda</span></h2>
+    <p class="sec-p">Two power-packed days of keynotes, panels, workshops, and curated networking — designed to create lasting business outcomes across borders.</p>
+    <div class="agenda-tabs">
+      <div class="agenda-tab active" onclick="switchDay(0,this)">Day 1 — Oct 15</div>
+      <div class="agenda-tab" onclick="switchDay(1,this)">Day 2 — Oct 16</div>
+    </div>
+    <div class="agenda-day active" id="day-0">
+      <div class="agenda-timeline">
+        <div class="at-item rv">
+          <div class="at-time">08:00 – 09:00</div>
+          <div class="at-content">
+            <span class="at-tag networking">Registration & Welcome Coffee</span>
+            <div class="at-title">Delegate Registration & Networking Breakfast</div>
+            <div class="at-desc">Arrival, badge collection, and morning coffee networking. Meet fellow delegates and explore the exhibition hall.</div>
+          </div>
+        </div>
+        <div class="at-item rv d1">
+          <div class="at-time">09:00 – 09:45</div>
+          <div class="at-content">
+            <span class="at-tag keynote">Opening Keynote</span>
+            <div class="at-title">Architecting the Future of Global Business: Cross-Border Opportunities in 2025</div>
+            <div class="at-desc">The President of SYNERGY NEXUS sets the strategic context for the summit, outlining the key global trends shaping cross-border trade, investment, and innovation.</div>
+          </div>
+        </div>
+        <div class="at-item rv d2">
+          <div class="at-time">09:45 – 10:45</div>
+          <div class="at-content">
+            <span class="at-tag panel">Panel Discussion</span>
+            <div class="at-title">Europe as a Global Investment Hub: Capital Flows, Innovation Corridors & Market Entry</div>
+            <div class="at-desc">Ministers, institutional leaders, and venture capitalists examine Europe's position as an investment destination — and what it means for global business expansion strategies.</div>
+          </div>
+        </div>
+        <div class="at-item rv d3">
+          <div class="at-time">10:45 – 11:00</div>
+          <div class="at-content">
+            <span class="at-tag break">Coffee Break & Exhibition Tour</span>
+            <div class="at-title">Networking Break — Exhibition Floor Open</div>
+            <div class="at-desc">Explore exhibitor booths, schedule 1:1 meetings, and connect with potential partners.</div>
+          </div>
+        </div>
+        <div class="at-item rv d1">
+          <div class="at-time">11:00 – 12:15</div>
+          <div class="at-content">
+            <span class="at-tag workshop">Workshop Track A</span>
+            <div class="at-title">DeepTech & AI: From Lab to Market — A Global Commercialisation Playbook</div>
+            <div class="at-desc">An intensive workshop exploring strategies for commercialising deep tech and AI innovations in international markets, with real-world case studies from Europe, India, and the UAE.</div>
+          </div>
+        </div>
+        <div class="at-item rv d2">
+          <div class="at-time">11:00 – 12:15</div>
+          <div class="at-content">
+            <span class="at-tag panel">Panel Discussion — Track B</span>
+            <div class="at-title">Cross-Border M&A: Deal Structures, Due Diligence & Cultural Integration</div>
+            <div class="at-desc">Legal, financial, and operational experts discuss the complexities of cross-border mergers and acquisitions with actionable frameworks for deal-makers.</div>
+          </div>
+        </div>
+        <div class="at-item rv d3">
+          <div class="at-time">12:15 – 13:30</div>
+          <div class="at-content">
+            <span class="at-tag networking">Networking Lunch</span>
+            <div class="at-title">Curated Lunch & 1:1 Business Matchmaking Sessions</div>
+            <div class="at-desc">Sit-down lunch with facilitated introductions. Pre-matched delegates meet for structured 20-minute business conversations.</div>
+          </div>
+        </div>
+        <div class="at-item rv d1">
+          <div class="at-time">13:30 – 14:30</div>
+          <div class="at-content">
+            <span class="at-tag keynote">Keynote Address</span>
+            <div class="at-title">The Future of Clean Energy & ESG-Driven Investment: What Europe Wants from the World</div>
+            <div class="at-desc">A senior government minister presents Europe's clean energy investment mandate and the opportunities available for global partners in the ESG transition economy.</div>
+          </div>
+        </div>
+        <div class="at-item rv d2">
+          <div class="at-time">14:30 – 15:30</div>
+          <div class="at-content">
+            <span class="at-tag panel">Panel Discussion</span>
+            <div class="at-title">Startup Ecosystems at the Intersection of Europe, India & UAE: Building Bridges, Not Borders</div>
+            <div class="at-desc">Founders who have scaled across multiple geographies share lessons on navigating regulatory environments, building local teams, and creating culturally resonant products globally.</div>
+          </div>
+        </div>
+        <div class="at-item rv d3">
+          <div class="at-time">15:30 – 15:45</div>
+          <div class="at-content">
+            <span class="at-tag break">Break</span>
+            <div class="at-title">Afternoon Networking Break</div>
+          </div>
+        </div>
+        <div class="at-item rv d1">
+          <div class="at-time">15:45 – 17:00</div>
+          <div class="at-content">
+            <span class="at-tag workshop">Startup Pitches</span>
+            <div class="at-title">SYNERGY NEXUS Startup Showcase — Live Pitches to Investors</div>
+            <div class="at-desc">12 curated startups pitch to a panel of active investors. Each company presents their global expansion thesis and funding requirements in a live, investor-facing format.</div>
+          </div>
+        </div>
+        <div class="at-item rv d2">
+          <div class="at-time">17:00 – 19:00</div>
+          <div class="at-content">
+            <span class="at-tag networking">Evening Gala</span>
+            <div class="at-title">SYNERGY NEXUS Welcome Gala & Awards Ceremony</div>
+            <div class="at-desc">Formal evening reception with cocktails, dinner, and the SYNERGY NEXUS Global Business Awards recognising outstanding cross-border achievements.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="agenda-day" id="day-1">
+      <div class="agenda-timeline">
+        <div class="at-item rv">
+          <div class="at-time">08:30 – 09:15</div>
+          <div class="at-content">
+            <span class="at-tag networking">Morning Networking</span>
+            <div class="at-title">Morning Coffee & Pre-Scheduled 1:1 Meetings</div>
+            <div class="at-desc">Start Day 2 with curated morning introductions and scheduled bilateral meetings on the matchmaking floor.</div>
+          </div>
+        </div>
+        <div class="at-item rv d1">
+          <div class="at-time">09:15 – 10:15</div>
+          <div class="at-content">
+            <span class="at-tag keynote">Keynote</span>
+            <div class="at-title">FinTech & Digital Finance: The Cross-Border Payment Revolution</div>
+            <div class="at-desc">Global FinTech leaders explore how digital finance infrastructure is reshaping cross-border trade, reducing friction for SMEs, and opening new corridors for global commerce.</div>
+          </div>
+        </div>
+        <div class="at-item rv d2">
+          <div class="at-time">10:15 – 11:30</div>
+          <div class="at-content">
+            <span class="at-tag panel">Panel Discussion</span>
+            <div class="at-title">Healthcare Innovation Without Borders: Regulatory Pathways & Market Access Strategies</div>
+            <div class="at-desc">Healthcare executives, regulatory experts, and investors unpack the challenges and opportunities in scaling healthcare innovations across Europe, India, and the UAE simultaneously.</div>
+          </div>
+        </div>
+        <div class="at-item rv d3">
+          <div class="at-time">11:30 – 11:45</div>
+          <div class="at-content">
+            <span class="at-tag break">Coffee Break</span>
+            <div class="at-title">Networking & Exhibition Floor — Final Showcase</div>
+          </div>
+        </div>
+        <div class="at-item rv d1">
+          <div class="at-time">11:45 – 13:00</div>
+          <div class="at-content">
+            <span class="at-tag workshop">Workshop Track A</span>
+            <div class="at-title">Government Delegation Roundtable: Creating Enabling Ecosystems for Foreign Investment</div>
+            <div class="at-desc">A closed-door roundtable for ministry-level delegations and institutional representatives to discuss policy frameworks that attract and retain global investment.</div>
+          </div>
+        </div>
+        <div class="at-item rv d2">
+          <div class="at-time">11:45 – 13:00</div>
+          <div class="at-content">
+            <span class="at-tag workshop">Workshop Track B</span>
+            <div class="at-title">From Idea to Series A: Building a Cross-Border-Ready Startup</div>
+            <div class="at-desc">Venture capitalists and serial founders share the operational blueprint for building startups that are fundamentally designed for international scale from day one.</div>
+          </div>
+        </div>
+        <div class="at-item rv d3">
+          <div class="at-time">13:00 – 14:15</div>
+          <div class="at-content">
+            <span class="at-tag networking">Networking Lunch</span>
+            <div class="at-title">Final Networking Lunch & Deal-Closing Sessions</div>
+            <div class="at-desc">Final matchmaking lunch with structured 1:1 sessions. Opportunity for attendees to advance conversations and finalise MOU signings.</div>
+          </div>
+        </div>
+        <div class="at-item rv d1">
+          <div class="at-time">14:15 – 15:15</div>
+          <div class="at-content">
+            <span class="at-tag panel">Panel Discussion</span>
+            <div class="at-title">The Next Wave: Emerging Markets, Future Corridors & SYNERGY NEXUS 2026</div>
+            <div class="at-desc">A forward-looking panel examining the next generation of high-growth corridors — and previewing the SYNERGY NEXUS global expansion roadmap for 2026.</div>
+          </div>
+        </div>
+        <div class="at-item rv d2">
+          <div class="at-time">15:15 – 15:45</div>
+          <div class="at-content">
+            <span class="at-tag keynote">Closing</span>
+            <div class="at-title">Summit Closing Address & Community Commitments</div>
+            <div class="at-desc">Summit Chairman closes SYNERGY NEXUS Europe 2025 with key announcements, MOU signing ceremonies, and community commitments for ongoing collaboration.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ══ SECTORS ══ -->
+<section class="sec sectors-sec rv" id="sectors">
+  <div class="sec-inner">
+    <p class="eyebrow">Industry Focus</p>
+    <h2 class="sec-h">Sectors We <span class="ac">Serve</span></h2>
+    <p class="sec-p">SYNERGY NEXUS brings together the world's most dynamic sectors under one roof — connecting industry leaders, innovators, and investors at the global frontier.</p>
+    <div class="sectors-grid">
+      <div class="sector-card rv d1">
+        <img class="sector-img" src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=75&auto=format&fit=crop" alt="Aerospace">
+        <div class="sector-overlay"></div>
+        <div class="sector-icon"><svg width="20" height="20" viewBox="0 0 22 22" fill="none"><path d="M11 3L19 14H3L11 3Z" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/><path d="M7 14v5M15 14v5" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+        <div class="sector-content"><div class="sector-title">Aerospace & Defence</div><div class="sector-sub">Next-gen aviation & security</div></div>
+      </div>
+      <div class="sector-card rv d2">
+        <img class="sector-img" src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=75&auto=format&fit=crop" alt="DeepTech">
+        <div class="sector-overlay"></div>
+        <div class="sector-icon"><svg width="20" height="20" viewBox="0 0 22 22" fill="none"><rect x="3" y="6" width="16" height="10" rx="2" stroke="#fff" stroke-width="1.4"/><path d="M7 10h2M13 10h2" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+        <div class="sector-content"><div class="sector-title">DeepTech & AI</div><div class="sector-sub">AI, quantum & advanced tech</div></div>
+      </div>
+      <div class="sector-card rv d3">
+        <img class="sector-img" src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=600&q=75&auto=format&fit=crop" alt="Healthcare">
+        <div class="sector-overlay"></div>
+        <div class="sector-icon"><svg width="20" height="20" viewBox="0 0 22 22" fill="none"><path d="M11 3C7.1 3 4 6.1 4 10c0 5.5 7 10 7 10s7-4.5 7-10c0-3.9-3.1-7-7-7z" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/><path d="M9 10h4M11 8v4" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+        <div class="sector-content"><div class="sector-title">Healthcare & MedTech</div><div class="sector-sub">Digital health & medical innovation</div></div>
+      </div>
+      <div class="sector-card rv d4">
+        <img class="sector-img" src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=600&q=75&auto=format&fit=crop" alt="Finance">
+        <div class="sector-overlay"></div>
+        <div class="sector-icon"><svg width="20" height="20" viewBox="0 0 22 22" fill="none"><rect x="2" y="6" width="18" height="14" rx="2" stroke="#fff" stroke-width="1.4"/><path d="M6 6V4a2 2 0 012-2h6a2 2 0 012 2v2" stroke="#fff" stroke-width="1.4"/><path d="M2 11h18" stroke="#fff" stroke-width="1.3"/></svg></div>
+        <div class="sector-content"><div class="sector-title">Finance & FinTech</div><div class="sector-sub">Cross-border finance & investment tech</div></div>
+      </div>
+      <div class="sector-card rv d1">
+        <img class="sector-img" src="https://images.unsplash.com/photo-1466611653911-95081537e5b7?w=600&q=75&auto=format&fit=crop" alt="Clean Energy">
+        <div class="sector-overlay"></div>
+        <div class="sector-icon"><svg width="20" height="20" viewBox="0 0 22 22" fill="none"><path d="M12 2L4 14h7l-1 6 8-10h-7l1-8z" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg></div>
+        <div class="sector-content"><div class="sector-title">Clean Energy & ESG</div><div class="sector-sub">Renewable energy & sustainability</div></div>
+      </div>
+      <div class="sector-card rv d2">
+        <img class="sector-img" src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=600&q=75&auto=format&fit=crop" alt="AgroTech">
+        <div class="sector-overlay"></div>
+        <div class="sector-icon"><svg width="20" height="20" viewBox="0 0 22 22" fill="none"><path d="M11 19V9M11 9C11 9 6 7 4 3c5 0 9 3 9 6M11 9c0 0 5-2 7-6-5 0-9 3-9 6" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="sector-content"><div class="sector-title">AgroTech & BioTech</div><div class="sector-sub">Sustainable agriculture & biotech</div></div>
+      </div>
+      <div class="sector-card rv d3">
+        <img class="sector-img" src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=600&q=75&auto=format&fit=crop" alt="Manufacturing">
+        <div class="sector-overlay"></div>
+        <div class="sector-icon"><svg width="20" height="20" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="11" r="3.5" stroke="#fff" stroke-width="1.4"/><path d="M11 2v3M11 17v3M2 11h3M17 11h3" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/></svg></div>
+        <div class="sector-content"><div class="sector-title">Smart Manufacturing</div><div class="sector-sub">Industry 4.0 & automation</div></div>
+      </div>
+      <div class="sector-card rv d4">
+        <img class="sector-img" src="https://images.unsplash.com/photo-1559526324-593bc073d938?w=600&q=75&auto=format&fit=crop" alt="VC & Investment">
+        <div class="sector-overlay"></div>
+        <div class="sector-icon"><svg width="20" height="20" viewBox="0 0 22 22" fill="none"><path d="M3 17l4-8 4 4 4-6 4 10" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="sector-content"><div class="sector-title">VC & Investment Ecosystems</div><div class="sector-sub">Venture capital & startup funding</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ══ SPEAKERS ══ -->
+<section class="sec speakers-sec rv" id="speakers">
+  <div class="sec-inner">
+    <p class="eyebrow">World-Class Faculty</p>
+    <h2 class="sec-h">Confirmed <span class="ac">Speakers</span></h2>
+    <p class="sec-p">Extraordinary minds from government, industry, and investment communities sharing insights that will shape how you do business globally.</p>
+    <div class="speakers-grid">
+      <div class="speaker-card rv d1">
+        <div class="speaker-photo-wrap">
+          <img class="speaker-photo" src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&q=80&auto=format&fit=crop&crop=face" alt="Speaker">
+          <div class="speaker-flag">🇬🇧</div>
+        </div>
+        <div class="speaker-body">
+          <div class="speaker-name">Jonathan Clarke</div>
+          <div class="speaker-role">Chief Investment Officer</div>
+          <div class="speaker-company">European Innovation Capital, UK</div>
+          <div class="speaker-topic">"Cross-Border Deal Structures: What Investors Really Want"</div>
+        </div>
+      </div>
+      <div class="speaker-card rv d2">
+        <div class="speaker-photo-wrap">
+          <img class="speaker-photo" src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=400&q=80&auto=format&fit=crop&crop=face" alt="Speaker">
+          <div class="speaker-flag">🇮🇳</div>
+        </div>
+        <div class="speaker-body">
+          <div class="speaker-name">Priya Mehta</div>
+          <div class="speaker-role">Founder & CEO</div>
+          <div class="speaker-company">HealthBridge Technologies, India</div>
+          <div class="speaker-topic">"Scaling HealthTech from India to Global Markets"</div>
+        </div>
+      </div>
+      <div class="speaker-card rv d3">
+        <div class="speaker-photo-wrap">
+          <img class="speaker-photo" src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&q=80&auto=format&fit=crop&crop=face" alt="Speaker">
+          <div class="speaker-flag">🇦🇪</div>
+        </div>
+        <div class="speaker-body">
+          <div class="speaker-name">Ahmed Al Rashidi</div>
+          <div class="speaker-role">Director of Innovation & Investment</div>
+          <div class="speaker-company">Ministry of Economy, UAE</div>
+          <div class="speaker-topic">"UAE as the Gateway to MENA: Policy & Opportunity"</div>
+        </div>
+      </div>
+      <div class="speaker-card rv d4">
+        <div class="speaker-photo-wrap">
+          <img class="speaker-photo" src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&q=80&auto=format&fit=crop&crop=face" alt="Speaker">
+          <div class="speaker-flag">🇩🇪</div>
+        </div>
+        <div class="speaker-body">
+          <div class="speaker-name">Sophia Wagner</div>
+          <div class="speaker-role">Managing Partner</div>
+          <div class="speaker-company">DeepTech Ventures, Germany</div>
+          <div class="speaker-topic">"AI Regulation in Europe: Navigating the New Landscape"</div>
+        </div>
+      </div>
+      <div class="speaker-card rv d1">
+        <div class="speaker-photo-wrap">
+          <img class="speaker-photo" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80&auto=format&fit=crop&crop=face" alt="Speaker">
+          <div class="speaker-flag">🇸🇬</div>
+        </div>
+        <div class="speaker-body">
+          <div class="speaker-name">Marcus Chen</div>
+          <div class="speaker-role">Global Head of Partnerships</div>
+          <div class="speaker-company">FinTech Asia Alliance, Singapore</div>
+          <div class="speaker-topic">"FinTech Corridors: Bridging Asia, Europe & the Middle East"</div>
+        </div>
+      </div>
+      <div class="speaker-card rv d2">
+        <div class="speaker-photo-wrap">
+          <img class="speaker-photo" src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=400&q=80&auto=format&fit=crop&crop=face" alt="Speaker">
+          <div class="speaker-flag">🇫🇷</div>
+        </div>
+        <div class="speaker-body">
+          <div class="speaker-name">Isabelle Fontaine</div>
+          <div class="speaker-role">Chief Sustainability Officer</div>
+          <div class="speaker-company">GreenFuture Energy, France</div>
+          <div class="speaker-topic">"ESG-Driven Investment: The $5 Trillion Green Opportunity"</div>
+        </div>
+      </div>
+      <div class="speaker-card rv d3">
+        <div class="speaker-photo-wrap">
+          <img class="speaker-photo" src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=400&q=80&auto=format&fit=crop&crop=face" alt="Speaker">
+          <div class="speaker-flag">🇺🇸</div>
+        </div>
+        <div class="speaker-body">
+          <div class="speaker-name">Robert Kaufman</div>
+          <div class="speaker-role">Venture Partner</div>
+          <div class="speaker-company">GlobalScale Capital, USA</div>
+          <div class="speaker-topic">"Series A to Global: What Makes Startups Investable Across Borders"</div>
+        </div>
+      </div>
+      <div class="speaker-card rv d4">
+        <div class="speaker-photo-wrap">
+          <img class="speaker-photo" src="https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?w=400&q=80&auto=format&fit=crop&crop=face" alt="Speaker">
+          <div class="speaker-flag">🇳🇱</div>
+        </div>
+        <div class="speaker-body">
+          <div class="speaker-name">Emma van der Berg</div>
+          <div class="speaker-role">Head of Digital Innovation</div>
+          <div class="speaker-company">Port of Amsterdam, Netherlands</div>
+          <div class="speaker-topic">"Smart Infrastructure & IoT: Europe's Digital Transformation"</div>
+        </div>
+      </div>
+    </div>
+    <div class="speakers-cta-row rv">
+      <a href="#" class="btn-o" style="margin:0 auto;display:inline-flex">
+        View All 80+ Speakers
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7h9M7 2.5l4.5 4.5L7 11.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ══ EXHIBITORS ══ -->
+<section class="sec exhibitors-sec rv" id="exhibitors">
+  <div class="sec-inner">
+    <div class="exhibitors-intro">
+      <div>
+        <p class="eyebrow">Exhibition Floor</p>
+        <h2 class="sec-h">Meet the <span class="ac">Exhibitors</span></h2>
+        <p class="sec-p" style="margin-bottom:28px">150+ companies from 12+ countries showcasing their latest innovations, services, and global expansion capabilities. The exhibition floor is where deals begin.</p>
+        <div style="display:flex;gap:14px;flex-wrap:wrap">
+          <a href="#" class="btn-o">Apply to Exhibit</a>
+          <a href="#" style="display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border:1.5px solid var(--g3);border-radius:4px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--navy);transition:all .22s" onmouseover="this.style.borderColor='var(--orange)';this.style.color='var(--orange)'" onmouseout="this.style.borderColor='var(--g3)';this.style.color='var(--navy)'">Download Floor Plan</a>
+        </div>
+      </div>
+      <div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px">
+          <div style="background:var(--g1);border:1.5px solid var(--g3);border-radius:var(--r);padding:20px;text-align:center">
+            <div style="font-size:2rem;font-weight:900;color:var(--orange);line-height:1">150+</div>
+            <div style="font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);margin-top:4px">Exhibitors</div>
+          </div>
+          <div style="background:var(--g1);border:1.5px solid var(--g3);border-radius:var(--r);padding:20px;text-align:center">
+            <div style="font-size:2rem;font-weight:900;color:var(--orange);line-height:1">12+</div>
+            <div style="font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);margin-top:4px">Countries</div>
+          </div>
+          <div style="background:var(--g1);border:1.5px solid var(--g3);border-radius:var(--r);padding:20px;text-align:center">
+            <div style="font-size:2rem;font-weight:900;color:var(--orange);line-height:1">16</div>
+            <div style="font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);margin-top:4px">Sectors</div>
+          </div>
+        </div>
+        <div style="margin-top:16px;background:var(--orange3);border:1px solid rgba(241,151,32,.3);border-radius:var(--r);padding:18px 20px">
+          <div style="font-size:12px;font-weight:700;color:var(--orange2);margin-bottom:5px">🔥 Exhibition Booths Filling Fast</div>
+          <div style="font-size:12px;color:var(--t2)">Only 30 standard booth spaces remain. Premium corner booths sold out.</div>
+        </div>
+      </div>
+    </div>
+    <div class="exhibitors-grid rv">
+      <div class="exhibitor-item"><div class="exhibitor-logo-text">TechGlobal</div><div class="exhibitor-sector">DeepTech</div></div>
+      <div class="exhibitor-item"><div class="exhibitor-logo-text">HealthBridge</div><div class="exhibitor-sector">Healthcare</div></div>
+      <div class="exhibitor-item"><div class="exhibitor-logo-text">GreenFuture</div><div class="exhibitor-sector">Clean Energy</div></div>
+      <div class="exhibitor-item"><div class="exhibitor-logo-text">FinEdge</div><div class="exhibitor-sector">FinTech</div></div>
+      <div class="exhibitor-item"><div class="exhibitor-logo-text">SpaceVentures</div><div class="exhibitor-sector">SpaceTech</div></div>
+      <div class="exhibitor-item"><div class="exhibitor-logo-text">AgroInno</div><div class="exhibitor-sector">AgroTech</div></div>
+      <div class="exhibitor-item"><div class="exhibitor-logo-text">CyberShield</div><div class="exhibitor-sector">Cybersecurity</div></div>
+      <div class="exhibitor-item"><div class="exhibitor-logo-text">MedTech Pro</div><div class="exhibitor-sector">MedTech</div></div>
+      <div class="exhibitor-item"><div class="exhibitor-logo-text">EduScale</div><div class="exhibitor-sector">EdTech</div></div>
+      <div class="exhibitor-item"><div class="exhibitor-logo-text">PropNexus</div><div class="exhibitor-sector">PropTech</div></div>
+      <div class="exhibitor-item"><div class="exhibitor-logo-text">LogiChain</div><div class="exhibitor-sector">Logistics</div></div>
+      <div class="exhibitor-item"><div class="exhibitor-logo-text">AutoDrive</div><div class="exhibitor-sector">Mobility</div></div>
+      <div class="exhibitor-item"><div class="exhibitor-logo-text">DataPulse</div><div class="exhibitor-sector">AI & Data</div></div>
+      <div class="exhibitor-item"><div class="exhibitor-logo-text">BioSynth</div><div class="exhibitor-sector">BioTech</div></div>
+      <div class="exhibitor-item" style="background:var(--orange3);border-color:rgba(241,151,32,.3)"><div style="font-size:13px;font-weight:800;color:var(--orange2)">Your Brand</div><div class="exhibitor-sector" style="color:var(--orange)">Book Now →</div></div>
+    </div>
+    <div class="ex-cta-box rv">
+      <div class="ex-cta-text">
+        <h4>Ready to Showcase Your Brand?</h4>
+        <p>Join 150+ global companies exhibiting at SYNERGY NEXUS Europe 2025</p>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a href="#registration" class="btn-o" style="padding:13px 28px;font-size:11.5px">Apply to Exhibit</a>
+        <a href="#" style="display:inline-flex;align-items:center;padding:12px 24px;border:1.5px solid rgba(255,255,255,.3);border-radius:4px;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.8);transition:all .22s" onmouseover="this.style.borderColor='rgba(255,255,255,.7)'" onmouseout="this.style.borderColor='rgba(255,255,255,.3)'">Download Prospectus</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ══ ATTENDEES ══ -->
+<section class="sec attendees-sec rv" id="attendees">
+  <div class="sec-inner">
+    <p class="eyebrow">Who Attends</p>
+    <h2 class="sec-h">Our <span class="ac">Attendee</span> Profile</h2>
+    <p class="sec-p">SYNERGY NEXUS is designed for serious decision-makers. We curate our attendee list to ensure every conversation has business potential.</p>
+    <div class="attendees-grid">
+      <div class="att-card rv d1">
+        <div class="att-icon-wrap">
+          <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><circle cx="13" cy="8" r="4" stroke="#F19720" stroke-width="1.5"/><path d="M5 22v-1a8 8 0 0116 0v1" stroke="#F19720" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <div class="att-num">38%</div>
+        <div class="att-label">Founders & CEOs</div>
+        <div class="att-desc">Scaling companies with international ambitions and active deal-making mandates.</div>
+      </div>
+      <div class="att-card rv d2">
+        <div class="att-icon-wrap">
+          <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M4 20h18M7 20V12M11 20V8M15 20V10M19 20V5" stroke="#F19720" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </div>
+        <div class="att-num">24%</div>
+        <div class="att-label">Investors & VCs</div>
+        <div class="att-desc">Active venture capitalists, family offices, and institutional investors deploying capital globally.</div>
+      </div>
+      <div class="att-card rv d3">
+        <div class="att-icon-wrap">
+          <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><rect x="3" y="8" width="20" height="14" rx="2" stroke="#F19720" stroke-width="1.5"/><path d="M8 8V6a2 2 0 012-2h6a2 2 0 012 2v2" stroke="#F19720" stroke-width="1.4"/><path d="M3 14h20" stroke="#F19720" stroke-width="1.3"/></svg>
+        </div>
+        <div class="att-num">22%</div>
+        <div class="att-label">CXOs & Corporates</div>
+        <div class="att-desc">C-suite executives from multinational and mid-market companies pursuing strategic alliances.</div>
+      </div>
+      <div class="att-card rv d4">
+        <div class="att-icon-wrap">
+          <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M4 22V10l9-7 9 7v12H4z" stroke="#F19720" stroke-width="1.5" stroke-linejoin="round"/><path d="M10 22v-6h6v6" stroke="#F19720" stroke-width="1.4"/></svg>
+        </div>
+        <div class="att-num">16%</div>
+        <div class="att-label">Government & Policy</div>
+        <div class="att-desc">Ministry-level officials, trade commissioners, and regulatory leaders facilitating cross-border commerce.</div>
+      </div>
+    </div>
+    <div class="attendees-map-wrap rv">
+      <div>
+        <div class="amw-title">Global Representation</div>
+        <div class="amw-sub">Delegates from 12+ countries gather at SYNERGY NEXUS events to create the world's most valuable cross-border business network.</div>
+        <div class="country-flags">
+          <div class="cf-item">🇬🇧 United Kingdom</div>
+          <div class="cf-item">🇩🇪 Germany</div>
+          <div class="cf-item">🇫🇷 France</div>
+          <div class="cf-item">🇳🇱 Netherlands</div>
+          <div class="cf-item">🇮🇳 India</div>
+          <div class="cf-item">🇦🇪 UAE</div>
+          <div class="cf-item">🇸🇬 Singapore</div>
+          <div class="cf-item">🇺🇸 USA</div>
+          <div class="cf-item">🇸🇦 Saudi Arabia</div>
+          <div class="cf-item">🇪🇸 Spain</div>
+          <div class="cf-item">🇮🇱 Israel</div>
+          <div class="cf-item">+ More</div>
+        </div>
+      </div>
+      <div class="amw-visual">
+        <div class="amw-stat"><div class="amw-stat-n">2K+</div><div class="amw-stat-l">Total Attendees</div></div>
+        <div class="amw-stat"><div class="amw-stat-n">12+</div><div class="amw-stat-l">Countries</div></div>
+        <div class="amw-stat"><div class="amw-stat-n">94%</div><div class="amw-stat-l">Decision Makers</div></div>
+        <div class="amw-stat"><div class="amw-stat-n">$2B+</div><div class="amw-stat-l">Deal Flow</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ══ STARTUPS ══ -->
+<section class="sec startups-sec rv" id="startups">
+  <div class="sec-inner">
+    <p class="eyebrow">Startup Showcase</p>
+    <h2 class="sec-h">Featured <span class="ac">Startups</span></h2>
+    <p class="sec-p">Curated, high-growth companies presenting global expansion plans and seeking investment, partnerships, and market access support at SYNERGY NEXUS Europe 2025.</p>
+    <div class="startups-grid">
+      <div class="startup-card rv d1">
+        <div class="startup-badge">🇮🇳 India → Europe</div>
+        <div class="startup-name">HealthAI Technologies</div>
+        <div class="startup-sector">HealthTech & AI</div>
+        <div class="startup-desc">AI-powered diagnostic platform serving 500+ hospitals across India, now seeking European healthcare partnerships and CE marking for EU market entry.</div>
+        <div class="startup-meta">
+          <div class="sm-item"><span>$8M</span> Raised</div>
+          <div class="sm-item"><span>Series A</span> Stage</div>
+          <div class="sm-item"><span>500+</span> Hospitals</div>
+        </div>
+      </div>
+      <div class="startup-card rv d2">
+        <div class="startup-badge">🇦🇪 UAE → Europe</div>
+        <div class="startup-name">GreenGrid Energy</div>
+        <div class="startup-sector">Clean Energy & ESG</div>
+        <div class="startup-desc">Modular solar microgrids designed for emerging markets, with 47 deployments across MENA. Seeking European utility partnerships and Series B to scale globally.</div>
+        <div class="startup-meta">
+          <div class="sm-item"><span>$12M</span> Raised</div>
+          <div class="sm-item"><span>Series B</span> Stage</div>
+          <div class="sm-item"><span>47</span> Deployments</div>
+        </div>
+      </div>
+      <div class="startup-card rv d3">
+        <div class="startup-badge">🇪🇺 Europe → Global</div>
+        <div class="startup-name">QuantumSec</div>
+        <div class="startup-sector">Cybersecurity & DeepTech</div>
+        <div class="startup-desc">Post-quantum cryptography solutions for financial institutions. Protecting €2T+ in assets across European banks, now expanding into APAC and MENA.</div>
+        <div class="startup-meta">
+          <div class="sm-item"><span>€15M</span> Raised</div>
+          <div class="sm-item"><span>Series A</span> Stage</div>
+          <div class="sm-item"><span>€2T+</span> Protected</div>
+        </div>
+      </div>
+      <div class="startup-card rv d1">
+        <div class="startup-badge">🇮🇳 India → UAE</div>
+        <div class="startup-name">AgriSense Platform</div>
+        <div class="startup-sector">AgroTech & IoT</div>
+        <div class="startup-desc">Precision agriculture IoT platform serving 50,000 farmers across India, now piloting in UAE vertical farms and seeking $20M Series B for GCC expansion.</div>
+        <div class="startup-meta">
+          <div class="sm-item"><span>$6M</span> Raised</div>
+          <div class="sm-item"><span>Pre-B</span> Stage</div>
+          <div class="sm-item"><span>50K+</span> Farmers</div>
+        </div>
+      </div>
+      <div class="startup-card rv d2">
+        <div class="startup-badge">🇬🇧 UK → Global</div>
+        <div class="startup-name">LogiMind AI</div>
+        <div class="startup-sector">Logistics & AI</div>
+        <div class="startup-desc">AI supply chain optimisation reducing logistics costs by 23% for mid-market manufacturers. Seeking strategic partners in India and UAE to enter high-growth corridors.</div>
+        <div class="startup-meta">
+          <div class="sm-item"><span>£11M</span> Raised</div>
+          <div class="sm-item"><span>Series A</span> Stage</div>
+          <div class="sm-item"><span>23%</span> Cost Reduction</div>
+        </div>
+      </div>
+      <div class="startup-card rv d3">
+        <div class="startup-badge">🇦🇪 UAE → India</div>
+        <div class="startup-name">FintechBridge</div>
+        <div class="startup-sector">FinTech & Payments</div>
+        <div class="startup-desc">Cross-border payment infrastructure processing $500M+ monthly between UAE and India, now building European rails for the UAE-Europe remittance corridor.</div>
+        <div class="startup-meta">
+          <div class="sm-item"><span>$18M</span> Raised</div>
+          <div class="sm-item"><span>Series B</span> Stage</div>
+          <div class="sm-item"><span>$500M+</span> Monthly</div>
+        </div>
+      </div>
+    </div>
+    <div class="startup-cta-strip rv">
+      <div class="scs-text">
+        <h4>Apply to Join the Startup Showcase</h4>
+        <p>12 curated startup spots available for live investor pitches</p>
+      </div>
+      <a href="#registration" class="btn-o">Apply for Startup Showcase</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PARTNERS ══ -->
+<section class="partners-sec" id="partners">
+  <div class="partners-inner rv">
+    <div class="partners-header">
+      <p class="eyebrow">Global Ecosystem</p>
+      <h2 class="sec-h">Our Strategic <span class="ac">Partners</span></h2>
+      <p class="sec-p">SYNERGY NEXUS partners with the world's leading institutions, chambers, trade bodies, and investment organisations to deliver unparalleled access and credibility.</p>
+    </div>
+    <div class="partners-tiers">
+      <div class="pt-row rv">
+        <div class="pt-tier-label">🏆 Platinum Partners — Institutional</div>
+        <div class="pt-logos">
+          <div class="pt-logo featured"><div class="pt-logo-text">European Chamber of Commerce</div></div>
+          <div class="pt-logo featured"><div class="pt-logo-text">India–EU Business Council</div></div>
+          <div class="pt-logo featured"><div class="pt-logo-text">UAE Ministry of Economy</div></div>
+          <div class="pt-logo featured"><div class="pt-logo-text">Invest India</div></div>
+        </div>
+      </div>
+      <div class="pt-row rv">
+        <div class="pt-tier-label">🥇 Gold Partners — Strategic Alliances</div>
+        <div class="pt-logos">
+          <div class="pt-logo"><div class="pt-logo-text">Amsterdam Innovation Hub</div></div>
+          <div class="pt-logo"><div class="pt-logo-text">NASSCOM</div></div>
+          <div class="pt-logo"><div class="pt-logo-text">Dubai Future Foundation</div></div>
+          <div class="pt-logo"><div class="pt-logo-text">TechBridge Partners</div></div>
+          <div class="pt-logo"><div class="pt-logo-text">Global Trade Alliance</div></div>
+        </div>
+      </div>
+      <div class="pt-row rv">
+        <div class="pt-tier-label">🥈 Silver Partners — Ecosystem Supporters</div>
+        <div class="pt-logos">
+          <div class="pt-logo"><div class="pt-logo-text">HealthTech Europe</div></div>
+          <div class="pt-logo"><div class="pt-logo-text">Clean Energy Forum</div></div>
+          <div class="pt-logo"><div class="pt-logo-text">FinTech Connect</div></div>
+          <div class="pt-logo"><div class="pt-logo-text">AI Business Council</div></div>
+          <div class="pt-logo"><div class="pt-logo-text">Startup Nations Summit</div></div>
+          <div class="pt-logo"><div class="pt-logo-text">Trade & Invest NL</div></div>
+        </div>
+      </div>
+      <div class="pt-row rv" style="margin-top:32px;text-align:center">
+        <a href="#" class="btn-o" style="margin:0 auto;display:inline-flex;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.25);color:#fff" onmouseover="this.style.background='rgba(241,151,32,.9)';this.style.borderColor='transparent'" onmouseout="this.style.background='rgba(255,255,255,.1)';this.style.borderColor='rgba(255,255,255,.25)'">Become a Partner</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SPONSORS ══ -->
+<section class="sec sponsors-sec rv" id="sponsors">
+  <div class="sec-inner">
+    <p class="eyebrow">Sponsorship Opportunities</p>
+    <h2 class="sec-h">Sponsor <span class="ac">SYNERGY NEXUS</span></h2>
+    <p class="sec-p">Position your brand in front of 2,000+ global decision-makers. Sponsorship packages are tailored to deliver measurable business outcomes — not just logo placement.</p>
+    <div class="sponsors-packages">
+      <div class="sp-pkg rv d1">
+        <div class="sp-pkg-tier">Gold Package</div>
+        <div class="sp-pkg-name">Gold Sponsor</div>
+        <div class="sp-pkg-price">Custom <span>pricing</span></div>
+        <div class="sp-pkg-features">
+          <div class="spf-item"><div class="spf-check"><svg width="9" height="9" viewBox="0 0 9 9" fill="none"><path d="M1.5 4.5l2 2 4-4" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Featured exhibit stand (4m²)</div>
+          <div class="spf-item"><div class="spf-check"><svg width="9" height="9" viewBox="0 0 9 9" fill="none"><path d="M1.5 4.5l2 2 4-4" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>2 speaking slots</div>
+          <div class="spf-item"><div class="spf-check"><svg width="9" height="9" viewBox="0 0 9 9" fill="none"><path d="M1.5 4.5l2 2 4-4" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>10 delegate passes</div>
+          <div class="spf-item"><div class="spf-check"><svg width="9" height="9" viewBox="0 0 9 9" fill="none"><path d="M1.5 4.5l2 2 4-4" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Brand on all materials</div>
+          <div class="spf-item"><div class="spf-check"><svg width="9" height="9" viewBox="0 0 9 9" fill="none"><path d="M1.5 4.5l2 2 4-4" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Pre-event lead database</div>
+        </div>
+        <a href="#" class="sp-pkg-btn">Enquire Now</a>
+      </div>
+      <div class="sp-pkg featured rv d2">
+        <div class="sp-pkg-tier">Platinum Package</div>
+        <div class="sp-pkg-name">Platinum Sponsor</div>
+        <div class="sp-pkg-price">Custom <span>pricing</span></div>
+        <div class="sp-pkg-features">
+          <div class="spf-item"><div class="spf-check"><svg width="9" height="9" viewBox="0 0 9 9" fill="none"><path d="M1.5 4.5l2 2 4-4" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Premium corner stand (9m²)</div>
+          <div class="spf-item"><div class="spf-check"><svg width="9" height="9" viewBox="0 0 9 9" fill="none"><path d="M1.5 4.5l2 2 4-4" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Keynote speaking slot</div>
+          <div class="spf-item"><div class="spf-check"><svg width="9" height="9" viewBox="0 0 9 9" fill="none"><path d="M1.5 4.5l2 2 4-4" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>25 VIP delegate passes</div>
+          <div class="spf-item"><div class="spf-check"><svg width="9" height="9" viewBox="0 0 9 9" fill="none"><path d="M1.5 4.5l2 2 4-4" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Headline brand placement</div>
+          <div class="spf-item"><div class="spf-check"><svg width="9" height="9" viewBox="0 0 9 9" fill="none"><path d="M1.5 4.5l2 2 4-4" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Full attendee database</div>
+          <div class="spf-item"><div class="spf-check"><svg width="9" height="9" viewBox="0 0 9 9" fill="none"><path d="M1.5 4.5l2 2 4-4" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Private VIP roundtable</div>
+        </div>
+        <a href="#" class="sp-pkg-btn">Enquire Now</a>
+      </div>
+      <div class="sp-pkg rv d3">
+        <div class="sp-pkg-tier">Title Package</div>
+        <div class="sp-pkg-name">Title Sponsor</div>
+        <div class="sp-pkg-price">Custom <span>pricing</span></div>
+        <div class="sp-pkg-features">
+          <div class="spf-item"><div class="spf-check"><svg width="9" height="9" viewBox="0 0 9 9" fill="none"><path d="M1.5 4.5l2 2 4-4" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Naming rights & co-branding</div>
+          <div class="spf-item"><div class="spf-check"><svg width="9" height="9" viewBox="0 0 9 9" fill="none"><path d="M1.5 4.5l2 2 4-4" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Opening ceremony address</div>
+          <div class="spf-item"><div class="spf-check"><svg width="9" height="9" viewBox="0 0 9 9" fill="none"><path d="M1.5 4.5l2 2 4-4" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>50 executive passes</div>
+          <div class="spf-item"><div class="spf-check"><svg width="9" height="9" viewBox="0 0 9 9" fill="none"><path d="M1.5 4.5l2 2 4-4" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Exclusive lounge space</div>
+          <div class="spf-item"><div class="spf-check"><svg width="9" height="9" viewBox="0 0 9 9" fill="none"><path d="M1.5 4.5l2 2 4-4" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>All 3 events branding</div>
+          <div class="spf-item"><div class="spf-check"><svg width="9" height="9" viewBox="0 0 9 9" fill="none"><path d="M1.5 4.5l2 2 4-4" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Post-event PR campaign</div>
+        </div>
+        <a href="#" class="sp-pkg-btn">Enquire Now</a>
+      </div>
+    </div>
+    <div class="sponsors-current rv">
+      <div class="eyebrow">Confirmed Sponsors</div>
+      <div class="sponsors-logos-grid">
+        <div class="sponsor-logo-item"><div class="sponsor-logo-text">GlobalBank Group</div></div>
+        <div class="sponsor-logo-item"><div class="sponsor-logo-text">TechVentures EU</div></div>
+        <div class="sponsor-logo-item"><div class="sponsor-logo-text">EmirateTrade</div></div>
+        <div class="sponsor-logo-item"><div class="sponsor-logo-text">InnovaCapital</div></div>
+        <div class="sponsor-logo-item"><div class="sponsor-logo-text">BridgeLaw LLP</div></div>
+        <div class="sponsor-logo-item"><div class="sponsor-logo-text">AsiaConnect</div></div>
+        <div class="sponsor-logo-item"><div class="sponsor-logo-text">PrimeLogistics</div></div>
+        <div class="sponsor-logo-item" style="background:var(--orange3);border-color:rgba(241,151,32,.3)"><div class="sponsor-logo-text" style="color:var(--orange2)">Your Brand Here →</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ REGISTRATION ══ -->
+<section class="event-registration-sec" id="registration">
+  <div class="reg-inner-wrap rv">
+    <div class="reg-header-block">
+      <p class="eyebrow">Join SYNERGY NEXUS</p>
+      <h2 class="sec-h">Register for <span class="ac">Europe Summit 2025</span></h2>
+      <p class="sec-p">Choose your participation pathway. Every registration is reviewed to ensure the highest quality of attendee mix.</p>
+    </div>
+    <div class="reg-cards-grid">
+      <div class="reg-card rv d1">
+        <div class="reg-icon-wrap"><svg width="26" height="26" viewBox="0 0 26 26" fill="none"><circle cx="10" cy="9" r="4" stroke="#F19720" stroke-width="1.5"/><circle cx="18" cy="8" r="3" stroke="#F19720" stroke-width="1.4"/><path d="M2 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5" stroke="#F19720" stroke-width="1.5" stroke-linecap="round"/><path d="M18 11c2 .5 4.5 2 4.5 5" stroke="#F19720" stroke-width="1.3" stroke-linecap="round"/></svg></div>
+        <div class="reg-title">Community Members</div>
+        <div class="reg-text">Join the global SYNERGY NEXUS community and access year-round networking, events, and deal flow.</div>
+        <a href="#" class="reg-lnk">Register Now <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5h6M5 2l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <div class="reg-card rv d2">
+        <div class="reg-icon-wrap"><svg width="26" height="26" viewBox="0 0 26 26" fill="none"><rect x="3" y="8" width="20" height="14" rx="2" stroke="#F19720" stroke-width="1.5"/><path d="M8 8V6a2 2 0 012-2h6a2 2 0 012 2v2" stroke="#F19720" stroke-width="1.4"/><path d="M9 15h8M13 12v6" stroke="#F19720" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+        <div class="reg-title">Exhibitors</div>
+        <div class="reg-text">Showcase your brand and products to 2,000+ global decision-makers at the exhibition floor.</div>
+        <a href="#" class="reg-lnk">Register Now <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5h6M5 2l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <div class="reg-card rv d3">
+        <div class="reg-icon-wrap"><svg width="26" height="26" viewBox="0 0 26 26" fill="none"><rect x="4" y="5" width="18" height="14" rx="2" stroke="#F19720" stroke-width="1.5"/><path d="M4 9h18" stroke="#F19720" stroke-width="1.3"/><path d="M9 21h8" stroke="#F19720" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+        <div class="reg-title">Attendees</div>
+        <div class="reg-text">Join as a delegate and participate in all sessions, workshops, and curated networking events.</div>
+        <a href="#" class="reg-lnk">Register Now <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5h6M5 2l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <div class="reg-card rv d4">
+        <div class="reg-icon-wrap"><svg width="26" height="26" viewBox="0 0 26 26" fill="none"><circle cx="13" cy="13" r="10" stroke="#F19720" stroke-width="1.5"/><path d="M8 13h10M13 8v10" stroke="#F19720" stroke-width="1.5" stroke-linecap="round" opacity=".5"/><circle cx="13" cy="13" r="3" stroke="#F19720" stroke-width="1.4"/></svg></div>
+        <div class="reg-title">Delegation</div>
+        <div class="reg-text">Bring your national or institutional delegation with dedicated support and customised programming.</div>
+        <a href="#" class="reg-lnk">Register Now <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5h6M5 2l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <div class="reg-card rv d1">
+        <div class="reg-icon-wrap"><svg width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M4 23V11l9-8 9 8v12H4z" stroke="#F19720" stroke-width="1.5" stroke-linejoin="round"/><rect x="9" y="15" width="8" height="8" stroke="#F19720" stroke-width="1.3"/></svg></div>
+        <div class="reg-title">Institutional Partner</div>
+        <div class="reg-text">Partner as an institution — chamber of commerce, trade body, or government ministry.</div>
+        <a href="#" class="reg-lnk">Register Now <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5h6M5 2l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <div class="reg-card rv d2">
+        <div class="reg-icon-wrap"><svg width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M13 3l2.5 7H23l-6 4.5 2 7.5L13 18l-6 4 2-7.5L3 10h7.5z" stroke="#F19720" stroke-width="1.4" stroke-linejoin="round"/></svg></div>
+        <div class="reg-title">Funds / Investor</div>
+        <div class="reg-text">Get exclusive access to curated deal flow, startup pitches, and cross-border investment opportunities.</div>
+        <a href="#" class="reg-lnk">Register Now <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5h6M5 2l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <div class="reg-card rv d3">
+        <div class="reg-icon-wrap"><svg width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M5 13a8 8 0 0016 0M13 5v6" stroke="#F19720" stroke-width="1.5" stroke-linecap="round"/><path d="M9 9l4 2 4-2" stroke="#F19720" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="reg-title">Associate Partner</div>
+        <div class="reg-text">Co-build the SYNERGY NEXUS platform in your geography as an official associate partner.</div>
+        <a href="#" class="reg-lnk">Register Now <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5h6M5 2l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <div class="reg-card cta-card rv d4">
+        <div class="reg-icon-wrap" style="background:rgba(241,151,32,.18)"><svg width="26" height="26" viewBox="0 0 26 26" fill="none"><circle cx="13" cy="13" r="10" stroke="#F19720" stroke-width="1.5"/><path d="M13 9v4l3 2" stroke="#F19720" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="13" cy="19" r="1" fill="#F19720"/></svg></div>
+        <div class="reg-title">Not Sure Which Option?</div>
+        <div class="reg-text">Talk to our team and we'll guide you to the right registration and participation format for your goals.</div>
+        <a href="#" class="reg-lnk" style="color:var(--orange)">Contact Us <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5h6M5 2l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </div>
+    <div class="reg-countdown rv">
+      <div>
+        <div class="rcd-label">🗓️ Early Bird Registration Closes In:</div>
+        <div style="font-size:11px;color:rgba(255,255,255,.3);margin-top:3px">Save up to 30% on delegate passes — limited seats</div>
+      </div>
+      <div class="rcd-units">
+        <div class="rcd-unit"><div class="rcd-num" id="cd-days">89</div><div class="rcd-unit-label">Days</div></div>
+        <div class="rcd-unit"><div class="rcd-num" id="cd-hours">14</div><div class="rcd-unit-label">Hours</div></div>
+        <div class="rcd-unit"><div class="rcd-num" id="cd-mins">32</div><div class="rcd-unit-label">Mins</div></div>
+        <div class="rcd-unit"><div class="rcd-num" id="cd-secs">05</div><div class="rcd-unit-label">Secs</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="foot-main">
+    <div class="fb">
+      <div class="fb-logo">
+        <div style="height:48px;background:#fff;border-radius:6px;padding:8px 16px;display:inline-flex;align-items:center;margin-bottom:20px">
+          <span style="font-size:16px;font-weight:900;color:var(--navy);letter-spacing:-.02em">SYNERGY<span style="color:var(--orange)"> NEXUS</span></span>
+        </div>
+      </div>
+      <p>Architecting the Framework for Global Scaling and Cross-Border Innovation. A high-trust global business platform where leaders meet to collaborate, invest, and scale without borders.</p>
+      <div class="fb-social">
+        <a href="#" title="LinkedIn"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="1" y="1" width="12" height="12" rx="2" stroke="rgba(255,255,255,.5)" stroke-width="1.2"/><path d="M4.5 6v4M4.5 4v.4M6.5 10V7.5C6.5 6.5 7 6 8 6s1.5.5 1.5 1.5V10M6.5 6v4" stroke="rgba(255,255,255,.5)" stroke-width="1.2" stroke-linecap="round"/></svg></a>
+        <a href="#" title="X"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 2l10 10M12 2L2 12" stroke="rgba(255,255,255,.5)" stroke-width="1.5" stroke-linecap="round"/></svg></a>
+        <a href="#" title="Instagram"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="2" y="2" width="10" height="10" rx="3" stroke="rgba(255,255,255,.5)" stroke-width="1.2"/><circle cx="7" cy="7" r="2.5" stroke="rgba(255,255,255,.5)" stroke-width="1.2"/><circle cx="10.5" cy="3.5" r=".8" fill="rgba(255,255,255,.5)"/></svg></a>
+        <a href="#" title="Facebook"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="2" y="2" width="10" height="10" rx="2.5" stroke="rgba(255,255,255,.5)" stroke-width="1.2"/><path d="M8.5 12V8H10l.5-2H8.5V4.5c0-.5.3-1 1-1H11" stroke="rgba(255,255,255,.5)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </div>
+    <div>
+      <h5 class="fc-title">Events</h5>
+      <ul class="fc-links">
+        <li><a href="#"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5h6M5 2l3 3-3 3" stroke="rgba(255,255,255,.3)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Europe Summit</a></li>
+        <li><a href="#"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5h6M5 2l3 3-3 3" stroke="rgba(255,255,255,.3)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg> India Summit</a></li>
+        <li><a href="#"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5h6M5 2l3 3-3 3" stroke="rgba(255,255,255,.3)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg> UAE Summit</a></li>
+        <li><a href="#"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5h6M5 2l3 3-3 3" stroke="rgba(255,255,255,.3)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Spain (Past)</a></li>
+        <li><a href="#"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5h6M5 2l3 3-3 3" stroke="rgba(255,255,255,.3)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg> All Events</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5 class="fc-title">Platform</h5>
+      <ul class="fc-links">
+        <li><a href="#"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5h6M5 2l3 3-3 3" stroke="rgba(255,255,255,.3)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg> About Us</a></li>
+        <li><a href="#"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5h6M5 2l3 3-3 3" stroke="rgba(255,255,255,.3)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg> The Team</a></li>
+        <li><a href="#"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5h6M5 2l3 3-3 3" stroke="rgba(255,255,255,.3)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Community</a></li>
+        <li><a href="#"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5h6M5 2l3 3-3 3" stroke="rgba(255,255,255,.3)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Case Studies</a></li>
+        <li><a href="#"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5h6M5 2l3 3-3 3" stroke="rgba(255,255,255,.3)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Opportunities</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5 class="fc-title">Register</h5>
+      <ul class="fc-links">
+        <li><a href="#"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5h6M5 2l3 3-3 3" stroke="rgba(255,255,255,.3)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Community Members</a></li>
+        <li><a href="#"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5h6M5 2l3 3-3 3" stroke="rgba(255,255,255,.3)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Exhibitors</a></li>
+        <li><a href="#"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5h6M5 2l3 3-3 3" stroke="rgba(255,255,255,.3)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Attendees</a></li>
+        <li><a href="#"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5h6M5 2l3 3-3 3" stroke="rgba(255,255,255,.3)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Institutional Partner</a></li>
+        <li><a href="#"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5h6M5 2l3 3-3 3" stroke="rgba(255,255,255,.3)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Funds / Investor</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <p>© 2025 SYNERGY NEXUS. All rights reserved.</p>
+    <div class="fbl">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Use</a>
+      <a href="#">Cookie Policy</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ── Mobile Menu ──
+const hbg = document.getElementById('hamburger');
+const mmenu = document.getElementById('mobile-menu');
+function closeMobileMenu(){
+  hbg.classList.remove('open');
+  mmenu.classList.remove('open');
+  document.body.style.overflow = '';
+}
+hbg.addEventListener('click', function(){
+  const isOpen = mmenu.classList.toggle('open');
+  hbg.classList.toggle('open', isOpen);
+  document.body.style.overflow = isOpen ? 'hidden' : '';
+});
+document.addEventListener('click', function(e){
+  if(!hbg.contains(e.target) && !mmenu.contains(e.target)){closeMobileMenu()}
+});
+function toggleMM(el){
+  const item = el.closest('.mm-item');
+  const wasOpen = item.classList.contains('open');
+  el.closest('#mobile-menu').querySelectorAll(':scope>.mm-item.open').forEach(s=>{if(s!==item)s.classList.remove('open')});
+  item.classList.toggle('open', !wasOpen);
+}
+function toggleMM2(el){
+  const item = el.closest('.mm-sub-item');
+  const wasOpen = item.classList.contains('open');
+  el.closest('.mm-sub').querySelectorAll(':scope>.mm-sub-item.open').forEach(s=>{if(s!==item)s.classList.remove('open')});
+  item.classList.toggle('open', !wasOpen);
+}
+function toggleMM3(el){
+  const item = el.closest('.mm-sub2-item');
+  const wasOpen = item.classList.contains('open');
+  el.closest('.mm-sub2').querySelectorAll(':scope>.mm-sub2-item.open').forEach(s=>{if(s!==item)s.classList.remove('open')});
+  item.classList.toggle('open', !wasOpen);
+}
+
+// ── Scroll ──
+window.addEventListener('scroll', function(){
+  const nav = document.getElementById('navbar');
+  if(window.scrollY > 40) nav.classList.add('scrolled');
+  else nav.classList.remove('scrolled');
+});
+
+// ── Scroll Reveal ──
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vs');obs.unobserve(e.target)}});
+},{threshold:0.08});
+document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
+
+// ── Agenda Day Switcher ──
+function switchDay(idx, btn){
+  document.querySelectorAll('.agenda-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.agenda-day').forEach(d=>d.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('day-'+idx).classList.add('active');
+}
+
+// ── Region Switcher ──
+const regionData = {
+  europe: {
+    pill: 'Registration Open — Europe 2025',
+    headline: 'SYNERGY NEXUS<br><span class="ol">Europe Summit</span> <span class="bl">2025</span>',
+    tagline: 'The premier cross-border business platform where <strong>Europe\'s most ambitious leaders</strong> meet to collaborate, invest, and scale globally.',
+    date: 'October 15–16, 2025',
+    venue: 'Amsterdam, Netherlands',
+    bg: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1600&q=80&auto=format&fit=crop',
+    breadcrumb: '🇪🇺 Europe Summit',
+    regTitle: 'Register for <span class="ac">Europe Summit 2025</span>'
+  },
+  india: {
+    pill: 'Registration Open — India 2025',
+    headline: 'SYNERGY NEXUS<br><span class="ol">India Summit</span> <span class="bl">2025</span>',
+    tagline: 'India\'s premier global business convergence platform where <strong>South Asia\'s top deal-makers</strong> meet international investors, founders, and policymakers.',
+    date: 'December 10–11, 2025',
+    venue: 'Mumbai, Maharashtra',
+    bg: 'https://images.unsplash.com/photo-1570168007204-dfb528c6958f?w=1600&q=80&auto=format&fit=crop',
+    breadcrumb: '🇮🇳 India Summit',
+    regTitle: 'Register for <span class="ac">India Summit 2025</span>'
+  },
+  uae: {
+    pill: 'Registration Open — UAE 2026',
+    headline: 'SYNERGY NEXUS<br><span class="ol">UAE Summit</span> <span class="bl">2026</span>',
+    tagline: 'The MENA region\'s definitive cross-border business summit where <strong>global capital meets Middle Eastern opportunity</strong> — from Dubai to the world.',
+    date: 'February 18–19, 2026',
+    venue: 'Dubai, UAE',
+    bg: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=1600&q=80&auto=format&fit=crop',
+    breadcrumb: '🇦🇪 UAE Summit',
+    regTitle: 'Register for <span class="ac">UAE Summit 2026</span>'
+  }
+};
+function switchRegion(region, btn){
+  document.querySelectorAll('.region-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const d = regionData[region];
+  document.getElementById('pill-text').textContent = d.pill;
+  document.getElementById('hero-headline').innerHTML = d.headline;
+  document.getElementById('hero-tagline').innerHTML = d.tagline;
+  document.getElementById('event-date').textContent = d.date;
+  document.getElementById('event-venue').textContent = d.venue;
+  document.getElementById('region-breadcrumb').textContent = d.breadcrumb;
+  document.querySelector('.event-hero-bg img').src = d.bg;
+  document.querySelector('.reg-header-block .sec-h').innerHTML = d.regTitle;
+}
+
+// ── Countdown Timer ──
+function updateCountdown(){
+  const target = new Date('2025-09-01T00:00:00');
+  const now = new Date();
+  const diff = Math.max(0, target - now);
+  const days = Math.floor(diff / 86400000);
+  const hours = Math.floor((diff % 86400000) / 3600000);
+  const mins = Math.floor((diff % 3600000) / 60000);
+  const secs = Math.floor((diff % 60000) / 1000);
+  document.getElementById('cd-days').textContent = String(days).padStart(2,'0');
+  document.getElementById('cd-hours').textContent = String(hours).padStart(2,'0');
+  document.getElementById('cd-mins').textContent = String(mins).padStart(2,'0');
+  document.getElementById('cd-secs').textContent = String(secs).padStart(2,'0');
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+</script>
+</body>
+</html>

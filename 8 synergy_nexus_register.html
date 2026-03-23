@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register | SYNERGY NEXUS — Join the Global Business Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Montserrat',sans-serif;background:#fff;color:#1a1a2e;overflow-x:hidden;line-height:1.6}
+img{display:block;max-width:100%}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+
+:root{
+  --navy:#1a1a4e;--navy2:#12123a;--navy3:#0d0d2b;
+  --orange:#F19720;--orange2:#d4820f;--orange3:#fff3e0;
+  --blue:#26B8E6;--blue2:#1a9dc4;--blue3:#e3f6fd;
+  --white:#fff;--g1:#f7f8fc;--g2:#eef0f7;--g3:#dde0ef;
+  --t1:#1a1a2e;--t2:#3a3a58;--t3:#7a7a9a;
+  --s1:0 2px 20px rgba(26,26,78,.07);
+  --s2:0 10px 44px rgba(26,26,78,.13);
+  --s3:0 24px 64px rgba(26,26,78,.18);
+  --nav-h:74px;--top-h:38px;
+  --r:10px;--r2:14px;
+}
+
+/* ══ TOPBAR ══ */
+.topbar{height:var(--top-h);background:var(--navy3);display:flex;align-items:center;padding:0 5%;justify-content:space-between}
+.tb-l{display:flex;gap:28px}
+.tb-l a{font-size:11.5px;font-weight:500;color:rgba(255,255,255,.52);letter-spacing:.04em;display:flex;align-items:center;gap:7px;transition:color .2s}
+.tb-l a:hover{color:var(--orange)}
+.tb-soc{display:flex;gap:7px}
+.tb-soc a{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.09);display:flex;align-items:center;justify-content:center;transition:all .2s}
+.tb-soc a:hover{background:var(--orange)}
+
+/* ══ NAVBAR ══ */
+.navbar{position:sticky;top:0;z-index:999;background:#fff;border-bottom:1px solid var(--g3);height:var(--nav-h);transition:box-shadow .3s}
+.navbar.scrolled{box-shadow:0 4px 32px rgba(26,26,78,.12);border-bottom-color:transparent}
+.nav-wrap{height:100%;max-width:1380px;margin:0 auto;padding:0 5%;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.nav-logo img{height:52px;object-fit:contain}
+.nav-menu{display:flex;align-items:stretch;height:100%}
+.ni{position:relative;height:100%;display:flex;align-items:center}
+.nl{display:flex;align-items:center;gap:4px;padding:0 13px;height:100%;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--t1);cursor:pointer;white-space:nowrap;border-bottom:3px solid transparent;transition:all .22s;user-select:none}
+.nl:hover,.ni:hover>.nl,.nl.active{color:var(--orange);border-bottom-color:var(--orange)}
+.arr{display:inline-block;width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .22s;margin-left:1px}
+.ni:hover>.nl .arr{transform:rotate(-135deg) translateY(-2px)}
+.nav-cta{flex-shrink:0;padding:11px 26px;background:var(--orange);color:#fff;font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;border-radius:4px;transition:all .22s;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.nav-cta:hover{background:var(--orange2);box-shadow:0 4px 20px rgba(241,151,32,.38);transform:translateY(-1px)}
+.dd1{position:absolute;top:100%;left:0;min-width:228px;background:#fff;border-top:3px solid var(--orange);box-shadow:var(--s3);border-radius:0 0 var(--r) var(--r);opacity:0;visibility:hidden;transform:translateY(8px);transition:all .22s ease;z-index:800}
+.ni:hover>.dd1{opacity:1;visibility:visible;transform:translateY(0)}
+.dd2{position:absolute;top:0;left:100%;min-width:210px;background:#fff;border-top:3px solid var(--navy);box-shadow:var(--s3);border-radius:0 var(--r) var(--r) var(--r);opacity:0;visibility:hidden;transform:translateX(8px);transition:all .22s;z-index:900}
+.di:hover>.dd2{opacity:1;visibility:visible;transform:translateX(0)}
+.dd3{position:absolute;top:0;left:100%;min-width:190px;background:#fff;border-top:3px solid var(--orange);box-shadow:var(--s3);border-radius:0 var(--r) var(--r) var(--r);opacity:0;visibility:hidden;transform:translateX(8px);transition:all .22s;z-index:1000}
+.di:hover>.dd3{opacity:1;visibility:visible;transform:translateX(0)}
+.di{position:relative}
+.dl{display:flex;align-items:center;justify-content:space-between;padding:11px 18px;font-size:12px;font-weight:600;letter-spacing:.03em;color:var(--t2);border-bottom:1px solid var(--g2);transition:all .18s;cursor:pointer}
+.di:last-child>.dl{border-bottom:none}
+.dl:hover,.di:hover>.dl{background:var(--orange3);color:var(--orange2);padding-left:23px}
+.rarr{width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);flex-shrink:0}
+
+/* ══ HAMBURGER ══ */
+.hamburger{display:none;flex-direction:column;justify-content:center;align-items:center;width:44px;height:44px;cursor:pointer;border-radius:8px;background:var(--g1);border:1.5px solid var(--g3);transition:all .22s;flex-shrink:0;gap:5px}
+.hamburger:hover{background:var(--orange3);border-color:var(--orange)}
+.hamburger span{display:block;width:22px;height:2px;background:var(--navy);border-radius:2px;transition:all .3s}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0;transform:scaleX(0)}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.hamburger.open{background:var(--orange3);border-color:var(--orange)}
+.mobile-menu{display:none;position:fixed;top:calc(var(--top-h) + var(--nav-h));left:0;right:0;bottom:0;background:#fff;z-index:998;overflow-y:auto;padding:16px 0 40px;box-shadow:var(--s3);transform:translateY(-12px);opacity:0;transition:opacity .25s ease,transform .25s ease;pointer-events:none}
+.mobile-menu.open{opacity:1;transform:translateY(0);pointer-events:all}
+.mm-item{border-bottom:1px solid var(--g2)}
+.mm-link{display:flex;align-items:center;justify-content:space-between;padding:15px 24px;font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--navy);cursor:pointer;transition:all .18s}
+.mm-link:hover{color:var(--orange);background:var(--orange3);padding-left:28px}
+.mm-arr{width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .22s;flex-shrink:0}
+.mm-item.open>.mm-link .mm-arr{transform:rotate(-135deg)}
+.mm-sub{display:none;background:var(--g1)}
+.mm-item.open>.mm-sub{display:block}
+.mm-sub-link{display:flex;align-items:center;justify-content:space-between;padding:12px 24px 12px 38px;font-size:12px;font-weight:600;color:var(--t2);cursor:pointer;border-bottom:1px solid var(--g2);transition:all .18s}
+.mm-sub-link:hover{color:var(--orange);background:var(--orange3);padding-left:42px}
+.mm-cta{margin:20px 24px 0;display:block;padding:14px;background:var(--orange);color:#fff;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;border-radius:6px;text-align:center;transition:all .22s}
+.mm-cta:hover{background:var(--orange2)}
+
+/* ══ COMMON SECTION ══ */
+.sec{padding:90px 5%}
+.sec-inner{max-width:1380px;margin:0 auto}
+.eyebrow{font-size:10px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--orange);display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.eyebrow::before{content:'';width:24px;height:2.5px;background:var(--orange);border-radius:2px}
+.sec-h{font-size:clamp(1.9rem,3vw,2.7rem);font-weight:900;letter-spacing:-.025em;line-height:1.12;color:var(--navy);margin-bottom:14px}
+.sec-h .ac{color:var(--orange)}
+.sec-h .acb{color:var(--blue2)}
+.sec-p{font-size:.94rem;font-weight:400;color:var(--t3);line-height:1.88;max-width:610px;margin-bottom:52px}
+.sec-p strong{color:var(--t2);font-weight:600}
+
+/* ══ SCROLL REVEAL ══ */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .68s cubic-bezier(.4,0,.2,1),transform .68s cubic-bezier(.4,0,.2,1)}
+.rv.vs{opacity:1;transform:none}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}.rv.d4{transition-delay:.32s}.rv.d5{transition-delay:.40s}.rv.d6{transition-delay:.48s}
+
+/* ══ BUTTONS ══ */
+.btn-o{display:inline-flex;align-items:center;gap:10px;padding:15px 32px;background:var(--orange);color:#fff;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;border-radius:4px;transition:all .25s}
+.btn-o:hover{background:var(--orange2);transform:translateY(-2px);box-shadow:0 8px 28px rgba(241,151,32,.42)}
+.btn-o svg{transition:transform .22s}
+.btn-o:hover svg{transform:translateX(5px)}
+.btn-white{padding:15px 34px;background:#fff;color:var(--orange);font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;border-radius:4px;transition:all .25s;display:inline-flex;align-items:center;gap:8px}
+.btn-white:hover{background:var(--navy);color:#fff;transform:translateY(-2px);box-shadow:0 6px 22px rgba(0,0,0,.18)}
+.btn-ghost-w{padding:14px 28px;background:transparent;color:#fff;border:2px solid rgba(255,255,255,.5);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border-radius:4px;transition:all .25s;display:inline-flex;align-items:center;gap:8px}
+.btn-ghost-w:hover{border-color:#fff;background:rgba(255,255,255,.12)}
+
+/* ══ PAGE HERO ══ */
+.page-hero{position:relative;overflow:hidden;min-height:520px;display:flex;align-items:center}
+.page-hero-bg{position:absolute;inset:0;z-index:0}
+.page-hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center top}
+.page-hero-ov{position:absolute;inset:0;z-index:1;background:linear-gradient(108deg,rgba(8,8,30,.95) 0%,rgba(13,13,43,.88) 45%,rgba(10,10,38,.55) 75%,rgba(8,8,25,.2) 100%)}
+.page-hero-inner{position:relative;z-index:2;max-width:1380px;margin:0 auto;padding:88px 5%;width:100%}
+.ph-crumb{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:22px}
+.ph-crumb a{color:rgba(255,255,255,.35);transition:color .2s}.ph-crumb a:hover{color:var(--orange)}
+.ph-crumb span{color:var(--orange)}
+.ph-pill{display:inline-flex;align-items:center;gap:9px;background:rgba(241,151,32,.15);border:1px solid rgba(241,151,32,.38);color:var(--orange);font-size:10.5px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;padding:7px 18px;border-radius:100px;margin-bottom:22px;backdrop-filter:blur(4px)}
+.ph-dot{width:7px;height:7px;border-radius:50%;background:var(--orange);animation:blink 2s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.7)}}
+.page-hero h1{font-size:clamp(2.4rem,4.8vw,4.2rem);font-weight:900;line-height:1.05;letter-spacing:-.04em;color:#fff;margin-bottom:20px;max-width:780px}
+.page-hero h1 .ol{color:var(--orange)}
+.page-hero h1 .bl{color:var(--blue)}
+.ph-sub{font-size:1rem;font-weight:400;color:rgba(255,255,255,.65);line-height:1.9;max-width:620px;margin-bottom:38px}
+.ph-sub strong{color:rgba(255,255,255,.9);font-weight:600}
+.ph-stats{display:flex;gap:44px;flex-wrap:wrap}
+.ph-stat-num{font-size:2rem;font-weight:900;color:#fff;line-height:1;letter-spacing:-.03em}
+.ph-stat-num sup{font-size:.8rem;color:var(--orange);vertical-align:super}
+.ph-stat-label{font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-top:4px}
+
+/* ══ MEMBER TYPE NAV (Tab Switcher) ══ */
+.member-nav-strip{background:#fff;border-bottom:2px solid var(--g2);position:sticky;top:var(--nav-h);z-index:90}
+.member-nav-inner{max-width:1380px;margin:0 auto;padding:0 5%;display:flex;align-items:center;gap:0;overflow-x:auto;scrollbar-width:none}
+.member-nav-inner::-webkit-scrollbar{display:none}
+.mnt{padding:18px 22px;font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--t3);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap;transition:all .22s;display:flex;align-items:center;gap:8px}
+.mnt:hover{color:var(--navy)}
+.mnt.active{color:var(--orange);border-bottom-color:var(--orange)}
+.mnt-dot{width:7px;height:7px;border-radius:50%;background:var(--g3);flex-shrink:0;transition:background .22s}
+.mnt.active .mnt-dot{background:var(--orange)}
+
+/* ══ STATS BAR ══ */
+.stats-bar{background:var(--navy);padding:0 5%}
+.stats-inner{max-width:1380px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);border-left:1px solid rgba(255,255,255,.06)}
+.stat-item{padding:30px 0 30px 32px;border-right:1px solid rgba(255,255,255,.06);display:flex;align-items:center;gap:18px;transition:background .25s}
+.stat-item:hover{background:rgba(255,255,255,.04)}
+.stat-icon-wrap{width:52px;height:52px;border-radius:12px;background:rgba(241,151,32,.12);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.stat-item:hover .stat-icon-wrap{background:rgba(241,151,32,.22)}
+.stat-num{font-size:2.1rem;font-weight:900;color:#fff;line-height:1;margin-bottom:3px;letter-spacing:-.02em}
+.stat-num sup{font-size:.95rem;font-weight:700;color:var(--orange);vertical-align:super}
+.stat-label{font-size:10.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.38)}
+
+/* ══ WHO SHOULD JOIN (Category Cards) ══ */
+.categories-sec{background:var(--g1)}
+.cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-bottom:22px}
+.cat-grid-bottom{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.cat-card{background:#fff;border:1.5px solid var(--g3);border-radius:var(--r2);padding:32px 26px;transition:all .3s;position:relative;overflow:hidden;cursor:pointer}
+.cat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;opacity:0;transition:opacity .28s}
+.cat-card.c1::before{background:linear-gradient(90deg,#F19720,#f9c960)}
+.cat-card.c2::before{background:linear-gradient(90deg,#26B8E6,#6dd5f7)}
+.cat-card.c3::before{background:linear-gradient(90deg,#22c55e,#86efac)}
+.cat-card.c4::before{background:linear-gradient(90deg,#8b5cf6,#c4b5fd)}
+.cat-card.c5::before{background:linear-gradient(90deg,#ef4444,#fca5a5)}
+.cat-card.c6::before{background:linear-gradient(90deg,#f97316,#fdba74)}
+.cat-card:hover{box-shadow:var(--s2);border-color:transparent;transform:translateY(-5px)}
+.cat-card:hover::before{opacity:1}
+.cat-num{font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.cat-num::before{content:'';width:16px;height:2px;background:currentColor;border-radius:2px}
+.c1 .cat-num{color:var(--orange)}
+.c2 .cat-num{color:var(--blue2)}
+.c3 .cat-num{color:#16a34a}
+.c4 .cat-num{color:#7c3aed}
+.c5 .cat-num{color:#dc2626}
+.c6 .cat-num{color:#ea580c}
+.cat-icon-wrap{width:60px;height:60px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:18px;transition:all .28s}
+.c1 .cat-icon-wrap{background:var(--orange3)}
+.c2 .cat-icon-wrap{background:var(--blue3)}
+.c3 .cat-icon-wrap{background:#dcfce7}
+.c4 .cat-icon-wrap{background:#f3e8ff}
+.c5 .cat-icon-wrap{background:#fee2e2}
+.c6 .cat-icon-wrap{background:#fff7ed}
+.cat-card:hover .cat-icon-wrap{transform:scale(1.06) rotate(-4deg)}
+.cat-title{font-size:15px;font-weight:800;color:var(--navy);margin-bottom:10px;line-height:1.25;letter-spacing:-.01em}
+.cat-text{font-size:12.5px;color:var(--t3);line-height:1.78;margin-bottom:18px}
+.cat-link{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;gap:6px;transition:gap .22s}
+.c1 .cat-link{color:var(--orange)}
+.c2 .cat-link{color:var(--blue2)}
+.c3 .cat-link{color:#16a34a}
+.c4 .cat-link{color:#7c3aed}
+.c5 .cat-link{color:#dc2626}
+.c6 .cat-link{color:#ea580c}
+.cat-card:hover .cat-link{gap:11px}
+
+/* ══ PLATFORM BENEFITS (DARK) ══ */
+.platform-sec{background:linear-gradient(148deg,var(--navy3) 0%,var(--navy) 58%,#182270 100%);position:relative;overflow:hidden}
+.platform-sec::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.038) 1px,transparent 1px);background-size:38px 38px;pointer-events:none}
+.plat-inner{position:relative;z-index:2;max-width:1380px;margin:0 auto;padding:90px 5%}
+.plat-inner .eyebrow{color:var(--blue)}
+.plat-inner .eyebrow::before{background:var(--blue)}
+.plat-inner .sec-h{color:#fff}
+.plat-inner .sec-p{color:rgba(255,255,255,.55);max-width:660px}
+.plat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:52px}
+.plat-card{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:28px 22px;backdrop-filter:blur(8px);transition:all .28s;position:relative;overflow:hidden}
+.plat-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--orange),transparent);opacity:0;transition:opacity .28s}
+.plat-card:hover{background:rgba(241,151,32,.09);border-color:rgba(241,151,32,.25);transform:translateY(-4px)}
+.plat-card:hover::after{opacity:1}
+.plat-card-icon{width:50px;height:50px;border-radius:12px;background:rgba(241,151,32,.14);display:flex;align-items:center;justify-content:center;margin-bottom:16px;transition:all .28s}
+.plat-card:hover .plat-card-icon{background:rgba(241,151,32,.26)}
+.plat-card-title{font-size:13px;font-weight:800;color:#fff;margin-bottom:8px;line-height:1.3}
+.plat-card-text{font-size:11.5px;color:rgba(255,255,255,.44);line-height:1.72}
+
+/* ══ MARKET ACCESS SECTION ══ */
+.market-sec{background:#fff}
+.market-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.market-visual{border-radius:16px;overflow:hidden;background:linear-gradient(140deg,var(--navy3),var(--navy));padding:44px 40px;box-shadow:var(--s3)}
+.market-regions{display:flex;flex-direction:column;gap:0}
+.mkt-region{display:flex;align-items:center;gap:18px;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.07);transition:all .25s}
+.mkt-region:last-child{border-bottom:none}
+.mkt-region:hover{padding-left:8px}
+.mkt-flag{font-size:22px;flex-shrink:0;width:38px}
+.mkt-name{font-size:13px;font-weight:800;color:#fff;margin-bottom:2px}
+.mkt-desc{font-size:11px;color:rgba(255,255,255,.42)}
+.mkt-bar-wrap{margin-left:auto;width:80px}
+.mkt-bar-bg{height:4px;background:rgba(255,255,255,.1);border-radius:4px}
+.mkt-bar-fill{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--orange),#f9c960)}
+.market-right .sec-p{margin-bottom:30px}
+.market-bullets{display:flex;flex-direction:column;gap:13px;margin-bottom:36px}
+.mb-item{display:flex;align-items:flex-start;gap:13px;font-size:12.5px;font-weight:500;color:var(--t2);line-height:1.6}
+.mb-dot{width:22px;height:22px;border-radius:50%;background:var(--orange);flex-shrink:0;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.mb-dot.bl{background:var(--blue2)}
+
+/* ══ CATEGORY-SPECIFIC BENEFITS GRID ══ */
+.member-benefits-sec{background:var(--g1)}
+.mbg-header{text-align:center;margin-bottom:54px}
+.mbg-header .sec-p{margin:0 auto;text-align:center}
+.benefits-tabs{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:44px}
+.btab{padding:10px 22px;border-radius:100px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border:1.5px solid var(--g3);color:var(--t3);cursor:pointer;transition:all .22s;background:#fff}
+.btab:hover{border-color:var(--orange);color:var(--orange)}
+.btab.active{background:var(--orange);border-color:var(--orange);color:#fff}
+.benefit-panel{display:none}
+.benefit-panel.active{display:block}
+.benefit-panel-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.bp-left{}
+.bp-right{}
+.bp-intro{font-size:.98rem;font-weight:600;color:var(--navy);line-height:1.7;margin-bottom:22px;border-left:4px solid var(--orange);padding-left:18px}
+.bp-text{font-size:12.5px;color:var(--t3);line-height:1.9;margin-bottom:28px}
+.bp-perks{display:flex;flex-direction:column;gap:12px}
+.bp-perk{display:flex;align-items:flex-start;gap:13px;background:#fff;border:1.5px solid var(--g3);border-radius:var(--r);padding:16px 18px;transition:all .25s}
+.bp-perk:hover{border-color:var(--orange3);box-shadow:var(--s1);transform:translateX(4px)}
+.bp-perk-icon{width:36px;height:36px;border-radius:9px;background:var(--orange3);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .22s}
+.bp-perk:hover .bp-perk-icon{background:var(--orange)}
+.bp-perk:hover .bp-perk-icon svg path,.bp-perk:hover .bp-perk-icon svg circle,.bp-perk:hover .bp-perk-icon svg rect{stroke:#fff!important}
+.bp-perk-title{font-size:12.5px;font-weight:700;color:var(--navy);margin-bottom:3px}
+.bp-perk-text{font-size:11.5px;color:var(--t3);line-height:1.6}
+.bp-cta-card{background:linear-gradient(135deg,var(--navy3),var(--navy));border-radius:16px;padding:38px 32px;box-shadow:var(--s3)}
+.bpcc-eyebrow{font-size:9.5px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--orange);margin-bottom:14px}
+.bpcc-title{font-size:1.25rem;font-weight:900;color:#fff;margin-bottom:12px;line-height:1.3;letter-spacing:-.02em}
+.bpcc-text{font-size:12px;color:rgba(255,255,255,.48);line-height:1.78;margin-bottom:22px}
+.bpcc-checklist{display:flex;flex-direction:column;gap:10px;margin-bottom:28px}
+.bpcc-check{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:500;color:rgba(255,255,255,.72)}
+.bpcc-chk{width:20px;height:20px;border-radius:50%;background:rgba(241,151,32,.2);flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.bpcc-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:15px;background:var(--orange);color:#fff;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;border-radius:6px;transition:all .25s;border:none;cursor:pointer}
+.bpcc-btn:hover{background:var(--orange2);transform:translateY(-2px);box-shadow:0 8px 26px rgba(241,151,32,.38)}
+.bpcc-btn svg{transition:transform .22s}
+.bpcc-btn:hover svg{transform:translateX(5px)}
+
+/* ══ NETWORK & PARTNERSHIPS ══ */
+.network-sec{background:#fff}
+.net-inner{max-width:1380px;margin:0 auto}
+.net-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.net-card{border:1.5px solid var(--g3);border-radius:var(--r2);padding:30px 24px;transition:all .3s;position:relative;overflow:hidden;background:#fff}
+.net-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--orange),#f9c960);opacity:0;transition:opacity .28s}
+.net-card.bt::before{background:linear-gradient(90deg,var(--blue2),var(--blue))}
+.net-card:hover{box-shadow:var(--s2);border-color:transparent;transform:translateY(-5px)}
+.net-card:hover::before{opacity:1}
+.net-icon-wrap{width:56px;height:56px;border-radius:13px;background:var(--orange3);display:flex;align-items:center;justify-content:center;margin-bottom:16px;transition:all .28s}
+.net-card.bt .net-icon-wrap{background:var(--blue3)}
+.net-card:hover .net-icon-wrap{transform:scale(1.06) rotate(-4deg)}
+.net-title{font-size:14px;font-weight:800;color:var(--navy);margin-bottom:8px;letter-spacing:-.01em;line-height:1.28}
+.net-text{font-size:12px;color:var(--t3);line-height:1.78}
+.net-link{margin-top:14px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--orange);display:flex;align-items:center;gap:5px;transition:gap .2s}
+.net-card.bt .net-link{color:var(--blue2)}
+.net-card:hover .net-link{gap:10px}
+
+/* ══ EXPOSURE & IMPACT STRIP ══ */
+.impact-strip{background:var(--navy);padding:0 5%}
+.impact-inner{max-width:1380px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);border-left:1px solid rgba(255,255,255,.06)}
+.impact-item{padding:32px 0 32px 28px;border-right:1px solid rgba(255,255,255,.06);transition:background .25s}
+.impact-item:hover{background:rgba(255,255,255,.04)}
+.impact-num{font-size:1.9rem;font-weight:900;color:var(--orange);line-height:1;margin-bottom:5px;letter-spacing:-.025em}
+.impact-num sup{font-size:.75rem;vertical-align:super}
+.impact-label{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.38);line-height:1.5}
+
+/* ══ FUNDS & INVESTORS ══ */
+.funds-sec{background:var(--g1)}
+.funds-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.funds-visual{border-radius:16px;background:linear-gradient(140deg,var(--navy3),var(--navy));padding:44px 40px;box-shadow:var(--s3)}
+.funds-list-item{display:flex;align-items:center;gap:18px;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.07);transition:padding .22s}
+.funds-list-item:last-child{border-bottom:none}
+.funds-list-item:hover{padding-left:8px}
+.fli-badge{width:42px;height:42px;border-radius:10px;background:rgba(241,151,32,.14);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.fli-title{font-size:13px;font-weight:800;color:#fff;margin-bottom:2px}
+.fli-desc{font-size:11px;color:rgba(255,255,255,.42)}
+.fli-tag{margin-left:auto;font-size:9px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:3px 10px;border-radius:100px;background:rgba(241,151,32,.18);color:var(--orange);flex-shrink:0}
+.funds-right .sec-p{margin-bottom:30px}
+.funds-bullets{display:flex;flex-direction:column;gap:12px;margin-bottom:36px}
+.fb-item{display:flex;align-items:flex-start;gap:13px;font-size:12.5px;font-weight:500;color:var(--t2);line-height:1.6}
+.fb-check{width:22px;height:22px;border-radius:50%;background:var(--orange);flex-shrink:0;display:flex;align-items:center;justify-content:center;margin-top:1px}
+
+/* ══ ASSOCIATIONS & CLUSTERS ══ */
+.assoc-sec{background:#fff}
+.assoc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.assoc-card{border-radius:var(--r2);overflow:hidden;border:1.5px solid var(--g3);background:#fff;transition:all .3s}
+.assoc-card:hover{box-shadow:var(--s2);border-color:transparent;transform:translateY(-4px)}
+.ac-top{padding:30px 26px 24px;border-bottom:1px solid var(--g2)}
+.ac-icon-row{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.ac-icon{width:52px;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;transition:all .28s}
+.assoc-card:hover .ac-icon{transform:scale(1.06) rotate(-4deg)}
+.act1 .ac-icon{background:var(--orange3)}
+.act2 .ac-icon{background:var(--blue3)}
+.act3 .ac-icon{background:#dcfce7}
+.ac-label{font-size:9px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;padding:4px 12px;border-radius:100px}
+.act1 .ac-label{background:var(--orange3);color:var(--orange2)}
+.act2 .ac-label{background:var(--blue3);color:var(--blue2)}
+.act3 .ac-label{background:#dcfce7;color:#15803d}
+.ac-title{font-size:15px;font-weight:800;color:var(--navy);margin-bottom:8px;letter-spacing:-.01em}
+.ac-text{font-size:12px;color:var(--t3);line-height:1.78}
+.ac-bottom{padding:20px 26px}
+.ac-features{display:flex;flex-direction:column;gap:9px}
+.ac-feat{display:flex;align-items:center;gap:9px;font-size:11.5px;font-weight:500;color:var(--t2)}
+.ac-feat-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.act1 .ac-feat-dot{background:var(--orange)}
+.act2 .ac-feat-dot{background:var(--blue2)}
+.act3 .ac-feat-dot{background:#22c55e}
+
+/* ══ TESTIMONIAL / SOCIAL PROOF ══ */
+.proof-sec{background:linear-gradient(148deg,var(--navy3) 0%,var(--navy) 60%,#182270 100%);position:relative;overflow:hidden}
+.proof-sec::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.038) 1px,transparent 1px);background-size:38px 38px;pointer-events:none}
+.proof-inner{position:relative;z-index:2;max-width:1380px;margin:0 auto;padding:90px 5%}
+.proof-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px;margin-top:52px}
+.proof-card{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:30px 26px;backdrop-filter:blur(8px);transition:all .28s}
+.proof-card:hover{background:rgba(255,255,255,.085);border-color:rgba(255,255,255,.18);transform:translateY(-4px)}
+.proof-quote{font-size:28px;color:var(--orange);line-height:1;margin-bottom:16px;font-family:Georgia,serif}
+.proof-text{font-size:13px;color:rgba(255,255,255,.72);line-height:1.82;font-style:italic;margin-bottom:22px}
+.proof-author{display:flex;align-items:center;gap:12px}
+.proof-avatar{width:42px;height:42px;border-radius:50%;background:rgba(241,151,32,.22);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:var(--orange);flex-shrink:0}
+.proof-name{font-size:13px;font-weight:700;color:#fff}
+.proof-role{font-size:11px;color:rgba(255,255,255,.4);font-weight:500}
+
+/* ══ FINAL CTA ══ */
+.final-cta{background:linear-gradient(112deg,var(--orange) 0%,#dd8010 100%);padding:88px 5%;text-align:center;position:relative;overflow:hidden}
+.final-cta::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.07) 1px,transparent 1px);background-size:28px 28px;pointer-events:none}
+.fca-inner{position:relative;z-index:2;max-width:760px;margin:0 auto}
+.fca-h{font-size:clamp(2rem,3.8vw,3rem);font-weight:900;color:#fff;letter-spacing:-.03em;margin-bottom:16px;line-height:1.1}
+.fca-p{font-size:1rem;color:rgba(255,255,255,.84);margin-bottom:36px;line-height:1.82}
+.fca-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:40px}
+.fca-trust{display:flex;align-items:center;justify-content:center;gap:30px;flex-wrap:wrap}
+.fca-trust-item{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+
+/* ══ FOOTER ══ */
+footer{background:var(--navy3)}
+.foot-main{max-width:1380px;margin:0 auto;padding:64px 5% 48px;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:48px}
+.fb-logo img{height:48px;background:#fff;border-radius:6px;padding:6px 14px;margin-bottom:20px}
+.fb p{font-size:12.5px;color:rgba(255,255,255,.35);line-height:1.88;max-width:290px}
+.fb-social{display:flex;gap:9px;margin-top:22px}
+.fb-social a{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;transition:all .22s;border:1px solid rgba(255,255,255,.06)}
+.fb-social a:hover{background:var(--orange);border-color:var(--orange)}
+.fc-title{font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.72);margin-bottom:18px}
+.fc-links{display:flex;flex-direction:column;gap:10px}
+.fc-links a{font-size:12.5px;color:rgba(255,255,255,.35);transition:color .2s;display:flex;align-items:center;gap:7px}
+.fc-links a:hover{color:var(--orange)}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.06);padding:22px 5%;max-width:1380px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;font-size:11.5px;color:rgba(255,255,255,.22);flex-wrap:wrap;gap:12px}
+.fbl{display:flex;gap:24px}
+.fbl a{color:rgba(255,255,255,.22);transition:color .2s;font-size:11.5px}
+.fbl a:hover{color:var(--orange)}
+
+/* ══ RESPONSIVE ══ */
+@media(max-width:1200px){
+  .market-grid,.funds-grid{grid-template-columns:1fr;gap:48px}
+  .plat-grid{grid-template-columns:repeat(2,1fr)}
+  .stats-inner{grid-template-columns:repeat(2,1fr)}
+  .impact-inner{grid-template-columns:repeat(3,1fr)}
+  .foot-main{grid-template-columns:1fr 1fr}
+  .benefit-panel-grid{grid-template-columns:1fr;gap:40px}
+}
+@media(max-width:960px){
+  .hamburger{display:flex}
+  .nav-menu,.nav-cta{display:none}
+  .cat-grid,.cat-grid-bottom,.net-grid{grid-template-columns:repeat(2,1fr)}
+  .proof-grid,.assoc-grid{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .cat-grid,.cat-grid-bottom,.net-grid,.proof-grid,.assoc-grid{grid-template-columns:1fr}
+  .plat-grid{grid-template-columns:1fr}
+  .impact-inner{grid-template-columns:repeat(2,1fr)}
+  .foot-main{grid-template-columns:1fr}
+  .stats-inner{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ TOPBAR ══ -->
+<div class="topbar">
+  <div class="tb-l">
+    <a href="mailto:info@synergynexus.com">
+      <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><rect x="1" y="2.5" width="11" height="8" rx="1.5" stroke="rgba(255,255,255,.5)" stroke-width="1.2"/><path d="M1 4l5.5 3.5L12 4" stroke="rgba(255,255,255,.5)" stroke-width="1.2" stroke-linecap="round"/></svg>
+      info@synergynexus.com
+    </a>
+    <a href="#">
+      <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><circle cx="6.5" cy="6.5" r="5" stroke="rgba(255,255,255,.5)" stroke-width="1.2"/><path d="M6.5 3.5v3l2 1.5" stroke="rgba(255,255,255,.5)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Mon–Fri 09:00–18:00 GMT
+    </a>
+  </div>
+  <div class="tb-soc">
+    <a href="#" title="LinkedIn"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><rect x="1" y="1" width="11" height="11" rx="2" stroke="rgba(255,255,255,.5)" stroke-width="1.2"/><path d="M4 6v4M4 4v.4M6 10V7.5C6 6.5 6.5 6 7.5 6s1.5.5 1.5 1.5V10" stroke="rgba(255,255,255,.5)" stroke-width="1.2" stroke-linecap="round"/></svg></a>
+    <a href="#" title="X"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 2l9 9M11 2L2 11" stroke="rgba(255,255,255,.5)" stroke-width="1.4" stroke-linecap="round"/></svg></a>
+    <a href="#" title="Instagram"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><rect x="2" y="2" width="9" height="9" rx="2.5" stroke="rgba(255,255,255,.5)" stroke-width="1.2"/><circle cx="6.5" cy="6.5" r="2.2" stroke="rgba(255,255,255,.5)" stroke-width="1.2"/><circle cx="9.5" cy="3.5" r=".7" fill="rgba(255,255,255,.5)"/></svg></a>
+  </div>
+</div>
+
+<!-- ══ NAVBAR ══ -->
+<nav class="navbar" id="navbar">
+  <div class="nav-wrap">
+    <a href="index.html" class="nav-logo">
+      <img src="https://www.synergynexus.com/assets/logo.png" alt="SYNERGY NEXUS" onerror="this.onerror=null;this.style.display='none';this.parentNode.innerHTML='<span style=\'font-size:18px;font-weight:900;color:#1a1a4e;letter-spacing:-.03em\'>SYNERGY <span style=\'color:#F19720\'>NEXUS</span></span>'">
+    </a>
+    <ul class="nav-menu">
+      <li class="ni"><span class="nl">About <span class="arr"></span></span>
+        <ul class="dd1"><li class="di"><a class="dl" href="#">About Us</a></li><li class="di"><a class="dl" href="#">The Team</a></li></ul>
+      </li>
+      <li class="ni"><span class="nl">Events <span class="arr"></span></span>
+        <ul class="dd1">
+          <li class="di"><span class="dl">Upcoming Events <span class="rarr"></span></span>
+            <ul class="dd2">
+              <li class="di"><span class="dl">🇪🇺 Europe <span class="rarr"></span></span><ul class="dd3"><li class="di"><a class="dl" href="#">Agenda</a></li><li class="di"><a class="dl" href="#">Register</a></li></ul></li>
+              <li class="di"><span class="dl">🇮🇳 India <span class="rarr"></span></span><ul class="dd3"><li class="di"><a class="dl" href="#">Agenda</a></li><li class="di"><a class="dl" href="#">Register</a></li></ul></li>
+              <li class="di"><span class="dl">🇦🇪 UAE <span class="rarr"></span></span><ul class="dd3"><li class="di"><a class="dl" href="#">Agenda</a></li><li class="di"><a class="dl" href="#">Register</a></li></ul></li>
+            </ul>
+          </li>
+          <li class="di"><span class="dl">Past Events <span class="rarr"></span></span><ul class="dd2"><li class="di"><a class="dl" href="#">🇪🇸 Spain</a></li></ul></li>
+        </ul>
+      </li>
+      <li class="ni"><span class="nl active">Register <span class="arr"></span></span>
+        <ul class="dd1">
+          <li class="di"><a class="dl" href="#community-members">Community Members</a></li>
+          <li class="di"><a class="dl" href="#exhibitors">Exhibitors</a></li>
+          <li class="di"><a class="dl" href="#attendees">Attendees</a></li>
+          <li class="di"><a class="dl" href="#delegation">Delegation</a></li>
+          <li class="di"><a class="dl" href="#institutional-partner">Institutional Partner</a></li>
+          <li class="di"><a class="dl" href="#associate-partner">Associate Partner</a></li>
+          <li class="di"><a class="dl" href="#funds-investor">Funds / Investor</a></li>
+        </ul>
+      </li>
+      <li class="ni"><a class="nl" href="#">Community</a></li>
+      <li class="ni"><a class="nl" href="#">Case Studies</a></li>
+      <li class="ni"><a class="nl" href="#">Opportunities</a></li>
+      <li class="ni"><a class="nl" href="#">Contact Us</a></li>
+    </ul>
+    <a href="#apply" class="nav-cta">Apply Now <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7h9M7 2.5l4.5 4.5L7 11.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobile-menu">
+  <div class="mm-item"><div class="mm-link" onclick="toggleMM(this)">About <span class="mm-arr"></span></div><div class="mm-sub"><a class="mm-sub-link" href="#">About Us</a><a class="mm-sub-link" href="#">The Team</a></div></div>
+  <div class="mm-item"><div class="mm-link" onclick="toggleMM(this)">Events <span class="mm-arr"></span></div><div class="mm-sub"><a class="mm-sub-link" href="#">Upcoming: Europe</a><a class="mm-sub-link" href="#">Upcoming: India</a><a class="mm-sub-link" href="#">Upcoming: UAE</a><a class="mm-sub-link" href="#">Past: Spain</a></div></div>
+  <div class="mm-item"><div class="mm-link" onclick="toggleMM(this)">Register <span class="mm-arr"></span></div><div class="mm-sub"><a class="mm-sub-link" href="#community-members">Community Members</a><a class="mm-sub-link" href="#exhibitors">Exhibitors</a><a class="mm-sub-link" href="#attendees">Attendees</a><a class="mm-sub-link" href="#delegation">Delegation</a><a class="mm-sub-link" href="#institutional-partner">Institutional Partner</a><a class="mm-sub-link" href="#associate-partner">Associate Partner</a><a class="mm-sub-link" href="#funds-investor">Funds / Investor</a></div></div>
+  <div class="mm-item"><a class="mm-link" href="#">Community</a></div>
+  <div class="mm-item"><a class="mm-link" href="#">Case Studies</a></div>
+  <div class="mm-item"><a class="mm-link" href="#">Opportunities</a></div>
+  <div class="mm-item"><a class="mm-link" href="#">Contact Us</a></div>
+  <a href="#apply" class="mm-cta">Apply Now &rarr;</a>
+</div>
+
+<!-- ══ PAGE HERO ══ -->
+<section class="page-hero">
+  <div class="page-hero-bg">
+    <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?w=1600&q=80&auto=format&fit=crop" alt="Join SYNERGY NEXUS Global Platform">
+  </div>
+  <div class="page-hero-ov"></div>
+  <div class="page-hero-inner">
+    <div class="ph-crumb">
+      <a href="index.html">Home</a>
+      <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M3.5 2l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Register</span>
+    </div>
+    <div class="ph-pill"><span class="ph-dot"></span>Membership Now Open — Limited Seats</div>
+    <h1>Join the World's Most<br><span class="ol">Consequential</span> Business<br>Platform for <span class="bl">Global Growth</span></h1>
+    <p class="ph-sub">SYNERGY NEXUS brings together <strong>founders, executives, exhibitors, institutions, government delegations, and investors</strong> under one high-trust global ecosystem — where every connection is purposeful, every opportunity is structured, and every engagement drives real outcomes.</p>
+    <div class="ph-stats">
+      <div><div class="ph-stat-num">6</div><div class="ph-stat-label">Member Categories</div></div>
+      <div><div class="ph-stat-num">12<sup>+</sup></div><div class="ph-stat-label">Countries</div></div>
+      <div><div class="ph-stat-num">50<sup>+</sup></div><div class="ph-stat-label">Global Partners</div></div>
+      <div><div class="ph-stat-num">2K<sup>+</sup></div><div class="ph-stat-label">Alumni Members</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ MEMBER TYPE NAVIGATION ══ -->
+<div class="member-nav-strip" id="member-nav">
+  <div class="member-nav-inner">
+    <div class="mnt active" data-target="tab-community" onclick="switchTab(this)"><span class="mnt-dot"></span>Community Members</div>
+    <div class="mnt" data-target="tab-exhibitors" onclick="switchTab(this)"><span class="mnt-dot"></span>Exhibitors</div>
+    <div class="mnt" data-target="tab-attendees" onclick="switchTab(this)"><span class="mnt-dot"></span>Attendees</div>
+    <div class="mnt" data-target="tab-delegation" onclick="switchTab(this)"><span class="mnt-dot"></span>Delegation</div>
+    <div class="mnt" data-target="tab-institutional" onclick="switchTab(this)"><span class="mnt-dot"></span>Institutional Partner</div>
+    <div class="mnt" data-target="tab-funds" onclick="switchTab(this)"><span class="mnt-dot"></span>Funds / Investor</div>
+  </div>
+</div>
+
+<!-- ══ STATS BAR ══ -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-item rv">
+      <div class="stat-icon-wrap"><svg width="26" height="26" viewBox="0 0 26 26" fill="none"><circle cx="13" cy="13" r="10" stroke="#F19720" stroke-width="1.6"/><ellipse cx="13" cy="13" rx="5.5" ry="10" stroke="#F19720" stroke-width="1.4"/><path d="M3 13h20" stroke="#F19720" stroke-width="1.3" stroke-linecap="round"/></svg></div>
+      <div><div class="stat-num">12<sup>+</sup></div><div class="stat-label">Countries Active</div></div>
+    </div>
+    <div class="stat-item rv d1">
+      <div class="stat-icon-wrap"><svg width="26" height="26" viewBox="0 0 26 26" fill="none"><circle cx="10" cy="9" r="4" stroke="#F19720" stroke-width="1.6"/><circle cx="18" cy="8" r="3" stroke="#F19720" stroke-width="1.4"/><path d="M2 21c0-4 3.6-7 8-7s8 3 8 7" stroke="#F19720" stroke-width="1.6" stroke-linecap="round"/><path d="M18 11c2.5.5 5 2.5 5 6" stroke="#F19720" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+      <div><div class="stat-num">2K<sup>+</sup></div><div class="stat-label">Alumni Members</div></div>
+    </div>
+    <div class="stat-item rv d2">
+      <div class="stat-icon-wrap"><svg width="26" height="26" viewBox="0 0 26 26" fill="none"><rect x="3" y="6" width="20" height="15" rx="2.5" stroke="#F19720" stroke-width="1.6"/><path d="M3 10h20" stroke="#F19720" stroke-width="1.4" stroke-linecap="round"/><path d="M8 14h3M8 17h6" stroke="#F19720" stroke-width="1.3" stroke-linecap="round"/></svg></div>
+      <div><div class="stat-num">50<sup>+</sup></div><div class="stat-label">Global Partners</div></div>
+    </div>
+    <div class="stat-item rv d3">
+      <div class="stat-icon-wrap"><svg width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M4 20l5-5 4 4 5-6 5 5" stroke="#F19720" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div><div class="stat-num">3</div><div class="stat-label">Live Global Summits</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ WHO SHOULD JOIN ══ -->
+<section class="sec categories-sec" id="who-joins">
+  <div class="sec-inner">
+    <div class="rv" style="text-align:center;max-width:700px;margin:0 auto 52px">
+      <p class="eyebrow" style="justify-content:center">Choose Your Path</p>
+      <h2 class="sec-h" style="text-align:center">Six Ways to Join the <span class="ac">SYNERGY NEXUS</span> Ecosystem</h2>
+      <p class="sec-p" style="margin:0 auto;text-align:center">Whether you are a <strong>business leader seeking global markets</strong>, an institution shaping policy, an investor identifying opportunities, or an exhibitor building brand presence — there is a membership path designed precisely for you.</p>
+    </div>
+    <div class="cat-grid">
+      <div class="cat-card c1 rv d1" id="community-members">
+        <div class="cat-num">01 — Community</div>
+        <div class="cat-icon-wrap">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><circle cx="10" cy="9" r="4" stroke="#F19720" stroke-width="1.6"/><circle cx="19" cy="9" r="3.2" stroke="#F19720" stroke-width="1.4"/><path d="M2 22c0-4 3.5-7 8-7s8 3 8 7" stroke="#F19720" stroke-width="1.6" stroke-linecap="round"/><path d="M19 13c2.8.6 5 2.8 5 6" stroke="#F19720" stroke-width="1.4" stroke-linecap="round"/></svg>
+        </div>
+        <div class="cat-title">Community Members</div>
+        <div class="cat-text">Founders, CXOs, and business leaders seeking long-term global access — to markets, partnerships, investors, and a continuous pipeline of curated opportunities across 12+ countries.</div>
+        <a href="#tab-community" class="cat-link" onclick="activateTab('tab-community')">Explore Benefits <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6h7M6 2.5l3.5 3.5L6 9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <div class="cat-card c2 rv d2" id="exhibitors">
+        <div class="cat-num">02 — Exhibitors</div>
+        <div class="cat-icon-wrap">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><rect x="3" y="8" width="22" height="15" rx="2.5" stroke="#1a9dc4" stroke-width="1.6"/><path d="M3 12h22" stroke="#1a9dc4" stroke-width="1.4" stroke-linecap="round"/><rect x="10" y="5" width="8" height="4" rx="1.5" stroke="#1a9dc4" stroke-width="1.4"/><path d="M9 18h4M9 21h6" stroke="#1a9dc4" stroke-width="1.3" stroke-linecap="round"/></svg>
+        </div>
+        <div class="cat-title">Exhibitors</div>
+        <div class="cat-text">Companies seeking a branded presence at global summits — to showcase products, attract distributors, onboard clients, and build strategic business relationships with qualified international decision-makers.</div>
+        <a href="#tab-exhibitors" class="cat-link" onclick="activateTab('tab-exhibitors')">Explore Benefits <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6h7M6 2.5l3.5 3.5L6 9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <div class="cat-card c3 rv d3" id="attendees">
+        <div class="cat-num">03 — Attendees</div>
+        <div class="cat-icon-wrap">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><rect x="4" y="4" width="20" height="20" rx="3" stroke="#16a34a" stroke-width="1.6"/><path d="M4 11h20" stroke="#16a34a" stroke-width="1.4" stroke-linecap="round"/><path d="M9 4v4M19 4v4" stroke="#16a34a" stroke-width="1.4" stroke-linecap="round"/><path d="M8 17l3 3 6-6" stroke="#16a34a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="cat-title">Attendees</div>
+        <div class="cat-text">Professionals, entrepreneurs, and executives attending summits to network with global peers, explore new market opportunities, engage with exhibitors, and participate in high-value knowledge sessions.</div>
+        <a href="#tab-attendees" class="cat-link" onclick="activateTab('tab-attendees')">Explore Benefits <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6h7M6 2.5l3.5 3.5L6 9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </div>
+    <div class="cat-grid-bottom" style="margin-top:22px">
+      <div class="cat-card c4 rv d1" id="delegation">
+        <div class="cat-num">04 — Delegation</div>
+        <div class="cat-icon-wrap">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M14 4l10 8H4l10-8z" stroke="#7c3aed" stroke-width="1.5" stroke-linejoin="round"/><rect x="6" y="12" width="4" height="12" stroke="#7c3aed" stroke-width="1.4"/><rect x="12" y="12" width="4" height="12" stroke="#7c3aed" stroke-width="1.4"/><rect x="18" y="12" width="4" height="12" stroke="#7c3aed" stroke-width="1.4"/><path d="M4 24h20" stroke="#7c3aed" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <div class="cat-title">Delegation</div>
+        <div class="cat-text">Government trade delegations and official bodies representing nations or regions — seeking bilateral business linkages, trade facilitation, investment attraction, and cross-border collaboration at scale.</div>
+        <a href="#tab-delegation" class="cat-link" onclick="activateTab('tab-delegation')">Explore Benefits <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6h7M6 2.5l3.5 3.5L6 9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <div class="cat-card c5 rv d2" id="institutional-partner">
+        <div class="cat-num">05 — Institutional</div>
+        <div class="cat-icon-wrap">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="9.5" stroke="#dc2626" stroke-width="1.6"/><ellipse cx="14" cy="14" rx="5" ry="9.5" stroke="#dc2626" stroke-width="1.3"/><path d="M4.5 14h19" stroke="#dc2626" stroke-width="1.3" stroke-linecap="round"/><path d="M14 4.5c-2.5 3-3 6-3 9.5s.5 6.5 3 9.5M14 4.5c2.5 3 3 6 3 9.5s-.5 6.5-3 9.5" stroke="#dc2626" stroke-width="1.2"/></svg>
+        </div>
+        <div class="cat-title">Institutional Partner</div>
+        <div class="cat-text">Chambers of commerce, trade bodies, industry associations, innovation hubs, and clusters seeking a global co-promotion platform to expand member reach and create meaningful international linkages.</div>
+        <a href="#tab-institutional" class="cat-link" onclick="activateTab('tab-institutional')">Explore Benefits <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6h7M6 2.5l3.5 3.5L6 9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <div class="cat-card c6 rv d3" id="funds-investor">
+        <div class="cat-num">06 — Funds / Investor</div>
+        <div class="cat-icon-wrap">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M4 20l5-5 4 4 6-7 4 4" stroke="#ea580c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 10h6v6" stroke="#ea580c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="cat-title">Funds / Investor</div>
+        <div class="cat-text">Investment funds, VCs, family offices, angel networks, and strategic investors seeking deal flow, emerging market opportunities, investable businesses, and co-investment partnerships across global regions.</div>
+        <a href="#tab-funds" class="cat-link" onclick="activateTab('tab-funds')">Explore Benefits <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6h7M6 2.5l3.5 3.5L6 9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CATEGORY-SPECIFIC BENEFITS (TABBED) ══ -->
+<section class="sec member-benefits-sec" id="member-benefits">
+  <div class="sec-inner">
+    <div class="mbg-header rv">
+      <p class="eyebrow" style="justify-content:center">Deep Dive into Your Category</p>
+      <h2 class="sec-h" style="text-align:center">What You Gain as a <span class="ac">SYNERGY NEXUS</span> Member</h2>
+      <p class="sec-p" style="color:var(--t3)">Select your membership category below to explore the tailored benefits, opportunities, and strategic advantages designed specifically for your profile.</p>
+    </div>
+
+    <!-- TAB BUTTONS -->
+    <div class="benefits-tabs rv d1">
+      <div class="btab active" data-panel="tab-community" onclick="switchBenefitTab(this)">Community Members</div>
+      <div class="btab" data-panel="tab-exhibitors" onclick="switchBenefitTab(this)">Exhibitors</div>
+      <div class="btab" data-panel="tab-attendees" onclick="switchBenefitTab(this)">Attendees</div>
+      <div class="btab" data-panel="tab-delegation" onclick="switchBenefitTab(this)">Delegation</div>
+      <div class="btab" data-panel="tab-institutional" onclick="switchBenefitTab(this)">Institutional Partner</div>
+      <div class="btab" data-panel="tab-funds" onclick="switchBenefitTab(this)">Funds / Investor</div>
+    </div>
+
+    <!-- PANEL: COMMUNITY MEMBERS -->
+    <div class="benefit-panel active" id="tab-community">
+      <div class="benefit-panel-grid">
+        <div class="bp-left">
+          <div class="bp-intro">Community Members are the core of SYNERGY NEXUS — business founders, CXOs, and leaders who want long-term, structured access to global markets, partnerships, and a continuous opportunity pipeline.</div>
+          <div class="bp-text">As a Community Member, you gain a sustained presence within a high-trust international ecosystem. You are not attending a single event — you are becoming part of a global network that works for you continuously, connecting you to the people, markets, and opportunities that move your business forward.</div>
+          <div class="bp-perks">
+            <div class="bp-perk"><div class="bp-perk-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="6.5" stroke="#F19720" stroke-width="1.4"/><ellipse cx="9" cy="9" rx="3.5" ry="6.5" stroke="#F19720" stroke-width="1.2"/><path d="M2.5 9h13" stroke="#F19720" stroke-width="1.2" stroke-linecap="round"/></svg></div><div><div class="bp-perk-title">Global Market Entry Access</div><div class="bp-perk-text">Gain structured pathways into 12+ new international markets without the traditional barriers of cost, time, or local relationships.</div></div></div>
+            <div class="bp-perk"><div class="bp-perk-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="7" cy="6" r="3" stroke="#F19720" stroke-width="1.4"/><path d="M1 16c0-3 2.7-5.5 6-5.5" stroke="#F19720" stroke-width="1.4" stroke-linecap="round"/><path d="M12 10l4 4M16 10h-4v4" stroke="#F19720" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="bp-perk-title">Curated Partner Introductions</div><div class="bp-perk-text">Get matched and introduced to SYNERGY NEXUS's existing partner network — regional ecosystem players, distributors, and co-innovation partners globally.</div></div></div>
+            <div class="bp-perk"><div class="bp-perk-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 13l3-3 2.5 2.5 3.5-4L16 12" stroke="#F19720" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 7h4v4" stroke="#F19720" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="bp-perk-title">Continuous Opportunity Pipeline</div><div class="bp-perk-text">Receive a live, curated feed of global business opportunities — market entry deals, JV leads, enterprise projects, and government engagements aligned to your sector.</div></div></div>
+            <div class="bp-perk"><div class="bp-perk-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="2" y="5" width="14" height="10" rx="2" stroke="#F19720" stroke-width="1.4"/><path d="M5 5V3.5A4 4 0 0113 3.5V5" stroke="#F19720" stroke-width="1.3" stroke-linecap="round"/></svg></div><div><div class="bp-perk-title">Access to Funds &amp; Investors</div><div class="bp-perk-text">Connect with global VC funds, family offices, and strategic investors who are active members of the ecosystem — seeking quality businesses to back.</div></div></div>
+          </div>
+        </div>
+        <div class="bp-right">
+          <div class="bp-cta-card">
+            <div class="bpcc-eyebrow">Community Membership</div>
+            <div class="bpcc-title">Your Gateway to a Self-Sustaining Global Business Engine</div>
+            <div class="bpcc-text">Membership gives you ongoing access to the ecosystem — not just event attendance. You build a real international presence, partner network, and opportunity pipeline over time.</div>
+            <div class="bpcc-checklist">
+              <div class="bpcc-check"><div class="bpcc-chk"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.2 2.2 3.8-4.2" stroke="#F19720" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Access to summits in Europe, India &amp; UAE</div>
+              <div class="bpcc-check"><div class="bpcc-chk"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.2 2.2 3.8-4.2" stroke="#F19720" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Curated B2B introductions with decision-makers</div>
+              <div class="bpcc-check"><div class="bpcc-chk"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.2 2.2 3.8-4.2" stroke="#F19720" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Featured in global opportunity distribution</div>
+              <div class="bpcc-check"><div class="bpcc-chk"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.2 2.2 3.8-4.2" stroke="#F19720" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Partnership, JV &amp; investor match-making</div>
+              <div class="bpcc-check"><div class="bpcc-chk"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.2 2.2 3.8-4.2" stroke="#F19720" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Government &amp; institutional engagement pipeline</div>
+            </div>
+            <button class="bpcc-btn" onclick="location.href='#apply'">Apply for Community Membership <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M2.5 7.5h10M7.5 2.5l5 5-5 5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL: EXHIBITORS -->
+    <div class="benefit-panel" id="tab-exhibitors">
+      <div class="benefit-panel-grid">
+        <div class="bp-left">
+          <div class="bp-intro">Exhibitors gain a powerful, branded presence at SYNERGY NEXUS summits — turning each event into a direct sales and business development engine across international markets.</div>
+          <div class="bp-text">An exhibition stand at SYNERGY NEXUS is not just about visibility. It is a structured commercial engagement where you meet qualified buyers, distributors, strategic partners, and decision-makers who are specifically present to do business. Every exhibitor gets curated match-making support before, during, and after each summit.</div>
+          <div class="bp-perks">
+            <div class="bp-perk"><div class="bp-perk-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="2" y="5" width="14" height="10" rx="2" stroke="#F19720" stroke-width="1.4"/><path d="M2 8h14" stroke="#F19720" stroke-width="1.3" stroke-linecap="round"/><rect x="6" y="3" width="6" height="3" rx="1" stroke="#F19720" stroke-width="1.3"/></svg></div><div><div class="bp-perk-title">Brand Visibility Across Global Markets</div><div class="bp-perk-text">Position your brand in front of 500+ qualified decision-makers per summit — across Europe, India, UAE, and beyond — in a curated, high-trust business environment.</div></div></div>
+            <div class="bp-perk"><div class="bp-perk-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 2l2 5.5H16l-4 3 1.5 5.5L9 13.5l-4.5 3 1.5-5.5-4-3H7z" stroke="#F19720" stroke-width="1.4" stroke-linejoin="round"/></svg></div><div><div class="bp-perk-title">Qualified Lead Generation</div><div class="bp-perk-text">Receive pre-qualified meeting requests from attendees, buyers, and partners seeking exactly what you offer — structured through our matchmaking system before the event even begins.</div></div></div>
+            <div class="bp-perk"><div class="bp-perk-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 10l-4 4 4-8 8-4-4 8z" stroke="#F19720" stroke-width="1.4" stroke-linejoin="round"/><circle cx="9" cy="10" r="1.5" fill="#F19720"/></svg></div><div><div class="bp-perk-title">Distributor &amp; Channel Partner Access</div><div class="bp-perk-text">Identify and engage with potential distributors, resellers, and channel partners across target regions — dramatically accelerating your go-to-market timeline internationally.</div></div></div>
+            <div class="bp-perk"><div class="bp-perk-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="6.5" stroke="#F19720" stroke-width="1.4"/><path d="M9 6v3l2 2" stroke="#F19720" stroke-width="1.4" stroke-linecap="round"/></svg></div><div><div class="bp-perk-title">Post-Event Engagement Support</div><div class="bp-perk-text">SYNERGY NEXUS continues to facilitate your connections after each summit — helping convert introductions into signed partnerships, pilots, and commercial deals.</div></div></div>
+          </div>
+        </div>
+        <div class="bp-right">
+          <div class="bp-cta-card">
+            <div class="bpcc-eyebrow">Exhibitor Registration</div>
+            <div class="bpcc-title">Turn Your Exhibition Stand Into a Global Sales Engine</div>
+            <div class="bpcc-text">Exhibiting at SYNERGY NEXUS positions your company at the epicentre of global business deal-making — with full support to maximise every interaction.</div>
+            <div class="bpcc-checklist">
+              <div class="bpcc-check"><div class="bpcc-chk"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.2 2.2 3.8-4.2" stroke="#F19720" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Premium stand placement at global summits</div>
+              <div class="bpcc-check"><div class="bpcc-chk"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.2 2.2 3.8-4.2" stroke="#F19720" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Pre-scheduled B2B meeting calendar</div>
+              <div class="bpcc-check"><div class="bpcc-chk"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.2 2.2 3.8-4.2" stroke="#F19720" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Profile featured in event catalogue &amp; digital</div>
+              <div class="bpcc-check"><div class="bpcc-chk"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.2 2.2 3.8-4.2" stroke="#F19720" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Access to investor and institutional sessions</div>
+              <div class="bpcc-check"><div class="bpcc-chk"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.2 2.2 3.8-4.2" stroke="#F19720" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Post-event follow-up facilitation</div>
+            </div>
+            <button class="bpcc-btn" onclick="location.href='#apply'">Register as Exhibitor <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M2.5 7.5h10M7.5 2.5l5 5-5 5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL: ATTENDEES -->
+    <div class="benefit-panel" id="tab-attendees">
+      <div class="benefit-panel-grid">
+        <div class="bp-left">
+          <div class="bp-intro">Attendees at SYNERGY NEXUS summits are not passive participants — they are active players in a curated global business environment designed to generate real connections and tangible outcomes.</div>
+          <div class="bp-text">Each summit brings together 500+ qualified professionals in a format that prioritises structured networking over casual encounters. As an attendee, you have access to exhibition floors, keynote and panel sessions, investor roundtables, government interaction zones, and a pre-scheduled meeting system that ensures every hour you invest counts.</div>
+          <div class="bp-perks">
+            <div class="bp-perk"><div class="bp-perk-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="7" r="3.5" stroke="#F19720" stroke-width="1.4"/><path d="M3 16c0-3 2.7-5.5 6-5.5s6 2.5 6 5.5" stroke="#F19720" stroke-width="1.4" stroke-linecap="round"/></svg></div><div><div class="bp-perk-title">Access to Global Decision-Makers</div><div class="bp-perk-text">Meet founders, CXOs, investors, government officials, and institutional leaders from 12+ countries — all in one curated, high-intent environment.</div></div></div>
+            <div class="bp-perk"><div class="bp-perk-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="2" y="4" width="14" height="11" rx="2" stroke="#F19720" stroke-width="1.4"/><path d="M2 8h14M6 4v2M12 4v2" stroke="#F19720" stroke-width="1.3" stroke-linecap="round"/></svg></div><div><div class="bp-perk-title">Pre-Scheduled Meeting System</div><div class="bp-perk-text">Select who you want to meet before the event. SYNERGY NEXUS facilitates a structured meeting agenda so you arrive with a full calendar of purposeful conversations.</div></div></div>
+            <div class="bp-perk"><div class="bp-perk-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 2l1.8 5H16l-4.2 3 1.6 5L9 12.5l-4.4 2.5 1.6-5L2 7h5.2z" stroke="#F19720" stroke-width="1.4" stroke-linejoin="round"/></svg></div><div><div class="bp-perk-title">Knowledge &amp; Market Intelligence</div><div class="bp-perk-text">Gain insights from keynote speakers, industry panels, and sector-specific roundtables covering emerging market trends, investment climates, and global expansion strategies.</div></div></div>
+            <div class="bp-perk"><div class="bp-perk-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 10l-3.5 3.5 3.5-7 7-3.5-3.5 7z" stroke="#F19720" stroke-width="1.4" stroke-linejoin="round"/><circle cx="9" cy="10" r="1.2" fill="#F19720"/></svg></div><div><div class="bp-perk-title">New Market &amp; Partnership Discovery</div><div class="bp-perk-text">Discover new business expansion opportunities, identify potential partners in unexplored markets, and build your international professional network with speed and confidence.</div></div></div>
+          </div>
+        </div>
+        <div class="bp-right">
+          <div class="bp-cta-card">
+            <div class="bpcc-eyebrow">Attendee Registration</div>
+            <div class="bpcc-title">Walk In With Purpose. Walk Out With Global Business Momentum.</div>
+            <div class="bpcc-text">Every SYNERGY NEXUS summit is structured to deliver maximum ROI on your time — curated networking, structured meetings, and strategic sessions.</div>
+            <div class="bpcc-checklist">
+              <div class="bpcc-check"><div class="bpcc-chk"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.2 2.2 3.8-4.2" stroke="#F19720" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Full summit access — floor, sessions &amp; panels</div>
+              <div class="bpcc-check"><div class="bpcc-chk"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.2 2.2 3.8-4.2" stroke="#F19720" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Pre-event matchmaking &amp; meeting scheduling</div>
+              <div class="bpcc-check"><div class="bpcc-chk"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.2 2.2 3.8-4.2" stroke="#F19720" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Access to investor &amp; government zones</div>
+              <div class="bpcc-check"><div class="bpcc-chk"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.2 2.2 3.8-4.2" stroke="#F19720" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>SYNERGY NEXUS community membership access</div>
+              <div class="bpcc-check"><div class="bpcc-chk"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.2 2.2 3.8-4.2" stroke="#F19720" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Post-event networking &amp; opportunity access</div>
+            </div>
+            <button class="bpcc-btn" onclick="location.href='#apply'">Register as Attendee <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M2.5 7.5h10M7.5 2.5l5 5-5 5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL: DELEGATION -->
+    <div class="benefit-panel" id="tab-delegation">
+      <div class="benefit-panel-grid">
+        <div class="bp-left">
+          <div class="bp-intro">Government trade delegations and official bodies use SYNERGY NEXUS as a platform for bilateral business facilitation — connecting their nation's commercial interests with global partners, investors, and enterprises.</div>
+          <div class="bp-text">Delegations at SYNERGY NEXUS represent nations, states, or regions with a mandate to attract investment, facilitate trade, and build economic partnerships. Our platform provides the infrastructure, the audience, and the structured environment to create meaningful bilateral business outcomes at scale — across Europe, India, UAE, and beyond.</div>
+          <div class="bp-perks">
+            <div class="bp-perk"><div class="bp-perk-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 2l8 6H1l8-6z" stroke="#F19720" stroke-width="1.4" stroke-linejoin="round"/><rect x="3" y="8" width="3" height="8" stroke="#F19720" stroke-width="1.3"/><rect x="7.5" y="8" width="3" height="8" stroke="#F19720" stroke-width="1.3"/><rect x="12" y="8" width="3" height="8" stroke="#F19720" stroke-width="1.3"/><path d="M1 16h16" stroke="#F19720" stroke-width="1.4" stroke-linecap="round"/></svg></div><div><div class="bp-perk-title">Bilateral Trade Facilitation</div><div class="bp-perk-text">Establish structured bilateral business connections between your nation's industries and companies across 12+ global markets — enabling real export and investment outcomes.</div></div></div>
+            <div class="bp-perk"><div class="bp-perk-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="6.5" stroke="#F19720" stroke-width="1.4"/><ellipse cx="9" cy="9" rx="3.5" ry="6.5" stroke="#F19720" stroke-width="1.2"/><path d="M2.5 9h13" stroke="#F19720" stroke-width="1.2" stroke-linecap="round"/></svg></div><div><div class="bp-perk-title">Investment Attraction Platform</div><div class="bp-perk-text">Position your nation or region as an investment destination — engaging directly with global VCs, family offices, strategic investors, and business expansion leaders.</div></div></div>
+            <div class="bp-perk"><div class="bp-perk-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="6" cy="6" r="3" stroke="#F19720" stroke-width="1.4"/><circle cx="13" cy="6" r="3" stroke="#F19720" stroke-width="1.3"/><path d="M3.5 14c0-2 1.2-3.5 2.5-3.5h4c1.3 0 2.5 1.5 2.5 3.5" stroke="#F19720" stroke-width="1.3" stroke-linecap="round"/></svg></div><div><div class="bp-perk-title">MOU &amp; Agreement Facilitation</div><div class="bp-perk-text">SYNERGY NEXUS provides the neutral, trusted platform for delegations to formalize bilateral agreements, MOUs, and partnership frameworks with international counterparts.</div></div></div>
+            <div class="bp-perk"><div class="bp-perk-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 13l3-3 2.5 2.5 3.5-4L16 12" stroke="#F19720" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 7h4v4" stroke="#F19720" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="bp-perk-title">PPP &amp; Public-Private Partnership Access</div><div class="bp-perk-text">Engage global private sector companies in public-private partnerships — from smart city infrastructure to digital governance to innovation economy programs.</div></div></div>
+          </div>
+        </div>
+        <div class="bp-right">
+          <div class="bp-cta-card">
+            <div class="bpcc-eyebrow">Delegation Registration</div>
+            <div class="bpcc-title">Represent Your Nation. Build Global Economic Bridges.</div>
+            <div class="bpcc-text">SYNERGY NEXUS creates the platform for government delegations to engage with the global business community in a structured, high-impact format.</div>
+            <div class="bpcc-checklist">
+              <div class="bpcc-check"><div class="bpcc-chk"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.2 2.2 3.8-4.2" stroke="#F19720" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Dedicated delegation zone at summits</div>
+              <div class="bpcc-check"><div class="bpcc-chk"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.2 2.2 3.8-4.2" stroke="#F19720" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Structured bilateral meeting program</div>
+              <div class="bpcc-check"><div class="bpcc-chk"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.2 2.2 3.8-4.2" stroke="#F19720" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Investment presentation platform access</div>
+              <div class="bpcc-check"><div class="bpcc-chk"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.2 2.2 3.8-4.2" stroke="#F19720" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Protocol support &amp; facilitation team</div>
+              <div class="bpcc-check"><div class="bpcc-chk"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.2 2.2 3.8-4.2" stroke="#F19720" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Access to global partner &amp; investor network</div>
+            </div>
+            <button class="bpcc-btn" onclick="location.href='#apply'">Register Your Delegation <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M2.5 7.5h10M7.5 2.5l5 5-5 5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL: INSTITUTIONAL PARTNER -->
+    <div class="benefit-panel" id="tab-institutional">
+      <div class="benefit-panel-grid">
+        <div class="bp-left">
+          <div class="bp-intro">Institutional Partners — chambers of commerce, trade bodies, industry clusters, and innovation hubs — use SYNERGY NEXUS to extend the global reach of their member communities and create international business linkages at scale.</div>
+          <div class="bp-text">As an Institutional Partner, your organisation co-brands with SYNERGY NEXUS to create international visibility for your members. You gain a platform to bring your member companies into a global ecosystem — enabling them to access markets, investors, and partners that would otherwise be beyond their individual reach. Together, we build the economic bridges that benefit entire industries and regions.</div>
+          <div class="bp-perks">
+            <div class="bp-perk"><div class="bp-perk-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="6.5" stroke="#F19720" stroke-width="1.4"/><ellipse cx="9" cy="9" rx="3.5" ry="6.5" stroke="#F19720" stroke-width="1.2"/><path d="M2.5 9h13" stroke="#F19720" stroke-width="1.2" stroke-linecap="round"/></svg></div><div><div class="bp-perk-title">Global Exposure for Your Members</div><div class="bp-perk-text">Bring your member companies onto a global stage — connecting them with international markets, buyers, investors, and enterprise partners across 12+ countries.</div></div></div>
+            <div class="bp-perk"><div class="bp-perk-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 2l2 5.5H16l-4 3 1.5 5.5L9 13.5l-4.5 3 1.5-5.5-4-3H7z" stroke="#F19720" stroke-width="1.4" stroke-linejoin="round"/></svg></div><div><div class="bp-perk-title">Co-Branding &amp; Co-Promotion</div><div class="bp-perk-text">Your institution's brand is co-promoted across all SYNERGY NEXUS channels, events, and platforms — enhancing your credibility and global presence alongside ours.</div></div></div>
+            <div class="bp-perk"><div class="bp-perk-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="6" cy="6" r="3" stroke="#F19720" stroke-width="1.4"/><circle cx="13" cy="6" r="3" stroke="#F19720" stroke-width="1.3"/><path d="M1 15c0-2.5 2.2-4.5 5-4.5h6c2.8 0 5 2 5 4.5" stroke="#F19720" stroke-width="1.3" stroke-linecap="round"/></svg></div><div><div class="bp-perk-title">Inter-Institutional Network Building</div><div class="bp-perk-text">Connect with chambers, clusters, and trade bodies across the world — creating bilateral institutional relationships that facilitate member-level business across borders.</div></div></div>
+            <div class="bp-perk"><div class="bp-perk-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="2" y="4" width="14" height="11" rx="2" stroke="#F19720" stroke-width="1.4"/><path d="M6 8h6M6 11h4" stroke="#F19720" stroke-width="1.3" stroke-linecap="round"/></svg></div><div><div class="bp-perk-title">Sector-Specific Collaboration Programs</div><div class="bp-perk-text">Participate in and host sector-specific panels, workshops, and collaboration programs that position your institution as a global thought leader in your industry domain.</div></div></div>
+          </div>
+        </div>
+        <div class="bp-right">
+          <div class="bp-cta-card">
+            <div class="bpcc-eyebrow">Institutional Partnership</div>
+            <div class="bpcc-title">Build International Bridges for Your Entire Member Ecosystem</div>
+            <div class="bpcc-text">SYNERGY NEXUS institutional partnerships create lasting international impact — not just for your organisation, but for every business within your ecosystem.</div>
+            <div class="bpcc-checklist">
+              <div class="bpcc-check"><div class="bpcc-chk"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.2 2.2 3.8-4.2" stroke="#F19720" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Co-branding at all SYNERGY NEXUS events</div>
+              <div class="bpcc-check"><div class="bpcc-chk"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.2 2.2 3.8-4.2" stroke="#F19720" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Member delegation privileges at summits</div>
+              <div class="bpcc-check"><div class="bpcc-chk"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.2 2.2 3.8-4.2" stroke="#F19720" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Joint communications &amp; global PR</div>
+              <div class="bpcc-check"><div class="bpcc-chk"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.2 2.2 3.8-4.2" stroke="#F19720" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Inter-institution MOU facilitation</div>
+              <div class="bpcc-check"><div class="bpcc-chk"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.2 2.2 3.8-4.2" stroke="#F19720" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Platform to showcase member companies globally</div>
+            </div>
+            <button class="bpcc-btn" onclick="location.href='#apply'">Apply for Institutional Partnership <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M2.5 7.5h10M7.5 2.5l5 5-5 5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL: FUNDS / INVESTOR -->
+    <div class="benefit-panel" id="tab-funds">
+      <div class="benefit-panel-grid">
+        <div class="bp-left">
+          <div class="bp-intro">Funds and investors at SYNERGY NEXUS gain structured access to a pipeline of investment-ready businesses, emerging market opportunities, and co-investment partnerships — all within a pre-vetted, high-trust ecosystem.</div>
+          <div class="bp-text">Investment at SYNERGY NEXUS is not about attending pitching events. It is about being embedded in a global deal-flow ecosystem where quality opportunities come to you — qualified, contextualised, and ready for engagement. Whether you are a VC, family office, private equity firm, or strategic corporate investor, our platform accelerates your deal pipeline across emerging and developed markets.</div>
+          <div class="bp-perks">
+            <div class="bp-perk"><div class="bp-perk-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 13l3-3 2.5 2.5 3.5-4L16 12" stroke="#F19720" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 7h4v4" stroke="#F19720" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="bp-perk-title">Curated Deal Flow Pipeline</div><div class="bp-perk-text">Receive a continuous pipeline of pre-qualified, investment-ready opportunities across sectors and geographies — filtered to match your investment thesis and criteria.</div></div></div>
+            <div class="bp-perk"><div class="bp-perk-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="6.5" stroke="#F19720" stroke-width="1.4"/><ellipse cx="9" cy="9" rx="3.5" ry="6.5" stroke="#F19720" stroke-width="1.2"/><path d="M2.5 9h13" stroke="#F19720" stroke-width="1.2" stroke-linecap="round"/></svg></div><div><div class="bp-perk-title">Emerging Market Opportunity Access</div><div class="bp-perk-text">Get ahead-of-curve access to high-growth emerging market opportunities in India, UAE, Europe, Southeast Asia, and MENA — before they become mainstream.</div></div></div>
+            <div class="bp-perk"><div class="bp-perk-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="6" cy="6" r="3" stroke="#F19720" stroke-width="1.4"/><circle cx="13" cy="6" r="3" stroke="#F19720" stroke-width="1.3"/><path d="M1 15c0-2.5 2.2-4.5 5-4.5h6c2.8 0 5 2 5 4.5" stroke="#F19720" stroke-width="1.3" stroke-linecap="round"/></svg></div><div><div class="bp-perk-title">Co-Investment Partner Network</div><div class="bp-perk-text">Connect with fellow investors and funds for co-investment opportunities — building strategic relationships that amplify your deployment capacity and risk diversification.</div></div></div>
+            <div class="bp-perk"><div class="bp-perk-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 2l2 5.5H16l-4 3 1.5 5.5L9 13.5l-4.5 3 1.5-5.5-4-3H7z" stroke="#F19720" stroke-width="1.4" stroke-linejoin="round"/></svg></div><div><div class="bp-perk-title">M&amp;A &amp; Strategic Acquisition Pipeline</div><div class="bp-perk-text">Access companies actively seeking strategic acquirers, majority investors, or merger partners — enabling inorganic growth strategies across new geographies and sectors.</div></div></div>
+          </div>
+        </div>
+        <div class="bp-right">
+          <div class="bp-cta-card">
+            <div class="bpcc-eyebrow">Investor Registration</div>
+            <div class="bpcc-title">Be Embedded in a Global Deal-Flow Ecosystem — Not Just a Pitch Day</div>
+            <div class="bpcc-text">SYNERGY NEXUS investor membership means continuous, structured access to quality opportunities — not one-off presentations in a room full of strangers.</div>
+            <div class="bpcc-checklist">
+              <div class="bpcc-check"><div class="bpcc-chk"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.2 2.2 3.8-4.2" stroke="#F19720" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Curated deal flow — aligned to your thesis</div>
+              <div class="bpcc-check"><div class="bpcc-chk"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.2 2.2 3.8-4.2" stroke="#F19720" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Private investor roundtables at summits</div>
+              <div class="bpcc-check"><div class="bpcc-chk"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.2 2.2 3.8-4.2" stroke="#F19720" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Co-investment network &amp; partner matching</div>
+              <div class="bpcc-check"><div class="bpcc-chk"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.2 2.2 3.8-4.2" stroke="#F19720" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>M&amp;A pipeline &amp; strategic acquisition access</div>
+              <div class="bpcc-check"><div class="bpcc-chk"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.2 2.2 3.8-4.2" stroke="#F19720" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Emerging market intelligence &amp; reports</div>
+            </div>
+            <button class="bpcc-btn" onclick="location.href='#apply'">Register as Investor / Fund <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M2.5 7.5h10M7.5 2.5l5 5-5 5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ PLATFORM BENEFITS (UNIVERSAL) ══ -->
+<section class="platform-sec" id="platform-benefits">
+  <div class="plat-inner">
+    <div class="rv" style="text-align:center;max-width:700px;margin:0 auto">
+      <p class="eyebrow" style="justify-content:center">Universal Platform Value</p>
+      <h2 class="sec-h" style="color:#fff;text-align:center">What Every Member Gains <span class="ac">Regardless of Category</span></h2>
+      <p class="sec-p" style="color:rgba(255,255,255,.55);margin:0 auto;text-align:center">Beyond category-specific benefits, being part of SYNERGY NEXUS gives every member access to a set of powerful, platform-wide advantages that compound over time.</p>
+    </div>
+    <div class="plat-grid">
+      <div class="plat-card rv d1">
+        <div class="plat-card-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#F19720" stroke-width="1.5"/><ellipse cx="12" cy="12" rx="5" ry="9" stroke="#F19720" stroke-width="1.3"/><path d="M3 12h18" stroke="#F19720" stroke-width="1.3" stroke-linecap="round"/></svg></div>
+        <div class="plat-card-title">New Market Entry Access</div>
+        <div class="plat-card-text">Structured, supported pathways into 12+ new international markets — reducing risk, time, and cost of international expansion.</div>
+      </div>
+      <div class="plat-card rv d2">
+        <div class="plat-card-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="8" cy="8" r="3.5" stroke="#F19720" stroke-width="1.5"/><circle cx="17" cy="8" r="3" stroke="#F19720" stroke-width="1.3"/><path d="M1 20c0-3.5 3-6 7-6" stroke="#F19720" stroke-width="1.5" stroke-linecap="round"/><path d="M14 14l5 5M19 14h-5v5" stroke="#F19720" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="plat-card-title">Existing Partner Network Access</div>
+        <div class="plat-card-text">Tap into SYNERGY NEXUS's pre-built network of 50+ global partners — distributors, ecosystem players, and regional representatives in key markets.</div>
+      </div>
+      <div class="plat-card rv d3">
+        <div class="plat-card-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M5 19l4-4 3 3 4-5 4 4" stroke="#F19720" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 9h5v5" stroke="#F19720" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="plat-card-title">High-Value Opportunity Pipeline</div>
+        <div class="plat-card-text">Access to continuously curated global business opportunities — enterprise projects, government tenders, JV leads, and partnership deals aligned to your sector.</div>
+      </div>
+      <div class="plat-card rv d4">
+        <div class="plat-card-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="3" y="6" width="18" height="13" rx="2.5" stroke="#F19720" stroke-width="1.5"/><path d="M3 10h18" stroke="#F19720" stroke-width="1.3" stroke-linecap="round"/><path d="M7 6V4a5 5 0 0110 0v2" stroke="#F19720" stroke-width="1.3" stroke-linecap="round"/></svg></div>
+        <div class="plat-card-title">Fund &amp; Investor Introductions</div>
+        <div class="plat-card-text">Meet global VCs, family offices, and strategic investors through structured, facilitated introductions — not cold outreach or blind pitching.</div>
+      </div>
+      <div class="plat-card rv d1">
+        <div class="plat-card-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M14 4l4 4-10 10-5 1 1-5z" stroke="#F19720" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="plat-card-title">Joint Ventures &amp; Co-Innovation</div>
+        <div class="plat-card-text">Identify and engage potential JV partners, co-development collaborators, and technology alliance partners across international markets and sectors.</div>
+      </div>
+      <div class="plat-card rv d2">
+        <div class="plat-card-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M3 21l4-8 4 4 4-5 5 4" stroke="#F19720" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="8" r="3.5" stroke="#F19720" stroke-width="1.3"/></svg></div>
+        <div class="plat-card-title">Government &amp; Public Sector Access</div>
+        <div class="plat-card-text">Engage with government bodies, trade delegations, and public sector organisations — facilitating PPPs, tenders, and policy-driven business opportunities.</div>
+      </div>
+      <div class="plat-card rv d3">
+        <div class="plat-card-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="9" r="4" stroke="#F19720" stroke-width="1.5"/><circle cx="12" cy="9" r="8" stroke="#F19720" stroke-width="1.2" stroke-dasharray="3 3"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7" stroke="#F19720" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+        <div class="plat-card-title">Associations, Clusters &amp; Innovation Hubs</div>
+        <div class="plat-card-text">Join and be introduced to global industry associations, sector clusters, and innovation ecosystem hubs — building institutional credibility across borders.</div>
+      </div>
+      <div class="plat-card rv d4">
+        <div class="plat-card-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 3c-2.5 3-4 6.5-4 9s1.5 6 4 9M12 3c2.5 3 4 6.5 4 9s-1.5 6-4 9M3 12h18M4 7h16M4 17h16" stroke="#F19720" stroke-width="1.3" stroke-linecap="round"/></svg></div>
+        <div class="plat-card-title">Client Acquisition &amp; Deal Facilitation</div>
+        <div class="plat-card-text">Identify and onboard new international clients through structured, context-rich engagements — supported by our facilitation team before, during, and after summits.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ MARKET ACCESS ══ -->
+<section class="sec market-sec" id="market-access">
+  <div class="sec-inner">
+    <div class="market-grid">
+      <div class="rv">
+        <div class="market-visual">
+          <p style="font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:20px">Active Summit Markets</p>
+          <div class="market-regions">
+            <div class="mkt-region"><div class="mkt-flag">🇪🇺</div><div><div class="mkt-name">Europe</div><div class="mkt-desc">Business summit — cross-border deal-making hub</div></div><div class="mkt-bar-wrap"><div class="mkt-bar-bg"><div class="mkt-bar-fill" style="width:88%"></div></div></div></div>
+            <div class="mkt-region"><div class="mkt-flag">🇮🇳</div><div><div class="mkt-name">India</div><div class="mkt-desc">Fastest-growing emerging market access</div></div><div class="mkt-bar-wrap"><div class="mkt-bar-bg"><div class="mkt-bar-fill" style="width:92%"></div></div></div></div>
+            <div class="mkt-region"><div class="mkt-flag">🇦🇪</div><div><div class="mkt-name">UAE &amp; GCC</div><div class="mkt-desc">Global capital &amp; trade gateway</div></div><div class="mkt-bar-wrap"><div class="mkt-bar-bg"><div class="mkt-bar-fill" style="width:80%"></div></div></div></div>
+            <div class="mkt-region"><div class="mkt-flag">🇸🇬</div><div><div class="mkt-name">Southeast Asia</div><div class="mkt-desc">High-growth regional connectivity</div></div><div class="mkt-bar-wrap"><div class="mkt-bar-bg"><div class="mkt-bar-fill" style="width:65%"></div></div></div></div>
+            <div class="mkt-region"><div class="mkt-flag">🌍</div><div><div class="mkt-name">Africa &amp; MENA</div><div class="mkt-desc">Frontier markets &amp; institutional access</div></div><div class="mkt-bar-wrap"><div class="mkt-bar-bg"><div class="mkt-bar-fill" style="width:55%"></div></div></div></div>
+          </div>
+          <div style="margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.08);display:flex;gap:24px">
+            <div><div style="font-size:1.8rem;font-weight:900;color:#fff;letter-spacing:-.03em">12<span style="font-size:.75rem;color:var(--orange);vertical-align:super">+</span></div><div style="font-size:9.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-top:3px">Countries</div></div>
+            <div><div style="font-size:1.8rem;font-weight:900;color:#fff;letter-spacing:-.03em">3</div><div style="font-size:9.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-top:3px">Live Summits</div></div>
+            <div><div style="font-size:1.8rem;font-weight:900;color:#fff;letter-spacing:-.03em">500<span style="font-size:.75rem;color:var(--orange);vertical-align:super">+</span></div><div style="font-size:9.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-top:3px">Per Summit</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="market-right rv d2">
+        <p class="eyebrow">Global Market Reach</p>
+        <h2 class="sec-h">Enter New Markets Without the <span class="ac">Traditional Barriers</span></h2>
+        <p class="sec-p">For every member category, SYNERGY NEXUS removes the traditional friction of international expansion — the cost, time, and lack of local networks that hold most organisations back.</p>
+        <div class="market-bullets">
+          <div class="mb-item"><div class="mb-dot"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M2 5.5l2.5 2.5 4.5-5" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Access to 12+ international markets through a single membership</div>
+          <div class="mb-item"><div class="mb-dot"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M2 5.5l2.5 2.5 4.5-5" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Pre-built local partner networks in each key region</div>
+          <div class="mb-item"><div class="mb-dot"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M2 5.5l2.5 2.5 4.5-5" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Institutional credibility through association with trusted bodies</div>
+          <div class="mb-item"><div class="mb-dot"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M2 5.5l2.5 2.5 4.5-5" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Market intelligence and on-ground guidance in target geographies</div>
+          <div class="mb-item"><div class="mb-dot bl"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M2 5.5l2.5 2.5 4.5-5" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Facilitated government and institutional introductions in new regions</div>
+        </div>
+        <a href="#apply" class="btn-o">Explore Your Membership <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M2.5 7.5h10M7.5 2.5l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ NETWORK & PARTNERSHIPS ══ -->
+<section class="sec network-sec" id="network">
+  <div class="sec-inner net-inner">
+    <div class="rv" style="margin-bottom:52px">
+      <p class="eyebrow">Network &amp; Partnership Opportunities</p>
+      <h2 class="sec-h">Build Partnerships, Joint Ventures <span class="ac">&amp; Strategic Alliances</span></h2>
+      <p class="sec-p">Every member at SYNERGY NEXUS is a potential partner, client, co-investor, or collaborator. Our platform is specifically designed to transform high-quality introductions into structured, long-term commercial relationships.</p>
+    </div>
+    <div class="net-grid">
+      <div class="net-card rv d1">
+        <div class="net-icon-wrap"><svg width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M13 12l-5 5 5-10 10-5-5 10z" stroke="#F19720" stroke-width="1.5" stroke-linejoin="round"/><circle cx="13" cy="12" r="2" fill="#F19720"/></svg></div>
+        <div class="net-title">Strategic Partnership Formation</div>
+        <div class="net-text">Connect with businesses seeking technology partners, distribution partners, or co-development collaborators — with full facilitation from our team to move from introduction to agreement.</div>
+        <div class="net-link">Learn More <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6h7M6 2.5l3.5 3.5L6 9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </div>
+      <div class="net-card bt rv d2">
+        <div class="net-icon-wrap"><svg width="26" height="26" viewBox="0 0 26 26" fill="none"><circle cx="9" cy="9" r="4" stroke="#1a9dc4" stroke-width="1.5"/><circle cx="18" cy="9" r="4" stroke="#1a9dc4" stroke-width="1.5"/><path d="M13 13v5M9 22c0-2.5 1.8-4 4-4s4 1.5 4 4" stroke="#1a9dc4" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+        <div class="net-title">Joint Venture Facilitation</div>
+        <div class="net-text">Identify and structure joint ventures with complementary businesses in new markets — with SYNERGY NEXUS supporting the commercial, legal, and structural framework of each engagement.</div>
+        <div class="net-link">Learn More <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6h7M6 2.5l3.5 3.5L6 9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </div>
+      <div class="net-card rv d3">
+        <div class="net-icon-wrap"><svg width="26" height="26" viewBox="0 0 26 26" fill="none"><rect x="3" y="6" width="20" height="14" rx="2.5" stroke="#F19720" stroke-width="1.5"/><path d="M3 10h20" stroke="#F19720" stroke-width="1.4" stroke-linecap="round"/><path d="M8 14h4M8 17h6" stroke="#F19720" stroke-width="1.3" stroke-linecap="round"/></svg></div>
+        <div class="net-title">Client Acquisition Support</div>
+        <div class="net-text">Find and onboard new enterprise and institutional clients across international markets — with pre-qualified introductions that reduce your sales cycle and cost of acquisition significantly.</div>
+        <div class="net-link">Learn More <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6h7M6 2.5l3.5 3.5L6 9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </div>
+      <div class="net-card bt rv d4">
+        <div class="net-icon-wrap"><svg width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M4 20l5-5 4 4 6-7 4 4" stroke="#1a9dc4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 9h6v6" stroke="#1a9dc4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="net-title">M&amp;A &amp; Investment Matching</div>
+        <div class="net-text">Connect businesses seeking capital with investors seeking quality deal flow — in a structured, trust-verified environment that accelerates both sides of the investment equation.</div>
+        <div class="net-link">Learn More <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6h7M6 2.5l3.5 3.5L6 9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ EXPOSURE IMPACT STRIP ══ -->
+<div class="impact-strip">
+  <div class="impact-inner">
+    <div class="impact-item rv"><div class="impact-num">500<sup>+</sup></div><div class="impact-label">Qualified Delegates<br>Per Summit</div></div>
+    <div class="impact-item rv d1"><div class="impact-num">12<sup>+</sup></div><div class="impact-label">Countries<br>Represented</div></div>
+    <div class="impact-item rv d2"><div class="impact-num">50<sup>+</sup></div><div class="impact-label">Pre-Qualified<br>Global Partners</div></div>
+    <div class="impact-item rv d3"><div class="impact-num">3</div><div class="impact-label">Annual<br>Global Summits</div></div>
+    <div class="impact-item rv d4"><div class="impact-num">2K<sup>+</sup></div><div class="impact-label">Alumni<br>Members</div></div>
+  </div>
+</div>
+
+<!-- ══ ASSOCIATIONS, CLUSTERS & INNOVATION HUBS ══ -->
+<section class="sec assoc-sec" id="associations">
+  <div class="sec-inner">
+    <div class="rv" style="margin-bottom:52px">
+      <p class="eyebrow">Ecosystem Depth</p>
+      <h2 class="sec-h">Be Part of <span class="ac">Associations, Clusters</span> &amp; Innovation Hubs</h2>
+      <p class="sec-p">SYNERGY NEXUS connects every member not just to businesses, but to the institutional fabric of global industries — associations, clusters, chambers, and innovation ecosystems that shape entire sectors and economies.</p>
+    </div>
+    <div class="assoc-grid">
+      <div class="assoc-card act1 rv d1">
+        <div class="ac-top">
+          <div class="ac-icon-row">
+            <div class="ac-icon"><svg width="26" height="26" viewBox="0 0 26 26" fill="none"><circle cx="13" cy="13" r="10" stroke="#F19720" stroke-width="1.6"/><path d="M13 4c-2.5 3-4 6-4 9s1.5 6 4 9M13 4c2.5 3 4 6 4 9s-1.5 6-4 9M3 13h20M4 8h18M4 18h18" stroke="#F19720" stroke-width="1.3" stroke-linecap="round"/></svg></div>
+            <span class="ac-label">Global Bodies</span>
+          </div>
+          <div class="ac-title">International Associations &amp; Trade Bodies</div>
+          <div class="ac-text">Gain access to and be introduced within prominent international associations, chambers of commerce, and trade bodies that operate at the intersection of policy, business, and economic development.</div>
+        </div>
+        <div class="ac-bottom">
+          <div class="ac-features">
+            <div class="ac-feat"><span class="ac-feat-dot"></span>Chamber network introductions in 12+ countries</div>
+            <div class="ac-feat"><span class="ac-feat-dot"></span>Industry association membership facilitation</div>
+            <div class="ac-feat"><span class="ac-feat-dot"></span>Cross-border bilateral association linkages</div>
+            <div class="ac-feat"><span class="ac-feat-dot"></span>Global trade body engagement programs</div>
+          </div>
+        </div>
+      </div>
+      <div class="assoc-card act2 rv d2">
+        <div class="ac-top">
+          <div class="ac-icon-row">
+            <div class="ac-icon"><svg width="26" height="26" viewBox="0 0 26 26" fill="none"><circle cx="13" cy="10" r="5" stroke="#1a9dc4" stroke-width="1.6"/><circle cx="13" cy="10" r="9.5" stroke="#1a9dc4" stroke-width="1.2" stroke-dasharray="3 3"/><path d="M4 22c0-4 4-7 9-7s9 3 9 7" stroke="#1a9dc4" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+            <span class="ac-label">Innovation</span>
+          </div>
+          <div class="ac-title">Innovation Hubs &amp; Startup Ecosystems</div>
+          <div class="ac-text">Connect with leading innovation hubs, accelerators, and startup ecosystems globally — enabling you to tap into cutting-edge technology, co-innovation opportunities, and emerging venture partnerships.</div>
+        </div>
+        <div class="ac-bottom">
+          <div class="ac-features">
+            <div class="ac-feat"><span class="ac-feat-dot"></span>Access to leading global innovation hubs</div>
+            <div class="ac-feat"><span class="ac-feat-dot"></span>Startup scouting &amp; co-innovation programs</div>
+            <div class="ac-feat"><span class="ac-feat-dot"></span>Accelerator partnership introductions</div>
+            <div class="ac-feat"><span class="ac-feat-dot"></span>Deep-tech &amp; sector-specific ecosystem access</div>
+          </div>
+        </div>
+      </div>
+      <div class="assoc-card act3 rv d3">
+        <div class="ac-top">
+          <div class="ac-icon-row">
+            <div class="ac-icon"><svg width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M5 18l4-4 3 3 4-4.5 5 4.5" stroke="#16a34a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="13" cy="9" r="4.5" stroke="#16a34a" stroke-width="1.5"/></svg></div>
+            <span class="ac-label">Industry Clusters</span>
+          </div>
+          <div class="ac-title">Industry Clusters &amp; Sector Networks</div>
+          <div class="ac-text">Be placed within sector-specific industry clusters — technology, manufacturing, healthcare, fintech, logistics, and more — giving you deep access to the concentrated networks that drive entire industries forward.</div>
+        </div>
+        <div class="ac-bottom">
+          <div class="ac-features">
+            <div class="ac-feat"><span class="ac-feat-dot"></span>Technology, fintech &amp; healthcare clusters</div>
+            <div class="ac-feat"><span class="ac-feat-dot"></span>Manufacturing &amp; supply chain networks</div>
+            <div class="ac-feat"><span class="ac-feat-dot"></span>Logistics, energy &amp; infrastructure clusters</div>
+            <div class="ac-feat"><span class="ac-feat-dot"></span>Cross-sector collaboration facilitation</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SOCIAL PROOF ══ -->
+<section class="proof-sec" id="proof">
+  <div class="proof-inner">
+    <div class="rv" style="text-align:center;max-width:640px;margin:0 auto">
+      <p class="eyebrow" style="justify-content:center;color:var(--blue)"><span style="background:var(--blue);width:24px;height:2.5px;border-radius:2px;display:inline-block"></span>Member Voices</p>
+      <h2 class="sec-h" style="color:#fff;text-align:center">What Our Members <span class="ac">Say About the Platform</span></h2>
+      <p class="sec-p" style="color:rgba(255,255,255,.52);margin:0 auto;text-align:center">Real outcomes from real members across categories, geographies, and industries.</p>
+    </div>
+    <div class="proof-grid">
+      <div class="proof-card rv d1">
+        <div class="proof-quote">"</div>
+        <div class="proof-text">Within two summits, we had signed three distribution agreements across Europe and identified a joint venture partner in the UAE. SYNERGY NEXUS delivered what years of cold outreach could not.</div>
+        <div class="proof-author"><div class="proof-avatar">R</div><div><div class="proof-name">Rajesh Mehta</div><div class="proof-role">CEO, Technology Company — India</div></div></div>
+      </div>
+      <div class="proof-card rv d2">
+        <div class="proof-quote">"</div>
+        <div class="proof-text">As an institutional partner, we brought 40 of our member companies to the platform. More than 60% of them established active partnerships or business engagements within 6 months. Remarkable results.</div>
+        <div class="proof-author"><div class="proof-avatar">S</div><div><div class="proof-name">Sofia Lindgren</div><div class="proof-role">Director General, Chamber of Commerce — Sweden</div></div></div>
+      </div>
+      <div class="proof-card rv d3">
+        <div class="proof-quote">"</div>
+        <div class="proof-text">The quality of deal flow we see through SYNERGY NEXUS is exceptional. Pre-vetted, sector-relevant, and from founders who are serious about scaling. Our investment team considers it an essential pipeline source.</div>
+        <div class="proof-author"><div class="proof-avatar">A</div><div><div class="proof-name">Amir Al-Hassan</div><div class="proof-role">Managing Partner, Growth Equity Fund — UAE</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FINAL CTA ══ -->
+<section class="final-cta" id="apply">
+  <div class="fca-inner">
+    <div class="rv">
+      <h2 class="fca-h">Ready to Join the World's Most <span style="text-decoration:underline;text-decoration-color:rgba(255,255,255,.4)">Consequential</span> Business Platform?</h2>
+      <p class="fca-p">Whether you are a community member, exhibitor, government delegation, institutional partner, or investor — SYNERGY NEXUS has a structured membership path designed to deliver real, measurable outcomes for your organisation.</p>
+      <div class="fca-btns">
+        <a href="registration-form.html" class="btn-white">
+          Register Now &rarr;
+        </a>
+        <a href="contact.html" class="btn-ghost-w">
+          Talk to Our Team
+        </a>
+      </div>
+      <div class="fca-trust">
+        <div class="fca-trust-item"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1.5l1.6 4.4H13l-3.6 2.6 1.4 4.4L7 10.2l-3.8 2.7 1.4-4.4L1 6l4.4-.1z" stroke="rgba(255,255,255,.55)" stroke-width="1.2" stroke-linejoin="round"/></svg>High-Trust Ecosystem</div>
+        <div class="fca-trust-item"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="rgba(255,255,255,.55)" stroke-width="1.2"/><ellipse cx="7" cy="7" rx="2.8" ry="5.5" stroke="rgba(255,255,255,.55)" stroke-width="1.1"/><path d="M1.5 7h11" stroke="rgba(255,255,255,.55)" stroke-width="1.1" stroke-linecap="round"/></svg>12+ Countries</div>
+        <div class="fca-trust-item"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="1.5" y="4" width="11" height="8.5" rx="1.5" stroke="rgba(255,255,255,.55)" stroke-width="1.2"/><path d="M4.5 4V3a2.5 2.5 0 015 0v1" stroke="rgba(255,255,255,.55)" stroke-width="1.2" stroke-linecap="round"/></svg>Vetted Members Only</div>
+        <div class="fca-trust-item"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 9.5l2.5-3 2 2 2.5-3L12 8.5" stroke="rgba(255,255,255,.55)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>Measurable Outcomes</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="foot-main">
+    <div class="fb">
+      <div class="fb-logo">
+        <img src="https://www.synergynexus.com/assets/logo.png" alt="SYNERGY NEXUS" onerror="this.onerror=null;this.style.display='none';this.parentNode.insertAdjacentHTML('afterbegin','<span style=\'font-size:15px;font-weight:900;color:#fff;letter-spacing:-.02em\'>SYNERGY <span style=\'color:#F19720\'>NEXUS</span></span>')">
+      </div>
+      <p>Architecting the Framework for Global Scaling and Cross-Border Innovation. A high-trust global business platform where leaders meet to collaborate, invest, and scale without borders.</p>
+      <div class="fb-social">
+        <a href="#" title="LinkedIn"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="1" y="1" width="12" height="12" rx="2" stroke="rgba(255,255,255,.5)" stroke-width="1.2"/><path d="M4.5 6v4M4.5 4v.4M6.5 10V7.5C6.5 6.5 7 6 8 6s1.5.5 1.5 1.5V10M6.5 6v4" stroke="rgba(255,255,255,.5)" stroke-width="1.2" stroke-linecap="round"/></svg></a>
+        <a href="#" title="X"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 2l10 10M12 2L2 12" stroke="rgba(255,255,255,.5)" stroke-width="1.5" stroke-linecap="round"/></svg></a>
+        <a href="#" title="Instagram"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="2" y="2" width="10" height="10" rx="3" stroke="rgba(255,255,255,.5)" stroke-width="1.2"/><circle cx="7" cy="7" r="2.5" stroke="rgba(255,255,255,.5)" stroke-width="1.2"/><circle cx="10.5" cy="3.5" r=".8" fill="rgba(255,255,255,.5)"/></svg></a>
+        <a href="#" title="Facebook"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="2" y="2" width="10" height="10" rx="2.5" stroke="rgba(255,255,255,.5)" stroke-width="1.2"/><path d="M8.5 12V8H10l.5-2H8.5V4.5c0-.5.3-1 1-1H11" stroke="rgba(255,255,255,.5)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </div>
+    <div>
+      <h5 class="fc-title">Events</h5>
+      <ul class="fc-links">
+        <li><a href="#"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5h6M5 2l3 3-3 3" stroke="rgba(255,255,255,.3)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Europe Summit</a></li>
+        <li><a href="#"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5h6M5 2l3 3-3 3" stroke="rgba(255,255,255,.3)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg> India Summit</a></li>
+        <li><a href="#"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5h6M5 2l3 3-3 3" stroke="rgba(255,255,255,.3)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg> UAE Summit</a></li>
+        <li><a href="#"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5h6M5 2l3 3-3 3" stroke="rgba(255,255,255,.3)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Spain (Past)</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5 class="fc-title">Register</h5>
+      <ul class="fc-links">
+        <li><a href="#community-members"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5h6M5 2l3 3-3 3" stroke="rgba(255,255,255,.3)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Community Members</a></li>
+        <li><a href="#exhibitors"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5h6M5 2l3 3-3 3" stroke="rgba(255,255,255,.3)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Exhibitors</a></li>
+        <li><a href="#attendees"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5h6M5 2l3 3-3 3" stroke="rgba(255,255,255,.3)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Attendees</a></li>
+        <li><a href="#delegation"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5h6M5 2l3 3-3 3" stroke="rgba(255,255,255,.3)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Delegation</a></li>
+        <li><a href="#institutional-partner"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5h6M5 2l3 3-3 3" stroke="rgba(255,255,255,.3)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Institutional Partner</a></li>
+        <li><a href="#funds-investor"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5h6M5 2l3 3-3 3" stroke="rgba(255,255,255,.3)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Funds / Investor</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5 class="fc-title">Platform</h5>
+      <ul class="fc-links">
+        <li><a href="#"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5h6M5 2l3 3-3 3" stroke="rgba(255,255,255,.3)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg> About Us</a></li>
+        <li><a href="#"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5h6M5 2l3 3-3 3" stroke="rgba(255,255,255,.3)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Community</a></li>
+        <li><a href="#"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5h6M5 2l3 3-3 3" stroke="rgba(255,255,255,.3)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Case Studies</a></li>
+        <li><a href="#"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5h6M5 2l3 3-3 3" stroke="rgba(255,255,255,.3)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Opportunities</a></li>
+        <li><a href="#"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5h6M5 2l3 3-3 3" stroke="rgba(255,255,255,.3)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Contact Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <p>© 2024 SYNERGY NEXUS. All rights reserved.</p>
+    <div class="fbl">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Use</a>
+      <a href="#">Cookie Policy</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ── Mobile Menu ──
+const hbg = document.getElementById('hamburger');
+const mmenu = document.getElementById('mobile-menu');
+function closeMobileMenu() { hbg.classList.remove('open'); mmenu.classList.remove('open'); document.body.style.overflow = ''; }
+hbg.addEventListener('click', function() { const isOpen = mmenu.classList.toggle('open'); hbg.classList.toggle('open', isOpen); document.body.style.overflow = isOpen ? 'hidden' : ''; });
+document.addEventListener('click', function(e) { if (!hbg.contains(e.target) && !mmenu.contains(e.target)) { closeMobileMenu(); } });
+function toggleMM(el) { const item = el.closest('.mm-item'); const wasOpen = item.classList.contains('open'); el.closest('#mobile-menu').querySelectorAll(':scope > .mm-item.open').forEach(s => { if (s !== item) s.classList.remove('open'); }); item.classList.toggle('open', !wasOpen); }
+
+// ── Sticky nav ──
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => { navbar.classList.toggle('scrolled', window.scrollY > 10); });
+
+// ── Tab switcher (member nav strip) ──
+function switchTab(el) {
+  document.querySelectorAll('.mnt').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  const target = el.getAttribute('data-target');
+  activateTab(target);
+  const section = document.getElementById('member-benefits');
+  if (section) { setTimeout(() => { section.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 50); }
+}
+
+// ── Benefit tab switcher ──
+function switchBenefitTab(el) {
+  document.querySelectorAll('.btab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  const panel = el.getAttribute('data-panel');
+  activatePanel(panel);
+  // Sync member nav
+  document.querySelectorAll('.mnt').forEach(t => { if (t.getAttribute('data-target') === panel) t.classList.add('active'); else t.classList.remove('active'); });
+}
+
+function activateTab(id) {
+  // sync benefit tabs and panels
+  document.querySelectorAll('.btab').forEach(t => { if (t.getAttribute('data-panel') === id) t.classList.add('active'); else t.classList.remove('active'); });
+  activatePanel(id);
+}
+
+function activatePanel(id) {
+  document.querySelectorAll('.benefit-panel').forEach(p => p.classList.remove('active'));
+  const panel = document.getElementById(id);
+  if (panel) panel.classList.add('active');
+}
+
+// ── Scroll Reveal ──
+const rvEls = document.querySelectorAll('.rv');
+const rvObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vs'); rvObs.unobserve(e.target); } });
+}, { threshold: 0.08, rootMargin: '0px 0px -36px 0px' });
+rvEls.forEach(el => rvObs.observe(el));
+</script>
+</body>
+</html>

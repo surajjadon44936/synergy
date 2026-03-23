@@ -1,0 +1,146 @@
+/* Home page only — <main id="main" class="home-page"> */
+
+@keyframes home-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(1.75rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-kenburns {
+  from {
+    transform: scale(1) translate(0, 0);
+  }
+
+  to {
+    transform: scale(1.07) translate(-1.2%, -0.6%);
+  }
+}
+
+@keyframes scroll-hint-line {
+
+  0%,
+  100% {
+    transform: scaleX(1);
+    opacity: 0.35;
+  }
+
+  50% {
+    transform: scaleX(1.2);
+    opacity: 0.75;
+  }
+}
+
+/* ── Hero background (slow drift) ── */
+.home-page .hero-bg img {
+  animation: hero-kenburns 32s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+/* ── Hero copy stagger (initial load) ── */
+.home-page .hero-pill {
+  animation: home-fade-up 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+.home-page .hero-h1 {
+  animation: home-fade-up 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
+}
+
+.home-page .hero-sub {
+  animation: home-fade-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.44s both;
+}
+
+.home-page .hero-btns {
+  animation: home-fade-up 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.58s both;
+}
+
+.home-page .hero-scroll-hint {
+  animation: home-fade-up 1s cubic-bezier(0.22, 1, 0.36, 1) 0.95s both;
+}
+
+.home-page .hero-scroll-hint .scroll-line {
+  transform-origin: left center;
+  animation: scroll-hint-line 2.4s ease-in-out infinite;
+  animation-delay: 1.4s;
+}
+
+/* ── Stats bar: stagger in after hero ── */
+.home-page .stats-bar .stat-item {
+  opacity: 0;
+  animation: home-fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.home-page .stats-bar .stat-item:nth-child(1) {
+  animation-delay: 0.72s;
+}
+
+.home-page .stats-bar .stat-item:nth-child(2) {
+  animation-delay: 0.82s;
+}
+
+.home-page .stats-bar .stat-item:nth-child(3) {
+  animation-delay: 0.92s;
+}
+
+.home-page .stats-bar .stat-item:nth-child(4) {
+  animation-delay: 1.02s;
+}
+
+.home-page .stats-bar .stat-item:nth-child(5) {
+  animation-delay: 1.12s;
+}
+
+.home-page .stats-bar .stat-item:nth-child(6) {
+  animation-delay: 1.22s;
+}
+
+/* ── Scroll-reveal blocks: slightly deeper motion on home ── */
+.home-page .rv {
+  transform: translateY(1.75rem) scale(0.985);
+  transition:
+    opacity 0.78s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.home-page .rv.vs {
+  transform: none;
+}
+
+/* ── Section headers: quick emphasis when revealed ── */
+.home-page .rv.vs .eyebrow::before {
+  animation: home-fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .home-page .hero-bg img,
+  .home-page .hero-pill,
+  .home-page .hero-h1,
+  .home-page .hero-sub,
+  .home-page .hero-btns,
+  .home-page .hero-scroll-hint,
+  .home-page .stats-bar .stat-item {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .home-page .hero-scroll-hint .scroll-line {
+    animation: none !important;
+  }
+
+  .home-page .rv {
+    transform: none;
+    opacity: 1;
+    transition: none;
+  }
+
+  .home-page .rv.vs .eyebrow::before {
+    animation: none !important;
+  }
+}
