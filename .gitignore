@@ -1,22 +1,25 @@
-# Next.js (synergy-web)
-synergy-web/node_modules/
-synergy-web/.next/
-synergy-web/out/
-synergy-web/*.tsbuildinfo
-synergy-web/next-env.d.ts
+# dependencies
+node_modules/
+.pnp
+.pnp.*
 
-# Env & secrets
+# next.js
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# env
 .env
 .env*.local
-synergy-web/.env*.local
 
-# Logs
+# logs & debug
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
-# OS & editors
+# os & editors
 .DS_Store
 Thumbs.db
 .idea/

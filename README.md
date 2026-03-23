@@ -10,7 +10,6 @@ This app migrates the static HTML (`synergy_nexus_final4.html` and pages 4, 5, 7
 ## Setup
 
 ```bash
-cd synergy-web
 npm install
 npm run dev
 ```
@@ -19,7 +18,7 @@ Open [http://localhost:3000](http://localhost:3000).
 
 **Routes:** `/` (home), `/about`, `/team`, `/community`, `/case-studies`, `/opportunities`.
 
-Original HTML still in the parent folder but **not** wired yet: contact, register, past events, event page, 404 — add under `src/app/…` + `src/content/…` when you migrate them.
+Legacy static HTML lives in **`legacy/`** (reference only). Pages not wired in the app yet: contact, register, past events, event page, 404 — add under `src/app/…` + `src/content/…` when you migrate them.
 
 ### If `npm install` looks stuck
 
@@ -51,7 +50,6 @@ Raw Mbps does not matter if **DNS, IPv6, VPN, proxy, or antivirus** is slowing o
    ```bash
    corepack enable
    corepack prepare pnpm@latest --activate
-   cd synergy-web
    pnpm install
    pnpm dev
    ```
